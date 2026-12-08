@@ -1,0 +1,116 @@
+{
+  "donald-trump": {
+    "file": "assets/img/donald-trump.jpg",
+    "title": "Donald Trump",
+    "page": "https://en.wikipedia.org/wiki/Donald_Trump",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "jd-vance": {
+    "file": "assets/img/jd-vance.jpg",
+    "title": "JD Vance",
+    "page": "https://en.wikipedia.org/wiki/JD_Vance",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "thomas-massie": {
+    "file": "assets/img/thomas-massie.jpg",
+    "title": "Thomas Massie",
+    "page": "https://en.wikipedia.org/wiki/Thomas_Massie",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "ro-khanna": {
+    "file": "assets/img/ro-khanna.jpg",
+    "title": "Ro Khanna",
+    "page": "https://en.wikipedia.org/wiki/Ro_Khanna",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "gavin-newsom": {
+    "file": "assets/img/gavin-newsom.jpg",
+    "title": "Gavin Newsom",
+    "page": "https://en.wikipedia.org/wiki/Gavin_Newsom",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "david-sacks": {
+    "file": "assets/img/david-sacks.jpg",
+    "title": "David Sacks",
+    "page": "https://en.wikipedia.org/wiki/David_Sacks",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "eliezer-yudkowsky": {
+    "file": "assets/img/eliezer-yudkowsky.jpg",
+    "title": "Eliezer Yudkowsky",
+    "page": "https://en.wikipedia.org/wiki/Eliezer_Yudkowsky",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "anthropic": {
+    "file": "assets/img/anthropic.jpg",
+    "title": "Anthropic",
+    "page": "https://en.wikipedia.org/wiki/Anthropic",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "openai": {
+    "file": "assets/img/openai.jpg",
+    "title": "OpenAI",
+    "page": "https://en.wikipedia.org/wiki/OpenAI",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "microsoft": {
+    "file": "assets/img/microsoft.jpg",
+    "title": "Microsoft",
+    "page": "https://en.wikipedia.org/wiki/Microsoft",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "meta": {
+    "file": "assets/img/meta.jpg",
+    "title": "Meta Platforms",
+    "page": "https://en.wikipedia.org/wiki/Meta_Platforms",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "nvidia": {
+    "file": "assets/img/nvidia.jpg",
+    "title": "Nvidia",
+    "page": "https://en.wikipedia.org/wiki/Nvidia",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "amazon": {
+    "file": "assets/img/amazon.jpg",
+    "title": "Amazon (company)",
+    "page": "https://en.wikipedia.org/wiki/Amazon_(company)",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "mistral": {
+    "file": "assets/img/mistral.jpg",
+    "title": "Mistral AI",
+    "page": "https://en.wikipedia.org/wiki/Mistral_AI",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "alibaba": {
+    "file": "assets/img/alibaba.jpg",
+    "title": "Alibaba Group",
+    "page": "https://en.wikipedia.org/wiki/Alibaba_Group",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "zhipu": {
+    "file": "assets/img/zhipu.jpg",
+    "title": "Z.ai",
+    "page": "https://en.wikipedia.org/wiki/Z.ai",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "osi": {
+    "file": "assets/img/osi.jpg",
+    "title": "Open Source Initiative",
+    "page": "https://en.wikipedia.org/wiki/Open_Source_Initiative",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "eleutherai": {
+    "file": "assets/img/eleutherai.jpg",
+    "title": "EleutherAI",
+    "page": "https://en.wikipedia.org/wiki/EleutherAI",
+    "credit": "Wikimedia Commons / Wikipedia"
+  },
+  "ycombinator": {
+    "file": "assets/img/ycombinator.jpg",
+    "title": "Y Combinator",
+    "page": "https://en.wikipedia.org/wiki/Y_Combinator",
+    "credit": "Wikimedia Commons / Wikipedia"
+  }
+}

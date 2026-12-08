@@ -1,0 +1,44 @@
+{
+  "employer": "Anthropic",
+  "checked": "2026-12-05",
+  "cycle": {
+    "from": "2023-06-12",
+    "to": "2026-10-14"
+  },
+  "rawRows": 3349,
+  "gifts": 2450,
+  "donors": 313,
+  "committees": 441,
+  "total": 16289875,
+  "attributed": {
+    "members": 127,
+    "gifts": 650,
+    "amount": 2442063
+  },
+  "topDonors": [
+    {
+      "donor": "LOFGREN, PETER",
+      "amount": 1873200,
+      "gifts": 135
+    },
+    {
+      "donor": "ZIEGLER, DANIEL",
+      "amount": 1037100,
+      "gifts": 136
+    },
+    {
+      "donor": "AMODEI, DARIO",
+      "amount": 1000000,
+      "gifts": 1
+    }
+  ],
+  "pac": {
+    "label": "AnthroPAC",
+    "id": "C00946111",
+    "contributions": 88,
+    "amount": 195750,
+    "total": 195750,
+    "members": 81
+  },
+  "source": "https://www.fec.gov/data/browse-data/?tab=bulk-data"
+}

@@ -1,0 +1,86 @@
+{
+  "checked": "2026-12-05",
+  "totalGiven": 281000,
+  "totalOutside": 315884,
+  "membersGiven": 111,
+  "membersOutside": 0,
+  "pacs": [
+    {
+      "id": "C00893883",
+      "name": "AMERICANS FOR RESPONSIBLE INNOVATION LTD. POLITICAL ACTION COMMITTEE (ARI PAC)",
+      "label": "ARI PAC",
+      "note": "Americans for Responsible Innovation, the AI-policy group",
+      "contributions": 189,
+      "given": 265000,
+      "outside": 0,
+      "outsideKind": "",
+      "members": 109
+    },
+    {
+      "id": "C00873356",
+      "name": "RESPONSIBLE INNOVATION PAC",
+      "label": "Responsible Innovation PAC",
+      "note": "same treasurer as ARI PAC",
+      "contributions": 6,
+      "given": 14000,
+      "outside": 0,
+      "outsideKind": "",
+      "members": 5
+    },
+    {
+      "id": "C00946855",
+      "name": "HUMANITY ABOVE ARTIFICIAL INTELLIGENCE PAC",
+      "label": "Humanity Above AI PAC",
+      "note": "anti-AI-advancement PAC",
+      "contributions": 5,
+      "given": 2000,
+      "outside": 0,
+      "outsideKind": "",
+      "members": 0
+    },
+    {
+      "id": "C00949487",
+      "name": "GUARDRAILS ALLIANCE",
+      "label": "Guardrails Alliance",
+      "note": "pro-safeguards super PAC, spends on ads and electioneering",
+      "contributions": 0,
+      "given": 0,
+      "outside": 315884,
+      "outsideKind": "independent expenditure",
+      "members": 0
+    },
+    {
+      "id": "C00916114",
+      "name": "LEADING THE FUTURE",
+      "label": "Leading the Future",
+      "note": "pro-AI industry super PAC (Brockman, Andreessen)",
+      "contributions": 0,
+      "given": 0,
+      "outside": 0,
+      "outsideKind": "",
+      "members": 0
+    },
+    {
+      "id": "C30003586",
+      "name": "PUBLIC FIRST ACTION INC.",
+      "label": "Public First Action",
+      "note": "501(c)(4) funded by Anthropic; cannot give to candidates",
+      "contributions": 0,
+      "given": 0,
+      "outside": 0,
+      "outsideKind": "",
+      "members": 0
+    },
+    {
+      "id": "C00785741",
+      "name": "TORCH RESEARCH, LLC DBA TORCH.AI POLITICAL ACTION COMMITTEE (TORCH.AI PAC)",
+      "label": "Torch.AI PAC",
+      "note": "PAC of the AI data company Torch.AI",
+      "contributions": 0,
+      "given": 0,
+      "outside": 0,
+      "outsideKind": "",
+      "members": 0
+    }
+  ]
+}

@@ -1,0 +1,2581 @@
+{
+  "updated": "2026-12-07",
+  "note": "Per-member evidence for the Congress deep dive. Add an entry only when there is a dated public action; absence means ungraded, not undecided.",
+  "members": {
+    "W000817": {
+      "score": -74,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Warren has become the Senate's most explicit frontier-AI sceptic. She publicly backed a pause on advanced AI in September 2026, pressed the White House over its industry-designed voluntary oversight, co-wrote the AI OVERWATCH Act to cut China's access to advanced chips, and on 3 December 2026 accused Jensen Huang of lying to Congress. Her programme is brakes, disclosure and export control — not open weights.",
+      "caution": "The pause support is reported by a secondary outlet; her primary record is transparency and export-control legislation.",
+      "actions": [
+        {
+          "date": "2026-12-03",
+          "title": "Accuses Huang of lying to Congress",
+          "detail": "As ranking member of the Banking Committee, Warren aggressively questions Huang and says she is weighing a criminal referral after his testimony on chip diversion and his relationship with a Chinese businesswoman.",
+          "src": [
+            0
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "title": "Pushes the AI OVERWATCH Act with Jim Banks",
+          "detail": "After Huang confirms the relationship, Warren and Banks call for the bill — included in the FY2027 NDAA — to cut off pathways for China to obtain advanced AI chips and close export-control loopholes.",
+          "src": [
+            1
+          ]
+        },
+        {
+          "date": "2026-10-06",
+          "title": "Presses the White House on industry-shaped AI oversight",
+          "detail": "With Richard Blumenthal, demands communications between AI companies and the administration, calling the voluntary evaluation process inadequate and industry-designed.",
+          "src": [
+            2
+          ]
+        },
+        {
+          "date": "2026-09-17",
+          "title": "Backs a pause on advanced AI",
+          "detail": "Publicly supports calls to pause frontier AI development, aligning with the safety camp's slowdown position.",
+          "src": [
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Jensen Huang testimony recap: Nvidia CEO's grilling marks beginning of Congress inquiry",
+          "publisher": "CNBC",
+          "date": "2026-12-03",
+          "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html"
+        },
+        {
+          "title": "Sens. Banks, Warren statement on national security concerns surrounding NVIDIA",
+          "publisher": "US Senate",
+          "date": "2026-11-09",
+          "url": "https://www.banks.senate.gov/news/press-releases/sens-banks-warren-statement-on-national-security-concerns-surrounding-nvidia/"
+        },
+        {
+          "title": "Warren, Blumenthal push White House on AI industry influence on Trump policies",
+          "publisher": "US Senate",
+          "date": "2026-10-06",
+          "url": "https://www.warren.senate.gov/newsroom/press-releases/warren-blumenthal-push-white-house-on-ai-industry-influence-on-trump-policies/"
+        },
+        {
+          "title": "Elizabeth Warren backs advanced AI pause",
+          "publisher": "explainx.ai",
+          "date": "2026-09-17",
+          "url": "https://www.explainx.ai/blog/elizabeth-warren-backs-advanced-ai-pause-2026"
+        }
+      ],
+      "tags": [
+        "regulation",
+        "china-hawk",
+        "pause"
+      ],
+      "dimensions": {
+        "access": -74
+      },
+      "lastChecked": "2026-12-07"
+    },
+    "S000033": {
+      "score": -90,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Sanders is the furthest-left major elected voice on AI: with Rep. Greg Casar he introduced the Ban Artificial Superintelligence Act in September 2026, which would permanently ban superintelligent systems and pause advanced AI development until a new federal regulator has written safety rules. It carries a 20-year prison penalty and a corporate death penalty, and would push for international agreements to stop superintelligence anywhere. This is the pure slowdown camp.",
+      "caution": "The bill is a marker in a debate, not likely to become law in 2026; the score measures his position, not enactment.",
+      "actions": [
+        {
+          "date": "2026-09-23",
+          "title": "Introduces the Ban Artificial Superintelligence Act",
+          "detail": "Bill text filed in the Senate with Casar's House companion: permanent ban on superintelligent AI, a temporary pause on advanced AI until a federal regulator and model-review process are operating, and a new Department of AI.",
+          "src": [
+            0,
+            1
+          ]
+        },
+        {
+          "date": "2026-09-03",
+          "title": "Announces the bill with Greg Casar",
+          "detail": "Frames it as stopping 'AI oligarchs from building machines humans cannot control'; the pause covers training above a defined compute threshold and deployment of comparable unreleased systems.",
+          "src": [
+            0
+          ]
+        },
+        {
+          "date": "2026-09-13",
+          "title": "Says opponents of slowing down are 'morons'",
+          "detail": "In a BBC Newsnight interview, says 'you have got to be a moron not to say, slow it down', tying the pause to labour and economic consequences.",
+          "src": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sanders, Casar to introduce legislation to ban artificial superintelligence and temporarily pause advanced AI",
+          "publisher": "US Senate",
+          "date": "2026-09-03",
+          "url": "https://www.sanders.senate.gov/press-releases/news-sanders-casar-introduce-legislation-to-ban-artificial-superintelligence-and-temporarily-pause-advanced-ai-development/"
+        },
+        {
+          "title": "Ban Artificial Superintelligence Act",
+          "publisher": "Wikipedia",
+          "date": "2026-09-23",
+          "url": "https://en.wikipedia.org/wiki/Ban_Artificial_Superintelligence_Act"
+        },
+        {
+          "title": "AI slowdown bill 2026: Sanders ban explained",
+          "publisher": "Tutorsbot",
+          "date": "2026-10-13",
+          "url": "https://tutorsbot.com/blog/ai-slowdown-legislation-sanders-superintelligence-ban-2026"
+        },
+        {
+          "title": "Ban Artificial Superintelligence Act: what it bans",
+          "publisher": "explainx.ai",
+          "date": "2026-09-04",
+          "url": "https://www.explainx.ai/blog/bernie-sanders-ban-artificial-superintelligence-act-2026"
+        }
+      ],
+      "tags": [
+        "pause",
+        "superintelligence-ban",
+        "regulation"
+      ],
+      "dimensions": {
+        "access": -90
+      },
+      "lastChecked": "2026-12-07"
+    },
+    "A000381": {
+      "score": -80,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Ansari is the Democrat whose 4 November 2026 post — 'a pause on advanced AI development, regulation of this out-of-control industry, and a ban on artificial superintelligence' — was followed the next day by the Nasdaq's biggest one-day drop in 19 months: Nvidia fell 9.3% and about $3 trillion came off the S&P 500. She had already signed onto Sanders's superintelligence ban in September. Her agenda is a hard brake on frontier development, not a fight over who can download weights.",
+      "caution": "The selloff had multiple causes (AI valuations, data-centre politics); do not read the post as the sole cause.",
+      "actions": [
+        {
+          "date": "2026-11-04",
+          "title": "Posts the pause-and-ban agenda",
+          "detail": "Says the top Democratic priority on day one should be a pause on advanced AI, regulation of the industry and a ban on artificial superintelligence. The next trading day the Nasdaq fell 5.5%, Nvidia 9.3% and roughly $3 trillion left the S&P 500; analysts cautioned against pinning it on one post.",
+          "src": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "date": "2026-09-09",
+          "title": "Says 'ban superintelligence and pause immediately'",
+          "detail": "At a press conference, puts the position plainly: 'Ban artificial superintelligence and immediately pause any further development.'",
+          "src": [
+            4
+          ]
+        },
+        {
+          "date": "2026-09",
+          "title": "Signs onto the Ban Artificial Superintelligence Act",
+          "detail": "Becomes one of the Democrats backing the Sanders-Casar bill to pause advanced AI and permanently ban superintelligence.",
+          "src": [
+            3
+          ]
+        },
+        {
+          "date": "2026-11",
+          "title": "Anthropic employees gave $14,000 to her campaign",
+          "detail": "FEC-derived data: four people listing Anthropic as their employer gave $14,000 of their own money to Ansari's committee in the 2026 cycle.",
+          "src": [
+            6
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ansari's 4 November 2026 post",
+          "publisher": "X",
+          "date": "2026-11-04",
+          "url": "https://x.com/RepYassAnsari/status/2118054336077127797"
+        },
+        {
+          "title": "Arizona Rep. Ansari accused of tanking shaky stock market with tweet",
+          "publisher": "Arizona Daily Independent",
+          "date": "2026-11-08",
+          "url": "https://arizonadailyindependent.com/2026/11/arizona-ansari-accused-of-tanking-shaky-stock-market-with-tweet/"
+        },
+        {
+          "title": "Congresswoman calls for artificial superintelligence ban after Democrats' midterm sweep",
+          "publisher": "Tom's Hardware",
+          "date": "2026-11-05",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/congresswoman-calls-for-artificial-superintelligence-ban-after-democrats-seismic-midterm-sweep-demands-regulation-of-out-of-control-industry-and-pause-on-advanced-ai"
+        },
+        {
+          "title": "Rep. Yassamin Ansari calls for AI pause and superintelligence ban",
+          "publisher": "TokenPost",
+          "date": "2026-11-05",
+          "url": "https://tokenpost.com/news/regulation/49382"
+        },
+        {
+          "title": "Congresswoman Yassamin Ansari calls to ban artificial superintelligence",
+          "publisher": "Crypto Briefing",
+          "date": "2026-11-04",
+          "url": "https://cryptobriefing.com/yassamin-ansari-pause-advanced-ai-development/"
+        },
+        {
+          "title": "Nasdaq posts biggest daily drop in 19 months on fears of AI regulations",
+          "publisher": "Reuters",
+          "date": "2026-11-05",
+          "url": "https://www.reuters.com/business/sp-500-futures-steady-after-midterm-rally-nasdaq-lags-chip-weakness-2026-11-05/"
+        },
+        {
+          "title": "Anthropic's political money and its network in Congress (FEC-derived)",
+          "publisher": "GitHub — kevinnbass",
+          "date": "2026-11",
+          "url": "https://github.com/kevinnbass/anthropic-political-money-and-network"
+        }
+      ],
+      "tags": [
+        "pause",
+        "superintelligence-ban",
+        "market-moving"
+      ],
+      "dimensions": {
+        "access": -80
+      },
+      "lastChecked": "2026-12-07"
+    },
+    "K000389": {
+      "score": -68,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Khanna used to be the Silicon Valley Democrat associated with open source and anti-monopoly politics. In the last twelve months he is an original cosponsor of H.R. 10538, the House ban on artificial superintelligence and the mandatory pause on advanced training, and he moved to introduce the Human Control Over AI Act: strict liability, a federal AI safety agency, and a ban on recursive self-improvement until the government approves it.",
+      "caution": "The previous score of -18 missed the cosponsorship of the ban. The anti-monopoly record is why he is not as far closed as Casar and Sanders. Corrected 7 Dec 2026.",
+      "actions": [
+        {
+          "date": "2026-11",
+          "title": "Anthropic employees give $55,800",
+          "detail": "FEC-derived data: thirteen people listing Anthropic as their employer gave $55,800 of their own money to Khanna's committee in the 2026 cycle. No AnthroPAC contribution is recorded.",
+          "src": [
+            4
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "title": "Presses Huang, then calls for Lutnick's impeachment",
+          "detail": "As the top Democrat on the China Select Committee, Khanna is one of four members who question Huang behind closed doors; two days later he calls for Commerce Secretary Howard Lutnick's impeachment over the chip-smuggling probes.",
+          "src": [
+            2,
+            3
+          ]
+        },
+        {
+          "date": "2026-09-28",
+          "title": "Moves to introduce the Human Control Over AI Act",
+          "detail": "Strict liability for AI harms, a federal AI safety agency, and a ban on recursive self-improving AI until it is approved — a significant pre-release control regime.",
+          "src": [
+            0
+          ]
+        },
+        {
+          "date": "2026-09-24",
+          "title": "Original cosponsor of the Ban Artificial Superintelligence Act",
+          "detail": "Named in the introduced text of H.R. 10538. The bill pauses training at or above 10^25 operations and bans systems it defines as superintelligence.",
+          "src": [
+            5
+          ]
+        },
+        {
+          "date": "2026-06-15",
+          "title": "Works across the aisle on tech and defence amendments",
+          "detail": "Co-sponsors amendments with Massie, showing his continued tech-sceptical-of-concentration instincts — but not a weights-specific position.",
+          "src": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Khanna to introduce AI safety bill with ban on 'recursive' AI",
+          "publisher": "CNBC",
+          "date": "2026-09-28",
+          "url": "https://www.cnbc.com/2026/09/28/khanna-ai-safety-bill.html"
+        },
+        {
+          "title": "Massie and Khanna move to strike Section 219 from the NDAA",
+          "publisher": "Responsible Statecraft",
+          "date": "2026-06-24",
+          "url": "https://responsiblestatecraft.org/massie-israel-aid-congress/"
+        },
+        {
+          "title": "Jensen Huang testimony recap: Nvidia CEO's grilling marks beginning of Congress inquiry",
+          "publisher": "CNBC",
+          "date": "2026-12-03",
+          "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html"
+        },
+        {
+          "title": "Huang's closed-door testimony stretched beyond 11 hours",
+          "publisher": "NBC News",
+          "date": "2026-12-02",
+          "url": "https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061"
+        },
+        {
+          "title": "Anthropic's political money and its network in Congress (FEC-derived)",
+          "publisher": "GitHub — kevinnbass",
+          "date": "2026-11",
+          "url": "https://github.com/kevinnbass/anthropic-political-money-and-network"
+        },
+        {
+          "title": "H.R. 10538 introduced text (Khanna listed as an original cosponsor)",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/119/bills/hr10538/BILLS-119hr10538ih.htm"
+        }
+      ],
+      "tags": [
+        "superintelligence-ban",
+        "regulation",
+        "ai-safety-agency"
+      ],
+      "dimensions": {
+        "access": -68
+      },
+      "lastChecked": "2026-12-07"
+    },
+    "C001131": {
+      "score": -88,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Casar is the House author of the Ban Artificial Superintelligence Act. With Bernie Sanders he introduced a bill that would create a Department of Artificial Intelligence, permanently ban systems that meet its definition of superintelligence, and pause systems trained at or above 10^25 operations until that department has written the rules. A pause here means the model may not be trained, modified or fine-tuned.",
+      "caution": "The bill was referred to committee and has not moved. The score is the position, not a prediction that it becomes law.",
+      "actions": [
+        {
+          "date": "2026-09-24",
+          "title": "Introduces H.R. 10538",
+          "detail": "The House text, with Khanna, Ansari and seven other original cosponsors, is referred to Oversight. It bars training and deployment of unreleased systems above the compute threshold during the pause.",
+          "src": [0, 1]
+        },
+        {
+          "date": "2026-09-23",
+          "title": "Announces the bill with Sanders",
+          "detail": "Frames it as stopping AI oligarchs from building machines humans cannot control, and as a pause until federal testing and oversight are in place.",
+          "src": [2]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538, Ban Artificial Superintelligence Act of 2026",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538"
+        },
+        {
+          "title": "H.R. 10538 introduced text",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/119/bills/hr10538/BILLS-119hr10538ih.htm"
+        },
+        {
+          "title": "Casar, Sanders introduce legislation to ban artificial superintelligence and pause advanced AI",
+          "publisher": "Office of Rep. Greg Casar",
+          "date": "2026-09-23",
+          "url": "https://casar.house.gov/media/press-releases/news-casar-sanders-introduce-legislation-create-new-federal-agency-ban"
+        }
+      ],
+      "reasons": [
+        "A mandatory pause on training above a compute line stops open releases and closed ones alike.",
+        "A permanent ban is a harder stop than keeping a model behind an API.",
+        "He is the House sponsor, so the bill is his position."
+      ],
+      "tags": ["pause", "superintelligence-ban", "regulation"],
+      "dimensions": { "access": -88 },
+      "lastChecked": "2026-12-07"
+    },
+    "M001199": {
+      "score": -52,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Mast chairs Foreign Affairs and co-led the 1 December 2026 interrogation of Jensen Huang, afterwards saying Nvidia had shown 'willful blindness' about Chinese penetration. That hearing is an attempt to take down the executive the open-weight camp organised behind, and the export tightening he wants would cut compute to the Chinese labs shipping the strongest open models. He is otherwise a small-government conservative with no bill to licence weights. His campaign collected $54,000 from Anthropic employees and $2,500 from Anthropic's PAC. The money is context.",
+      "caution": "No weight-licensing bill. The score is the hearing and the compute cut.",
+      "actions": [
+        {
+          "date": "2026-11",
+          "title": "Anthropic's network gives $56,500",
+          "detail": "FEC-derived data: seven people listing Anthropic as their employer gave $54,000 of their own money, and AnthroPAC contributed $2,500 to Mast's committee in the 2026 cycle.",
+          "src": [
+            3
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "title": "Says Huang showed 'willful blindness'",
+          "detail": "After the hearing, Mast and Moolenaar say Huang was notably more supportive of stronger export restrictions, and criticise his grasp of the Chinese threat.",
+          "src": [
+            0,
+            1
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "title": "Questions Huang on China ties",
+          "detail": "Takes part in the closed-door Foreign Affairs and China Select Committee interview that stretched past 11 hours.",
+          "src": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "'Willful blindness': House members rip Jensen Huang following marathon hearing",
+          "publisher": "Politico",
+          "date": "2026-12-01",
+          "url": "https://www.politico.com/news/2026/12/01/willful-blindness-house-members-rip-jensen-huang-following-marathon-hearing-01188242"
+        },
+        {
+          "title": "Nvidia CEO was 'willfully blind' on chips and national security, GOP rep says",
+          "publisher": "CNBC",
+          "date": "2026-12-01",
+          "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html"
+        },
+        {
+          "title": "AnthroPAC — contributions to candidates (FEC records)",
+          "publisher": "Transformer",
+          "date": "2026-12-05",
+          "url": "https://elections.transformernews.ai/pacs/C00946111"
+        },
+        {
+          "title": "Anthropic's political money and its network in Congress (FEC-derived)",
+          "publisher": "GitHub — kevinnbass",
+          "date": "2026-11",
+          "url": "https://github.com/kevinnbass/anthropic-political-money-and-network"
+        }
+      ],
+      "reasons": [
+        "He helped run the hearing aimed at Huang, the open camp's main public organiser.",
+        "Tighter chip controls would land on the labs that currently release the leading open weights.",
+        "His small-government record pulls the other way, which is why he is not with the statutory-pause camp.",
+        "Anthropic-linked money reached his committee. It is recorded and is not the score."
+      ],
+      "tags": [
+        "china-hawk",
+        "export-controls",
+        "anthro-pac"
+      ],
+      "dimensions": {
+        "access": -52
+      },
+      "lastChecked": "2026-12-07"
+    },
+    "M001184": {
+      "score": 72,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "open",
+      "summary": "Massie's position is libertarian rather than pro-open-weights specifically: AI is 'nothing more than ones and zeroes, and you can't ban math'. That makes him a reliable opponent of gating, licensing and pre-release review — and an ally of the open camp even without a dedicated open-weights bill. He lost his 2026 primary, so his influence is time-limited.",
+      "caution": "Placement is inferred from his anti-regulation record, not a specific open-weight vote.",
+      "actions": [
+        {
+          "date": "2026-09-15",
+          "title": "'You can't ban math'",
+          "detail": "Says AI is nothing more than ones and zeroes and cannot be meaningfully banned, amid congressional debate over how to regulate it.",
+          "src": [
+            0
+          ]
+        },
+        {
+          "date": "2026-10-08",
+          "title": "Mocks the politics of AI",
+          "detail": "Posts 'Artificial Intelligence is a term historically reserved for politicians', reflecting his scepticism of the regulatory category itself.",
+          "src": [
+            1
+          ]
+        },
+        {
+          "date": "2026-05-19",
+          "title": "Loses his primary",
+          "detail": "Defeated by Trump-backed Ed Gallrein; has filed for 2028. Reduces his near-term legislative leverage.",
+          "src": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Lawmakers uncertain on how to regulate AI; Massie says 'you can't ban math'",
+          "publisher": "WHAS11",
+          "date": "2026-09-15",
+          "url": "https://www.whas11.com/article/news/politics/lawmakers-in-congress-uncertain-on-how-to-regulate-ai-development/417-9c8ecc45-5c4d-4653-b925-d2db87c13484"
+        },
+        {
+          "title": "Massie on AI and politics",
+          "publisher": "X",
+          "date": "2026-10-08",
+          "url": "https://x.com/RepThomasMassie/status/2108240290624438325"
+        },
+        {
+          "title": "Thomas Massie (2026 primary)",
+          "publisher": "Wikipedia",
+          "date": "2026-11",
+          "url": "https://en.wikipedia.org/wiki/Thomas_Massie"
+        }
+      ],
+      "tags": [
+        "open-weights",
+        "libertarian",
+        "anti-regulation"
+      ],
+      "dimensions": {
+        "access": 72
+      },
+      "lastChecked": "2026-12-05"
+    },
+    "M001194": {
+      "score": -60,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Moolenaar chairs the House Select Committee on China and was one of four members who questioned Jensen Huang behind closed doors on 1 December 2026. Afterwards he called Huang naive about China. He is also the lawmaker who described Nvidia's 2020 Mellanox conditions as a secret agreement, the line several outlets then ran as if it were a plot to dodge export controls. Those controls on advanced AI chips were not imposed until October 2022. The hearing is an attempt to take down the person the open-weight camp organised behind. The chip policy, if it works, also starves DeepSeek, Qwen and Kimi of the compute they train on. Anthropic employees gave his campaign $31,750. That is context, not the score.",
+      "caution": "He has not filed a bill to ban open weights. The score is the hearing, the narrative he fed, and the compute cut.",
+      "actions": [
+        {
+          "date": "2026-11",
+          "title": "Anthropic employees give $31,750",
+          "detail": "FEC-derived data: six people listing Anthropic as their employer gave $31,750 of their own money to Moolenaar's committee in the 2026 cycle. No AnthroPAC contribution is recorded.",
+          "src": [
+            3
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "title": "Calls Huang 'naive' about China",
+          "detail": "After the marathon hearing, says 'the lack of preparation and understanding about the threat from the Chinese Communist Party was very clear today', and notes Huang was more receptive to stronger export restrictions.",
+          "src": [
+            0,
+            1
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Calls the 2020 Mellanox conditions a secret agreement",
+          "detail": "Tells reporters Nvidia agreed not to move critical technology to the United States to secure China's approval of the 2020 Mellanox deal. Outlets then ran that as a secret pact to dodge US export controls. The advanced-chip rules were imposed on 7 October 2022, two years later.",
+          "src": [
+            4,
+            5
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "title": "Questions Huang for the China Select Committee",
+          "detail": "One of four members — with Mast, Meeks and Khanna — pressing Huang on chip diversion and national-security exposure in a closed-door interview.",
+          "src": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "'Willful blindness': House members rip Jensen Huang following marathon hearing",
+          "publisher": "Politico",
+          "date": "2026-12-01",
+          "url": "https://www.politico.com/news/2026/12/01/willful-blindness-house-members-rip-jensen-huang-following-marathon-hearing-01188242"
+        },
+        {
+          "title": "Nvidia CEO was 'willfully blind' on chips and national security, GOP rep says",
+          "publisher": "CNBC",
+          "date": "2026-12-01",
+          "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html"
+        },
+        {
+          "title": "Huang's closed-door testimony stretched beyond 11 hours",
+          "publisher": "NBC News",
+          "date": "2026-12-02",
+          "url": "https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061"
+        },
+        {
+          "title": "Anthropic's political money and its network in Congress (FEC-derived)",
+          "publisher": "GitHub — kevinnbass",
+          "date": "2026-11",
+          "url": "https://github.com/kevinnbass/anthropic-political-money-and-network"
+        },
+        {
+          "title": "Nvidia agreed to keep key tech outside the US to secure China's approval of the Mellanox deal, lawmaker says",
+          "publisher": "Reuters",
+          "date": "2026-12-03",
+          "url": "https://www.investing.com/news/stock-market-news/nvidia-agreed-to-keep-key-tech-outside-us-to-secure-chinas-approval-of-mellanox-deal-lawmaker-says-5063373"
+        },
+        {
+          "title": "Commerce implements new export controls on advanced computing and semiconductor manufacturing items to the PRC",
+          "publisher": "Bureau of Industry and Security",
+          "date": "2022-10-07",
+          "url": "https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples"
+        }
+      ],
+      "reasons": [
+        "He led the closed-door questioning of Huang, the open camp's main public organiser.",
+        "He supplied the 'secret agreement' framing that coverage then stretched into an export-control evasion story. The advanced-chip rules date from October 2022.",
+        "Keeping those chips out of China is a cut to the compute behind the strongest current open-weight labs.",
+        "Anthropic employees gave his campaign $31,750. Recorded, and not the basis of the score."
+      ],
+      "tags": [
+        "china-hawk",
+        "export-controls",
+        "huang"
+      ],
+      "dimensions": {
+        "access": -60
+      },
+      "lastChecked": "2026-12-07"
+    },
+    "M001137": {
+      "score": -54,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Meeks is the senior Democrat on Foreign Affairs and one of the four members who questioned Jensen Huang on 1 December 2026. He raised Huang's security clearance and said the answers were incomplete. Sitting on that side of the table is a direct move against the person the open-weight camp is rallying behind, and the chip tightening that hearing was built to justify would cut compute to the labs shipping the strongest open models. He also collected $53,000 from Anthropic employees and $2,500 from AnthroPAC. The money is context, not the verdict.",
+      "caution": "No weight-licensing bill of his own. The score is the hearing and the compute cut, not the donation.",
+      "actions": [
+        {
+          "date": "2026-12-01",
+          "title": "Questions Huang on his security clearance",
+          "detail": "As ranking member, presses Huang on his clearance and the Chinese businesswoman at the centre of the story; afterwards says his answers were incomplete.",
+          "src": [
+            0,
+            1
+          ]
+        },
+        {
+          "date": "2026",
+          "title": "Takes $55,500 from Anthropic's network",
+          "detail": "FEC-derived data: seven people listing Anthropic as their employer gave $53,000 of their own money, and AnthroPAC contributed $2,500 to Meeks's committee in the 2026 cycle.",
+          "src": [
+            2,
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Huang's closed-door testimony stretched beyond 11 hours",
+          "publisher": "NBC News",
+          "date": "2026-12-02",
+          "url": "https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061"
+        },
+        {
+          "title": "Jensen Huang testimony recap",
+          "publisher": "CNBC",
+          "date": "2026-12-03",
+          "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html"
+        },
+        {
+          "title": "AnthroPAC — contributions to candidates (FEC records)",
+          "publisher": "Transformer",
+          "date": "2026-12-05",
+          "url": "https://elections.transformernews.ai/pacs/C00946111"
+        },
+        {
+          "title": "Anthropic's political money and its network in Congress (FEC-derived)",
+          "publisher": "GitHub — kevinnbass",
+          "date": "2026-11",
+          "url": "https://github.com/kevinnbass/anthropic-political-money-and-network"
+        },
+        {
+          "title": "'Willful blindness': House members rip Jensen Huang",
+          "publisher": "Politico",
+          "date": "2026-12-01",
+          "url": "https://www.politico.com/news/2026/12/01/willful-blindness-house-members-rip-jensen-huang-following-marathon-hearing-01188242"
+        }
+      ],
+      "reasons": [
+        "He took part in the hearing aimed at Huang.",
+        "The chip policy that hearing pressed for would starve the current leading open-weight labs of compute.",
+        "Anthropic employees gave $53,000 and its PAC $2,500. Recorded, and not the basis of the score."
+      ],
+      "tags": [
+        "china-hawk",
+        "export-controls",
+        "anthro-pac"
+      ],
+      "dimensions": {
+        "access": -54
+      },
+      "lastChecked": "2026-12-07"
+    },
+    "B001299": {
+      "score": -60,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Banks is on both sides of the weights question and the later move is the closed one. On 14 August 2026 he asked the White House for incentives so American companies would ship open-weight models, and in the same letter asked to limit dependence on Chinese open-weight models and the American chips that train them. In April he and Warren introduced the AI OVERWATCH Act, now in the Senate's fiscal 2027 defense bill, to stop those chips from reaching China's military. On 9 November, after Jensen Huang confirmed the relationship at the centre of the Nvidia scandal, Banks said Congress should pass that bill. He has not sponsored a training pause.",
+      "caution": "OVERWATCH is an export-control bill. The score is the later chip cut, pulled back because the August letter asks for U.S. open weights in the same breath as it tries to choke the Chinese ones.",
+      "actions": [
+        {
+          "date": "2026-11-09",
+          "title": "With Warren, says Huang's relationship makes the chip cut urgent",
+          "detail": "Their joint statement says Huang's confirmation of a relationship with a suspected Chinese intelligence asset raises questions Nvidia must answer, and that Congress should pass the AI OVERWATCH Act in the defense bill to cut off pathways for China to obtain advanced chips.",
+          "src": [0]
+        },
+        {
+          "date": "2026-08-14",
+          "title": "Asks the White House to back American open-weight models",
+          "detail": "Reuters reports a Banks letter asking for incentives so U.S. companies develop open-weight models, and also to limit dependence on Chinese open-weight models and make it harder for those firms to use American semiconductors. He writes that America cannot afford to see Chinese open models proliferate and then be weaponized.",
+          "src": [1]
+        },
+        {
+          "date": "2026-04",
+          "title": "Introduces the AI OVERWATCH Act with Warren",
+          "detail": "The bill codifies restrictions on exports of the most advanced AI chips to foreign adversaries. It was included in the Senate's fiscal 2027 National Defense Authorization Act.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sens. Banks, Warren statement on national security concerns surrounding NVIDIA",
+          "publisher": "US Senate",
+          "date": "2026-11-09",
+          "url": "https://www.banks.senate.gov/news/press-releases/sens-banks-warren-statement-on-national-security-concerns-surrounding-nvidia/"
+        },
+        {
+          "title": "Republican senator urges Trump to back US open-weight AI models",
+          "publisher": "Reuters",
+          "date": "2026-08-14",
+          "url": "https://www.reuters.com/business/republican-senator-urges-trump-back-us-open-weight-ai-models-amid-industry-2026-08-14/"
+        }
+      ],
+      "reasons": [
+        "The August letter is a real ask for American open weights. That keeps him off the pause wing.",
+        "The bill that followed is a compute cut aimed at China, which is where the leading open-weight models are currently trained.",
+        "He tied that cut to Huang, the person the open camp organised behind."
+      ],
+      "tags": ["china-hawk", "export-controls", "huang", "open-weights"],
+      "dimensions": { "access": -60 },
+      "lastChecked": "2026-12-07"
+    },
+    "C001095": {
+      "score": -64,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Cotton has treated Nvidia's most advanced chips like stealth fighters: not a commercial product China gets to buy. He told 60 Minutes that Megaspeed was a vehicle for Chinese military-linked companies to reach those chips, that Huang's affair was with the CEO of what he called a Chinese communist front company, and that he wrote a chip-tracking bill Nvidia has lobbied against. He also said Commerce's investigation under Howard Lutnick took too long and that the hearings are the opening of the matter, not the end.",
+      "caution": "The chip-tracking bill number is not in the 60 Minutes transcript. The score uses Cotton's own description of the bill and of Huang.",
+      "actions": [
+        {
+          "date": "2026-12-06",
+          "title": "Says Huang's affair was with the CEO of a Chinese front company",
+          "detail": "On 60 Minutes, Cotton says Huang had an affair with the CEO of a company Cotton calls a Chinese communist front, used to get Pentagon-designated Chinese military companies access to Nvidia's chips. He says Nvidia put Megaspeed on an internal do-not-sell list in summer 2025, and that his chip-tracking bill still has not passed because Nvidia lobbied against it.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "60 Minutes transcript: the lawmakers pressing Nvidia's Jensen Huang for answers",
+          "publisher": "CBS News",
+          "date": "2026-12-06",
+          "url": "https://www.cbsnews.com/news/the-lawmakers-pressing-nvidias-jensen-huang-for-answers-60-minutes-transcript/"
+        }
+      ],
+      "reasons": [
+        "He wants a legal tracking regime on the chips, which is a tighter gate on who can run the hardware.",
+        "He aimed the argument at Huang personally, during the week the open camp's organiser was in front of Congress.",
+        "A tracking bill is not a ban on releasing weights."
+      ],
+      "tags": ["china-hawk", "export-controls", "huang"],
+      "dimensions": { "access": -64 },
+      "lastChecked": "2026-12-07"
+    },
+    "V000128": {
+      "score": -58,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Van Hollen questioned Huang at the 3 December 2026 Senate Banking hearing and then told 60 Minutes the point of the bipartisan grilling: the United States should not let China and China's military get the most advanced American chips. He called Huang flippant, said the conduct showed a disregard for U.S. security, and tied that to the relationship with Alice Huang at Megaspeed.",
+      "caution": "One interview and the hearing. No bill of his own is in this record.",
+      "actions": [
+        {
+          "date": "2026-12-06",
+          "title": "Says China should not get the most advanced U.S. chips",
+          "detail": "After the Banking hearing, Van Hollen tells 60 Minutes there is bipartisan agreement that China's military should not receive the most advanced American chips, and that Huang was flippant and showed a complete disregard for U.S. security interests.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "60 Minutes transcript: the lawmakers pressing Nvidia's Jensen Huang for answers",
+          "publisher": "CBS News",
+          "date": "2026-12-06",
+          "url": "https://www.cbsnews.com/news/the-lawmakers-pressing-nvidias-jensen-huang-for-answers-60-minutes-transcript/"
+        }
+      ],
+      "reasons": [
+        "His stated policy is to keep the leading chips out of China, the country whose labs are shipping the strongest open weights.",
+        "He used the hearing to put that case on Huang personally."
+      ],
+      "tags": ["china-hawk", "export-controls", "huang"],
+      "dimensions": { "access": -58 },
+      "lastChecked": "2026-12-07"
+    },
+    "G000574": {
+      "score": -56,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Gallego was one of the senators questioning Jensen Huang at the 3 December 2026 Banking Committee hearing on export controls. 60 Minutes aired his line from the hearing: \"I think you sold out your country.\" That is an attack on the person the open-weight camp organised behind, in a hearing built to tighten who gets the chips.",
+      "caution": "A hearing line, not a bill. The public record here is one sentence.",
+      "actions": [
+        {
+          "date": "2026-12-03",
+          "title": "Tells Huang he sold out the country",
+          "detail": "During the Senate Banking hearing, Gallego tells Huang: \"I think you sold out your country.\" 60 Minutes broadcast the line on 6 December.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "60 Minutes transcript: the lawmakers pressing Nvidia's Jensen Huang for answers",
+          "publisher": "CBS News",
+          "date": "2026-12-06",
+          "url": "https://www.cbsnews.com/news/the-lawmakers-pressing-nvidias-jensen-huang-for-answers-60-minutes-transcript/"
+        }
+      ],
+      "reasons": [
+        "The line is aimed at Huang, not at a model-release policy.",
+        "The hearing he said it in was about keeping advanced chips from China."
+      ],
+      "tags": ["china-hawk", "huang"],
+      "dimensions": { "access": -56 },
+      "lastChecked": "2026-12-07"
+    },
+    "B001319": {
+      "score": -56,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Britt questioned Huang on 3 December 2026 and then posted that Nvidia has advocated against export controls and that his mistakes were arrogance, not naivety.",
+      "caution": "The 4 December post is cut off after 'The American people deserve.' No domestic weights ban.",
+      "actions": [
+        {
+          "date": "2026-12-04",
+          "title": "Says Nvidia fought the export controls",
+          "detail": "She says Huang confirmed the CCP is a national security risk, that Nvidia has advocated against export controls, and that the chips keep turning up in China.",
+          "src": [1]
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Calls Huang arrogant, not naive",
+          "detail": "She posts that the mistakes at Nvidia were arrogance, not naivety. The AP reported the same line from her remarks to reporters.",
+          "src": [2, 0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Nvidia CEO Jensen Huang testifies before Congress",
+          "publisher": "AP",
+          "date": "2026-12-03",
+          "url": "https://apnews.com/live/jensen-huang-nvidia-congress-news-updates-12-3-2026"
+        },
+        {
+          "title": "Nvidia has advocated against export controls",
+          "publisher": "X / @SenKatieBritt",
+          "date": "2026-12-04",
+          "url": "https://x.com/SenKatieBritt/status/2128643808019484703"
+        },
+        {
+          "title": "The mistakes were arrogance, not naivety",
+          "publisher": "X / @SenKatieBritt",
+          "date": "2026-12-03",
+          "url": "https://x.com/SenKatieBritt/status/2128574205566279684"
+        }
+      ],
+      "reasons": [
+        "Her own posts put Nvidia's opposition to export controls at the center of the hearing.",
+        "The target is Huang, not a domestic release rule."
+      ],
+      "tags": ["china-hawk", "huang", "export-controls"],
+      "dimensions": { "access": -56 },
+      "lastChecked": "2026-12-07"
+    },
+    "C001113": {
+      "score": -52,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Cortez Masto questioned Huang at the 3 December Banking hearing. 60 Minutes aired her line: she did not know whether it was willful blindness or plain incompetence. It is the same attack the House chairs made after the closed-door session, aimed at Huang's grasp of where the chips went.",
+      "caution": "A hearing line. No separate bill is cited here.",
+      "actions": [
+        {
+          "date": "2026-12-03",
+          "title": "Calls it willful blindness or incompetence",
+          "detail": "At the Senate Banking hearing, Cortez Masto tells Huang she does not know whether his account is willful blindness or plain incompetence. 60 Minutes broadcast the line.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "60 Minutes transcript: the lawmakers pressing Nvidia's Jensen Huang for answers",
+          "publisher": "CBS News",
+          "date": "2026-12-06",
+          "url": "https://www.cbsnews.com/news/the-lawmakers-pressing-nvidias-jensen-huang-for-answers-60-minutes-transcript/"
+        }
+      ],
+      "reasons": [
+        "The line rejects Huang's account of chip diversion.",
+        "It is one sentence from the hearing, not a legislative program."
+      ],
+      "tags": ["china-hawk", "huang"],
+      "dimensions": { "access": -52 },
+      "lastChecked": "2026-12-07"
+    },
+    "R000618": {
+      "score": -50,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Ricketts questioned Huang at the 3 December 2026 Senate Banking hearing. 60 Minutes aired the line: \"I don't believe a single word that you say.\" The placement is that sentence. It is an attack on Huang's credibility in the hearing about where the chips went, and it is not a bill.",
+      "caution": "One broadcast line. Enough to place him. Not enough to put him with the members who wrote a bill.",
+      "actions": [
+        {
+          "date": "2026-12-03",
+          "title": "Says he does not believe Huang",
+          "detail": "During the Banking hearing, Ricketts tells Huang: \"I don't believe a single word that you say.\" 60 Minutes broadcast the line on 6 December.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "60 Minutes transcript: the lawmakers pressing Nvidia's Jensen Huang for answers",
+          "publisher": "CBS News",
+          "date": "2026-12-06",
+          "url": "https://www.cbsnews.com/news/the-lawmakers-pressing-nvidias-jensen-huang-for-answers-60-minutes-transcript/"
+        }
+      ],
+      "reasons": [
+        "He used the export-control hearing to say Huang's testimony was not credible.",
+        "There is no bill or pause proposal in the record used here."
+      ],
+      "tags": ["china-hawk", "huang"],
+      "dimensions": { "access": -50 },
+      "lastChecked": "2026-12-07"
+    },
+    "K000393": {
+      "score": -58,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Kennedy questioned Huang at the 3 December 2026 Banking hearing and did not buy the account. He laid out Alice Huang buying billions in Nvidia chips for data centers whose main customers were Chinese companies on the Pentagon's military list, asked why that raised no red flag, and when Huang said it did not, asked whether he thought Elvis was still alive. Fortune reports that a year earlier Kennedy skipped a closed-door Banking meeting with Huang because he did not consider him a credible source on selling chips to China.",
+      "caution": "The Elvis line is a jab. The placement is the chip argument underneath it.",
+      "actions": [
+        {
+          "date": "2026-12-03",
+          "title": "Asks Huang if he thinks Elvis is still alive",
+          "detail": "After Huang says the Megaspeed relationship raised no red flag, Kennedy asks if he thinks Elvis is still alive, and whether he thinks he can land on the sun at night. He also asked whether Huang had given Alice Huang unsupervised access to his phone and computer.",
+          "src": [0, 1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kennedy presses Nvidia CEO Jensen Huang on potential national security risks",
+          "publisher": "US Senate",
+          "date": "2026-12-03",
+          "url": "https://www.kennedy.senate.gov/2026/12/03/kennedy-presses-nvidia-ceo-jensen-huang-on-potential-national-security-risks-ive-seen-this-vampire-movie-before/"
+        },
+        {
+          "title": "Senators baffled by Jensen Huang's nonanswers on Alice Huang",
+          "publisher": "Fortune",
+          "date": "2026-12-03",
+          "url": "https://fortune.com/2026/12/03/jensen-huang-senate-hearing-kennedy-elvis-alice-huang-nvidia/"
+        }
+      ],
+      "reasons": [
+        "He has treated Huang as the wrong person to trust on which chips reach China.",
+        "The hearing line is about chips ending up with Pentagon-listed Chinese military companies.",
+        "He has not filed a weight-licensing bill. The score is the hearing."
+      ],
+      "tags": ["china-hawk", "huang", "export-controls"],
+      "dimensions": { "access": -58 },
+      "lastChecked": "2026-12-07"
+    },
+    "K000394": {
+      "score": -60,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Kim used his Banking hearing time on the open-weights fight itself. He asked Huang whether China is running industrial-scale distillation of American models, cited Anthropic's figure of 160 million Claude exchanges from 24,000 fraudulent accounts, and asked whether Nvidia chips were used by labs such as DeepSeek to do it. Huang said almost every model company distills and that those questions were for Anthropic. Kim treated the practice as theft. CNBC reported two days later that the Washington drubbing has open-weight developers on edge.",
+      "caution": "One hearing exchange. He is not a sponsor of the superintelligence ban.",
+      "actions": [
+        {
+          "date": "2026-12-03",
+          "title": "Presses Huang on distillation, citing Anthropic",
+          "detail": "Kim asks if China is distilling American models at industrial scale, cites more than 160 million Claude exchanges from 24,000 fraudulent accounts, and asks whether Nvidia chips were used by Chinese models such as DeepSeek. Huang says almost every lab distills and that the Anthropic figures are questions for Anthropic.",
+          "src": [0, 1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Huang downplays Chinese AI copycat campaigns",
+          "publisher": "Fox News",
+          "date": "2026-12-03",
+          "url": "https://www.foxnews.com/live-news/jensen-huang-cryptography-ai-hearing-december-3"
+        },
+        {
+          "title": "Jensen Huang drubbing in Washington has open-source developers on edge",
+          "publisher": "CNBC",
+          "date": "2026-12-05",
+          "url": "https://www.cnbc.com/2026/12/05/jensen-huang-dc-hearings-china-open-weight-ai-models.html"
+        }
+      ],
+      "reasons": [
+        "Distillation is how several leading open-weight models got capable. Treating it as theft is a move against those releases.",
+        "He brought Anthropic's account into the hearing and aimed it at the chips Huang sells."
+      ],
+      "tags": ["distillation", "open-weights", "huang"],
+      "dimensions": { "access": -60 },
+      "lastChecked": "2026-12-07"
+    },
+    "S001208": {
+      "score": -84,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "On 7 December 2026 Slotkin published her own AI plan. It calls for an immediate pause on frontier-model development and on recursive self-improvement, a pause on data-center buildout until states write guardrails, and a stop on selling the highest-capacity chips to China. During that pause she wants a Joint Select Committee on AI, modelled on the 1946 Joint Committee on Atomic Energy, with authority to write legislation, plus a new AI Safety Agency that would set binding rules, run pre-deployment tests, and fine or prosecute violators.",
+      "caution": "The March bill is about autonomous weapons, surveillance and nuclear launch authority. The score is the December plan. The committee is a proposed rules change, not a statute yet.",
+      "actions": [
+        {
+          "date": "2026-12-07",
+          "title": "Calls for a frontier pause and a pre-deployment agency",
+          "detail": "Her fact sheet asks for an immediate pause on frontier-model development, recursive self-improvement, data-center buildout, and sales of the highest-capacity chips to China. It proposes an AI Safety Agency with binding rules and pre-deployment testing, and a bicameral Joint Select Committee with full legislative authority.",
+          "src": [0, 1]
+        },
+        {
+          "date": "2026-12-02",
+          "title": "Asks Democrats to create the committee in the next Congress",
+          "detail": "A dear-colleague letter proposes a Senate Democratic rules change requiring an 18-member Joint Select Committee on AI, 10 Democrats and 8 Republicans, with authority to develop legislation for expedited consideration.",
+          "src": [2]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Senator Elissa Slotkin AI plan fact sheet",
+          "publisher": "US Senate",
+          "date": "2026-12-07",
+          "url": "https://www.slotkin.senate.gov/wp-content/uploads/2026/12/2026.12.7-AI-Plan-Fact-Sheet.pdf"
+        },
+        {
+          "title": "Slotkin rolls out an AI plan for oversight, a bill of rights, and corporate accountability",
+          "publisher": "US Senate",
+          "date": "2026-12-07",
+          "url": "https://www.slotkin.senate.gov/2026/12/07/slotkin-rolls-out-ai-plan-for-critical-ai-oversight-an-ai-bill-of-rights-and-corporate-accountability/"
+        },
+        {
+          "title": "Proposed AI Joint Select Committee rules change",
+          "publisher": "US Senate",
+          "date": "2026-12-02",
+          "url": "https://www.slotkin.senate.gov/wp-content/uploads/2026/12/Proposed-AI-Joint-Select-Committee-Rules-Change.pdf"
+        }
+      ],
+      "reasons": [
+        "A pause on frontier development is the closed camp's central ask, and she put it in her own plan.",
+        "A pre-deployment testing agency with the power to fine and prosecute is a license to release."
+      ],
+      "tags": ["pause", "regulation", "pre-deployment"],
+      "dimensions": { "access": -84 },
+      "lastChecked": "2026-12-07"
+    },
+    "H001089": {
+      "score": -76,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "On 29 September 2025 Hawley and Richard Blumenthal introduced the Artificial Intelligence Risk Evaluation Act. It would stand up an evaluation program at the Department of Energy and prohibit deployment of an advanced system until the developer had complied. The bill's own definition of deploy includes releasing an open-source system outside the developer's custody.",
+      "actions": [
+        {
+          "date": "2025-09-29",
+          "title": "Introduces a pre-deployment evaluation bill that covers open-source release",
+          "detail": "S. 2938 requires developers of advanced systems to give the Energy Department information on request and bars deployment until they comply. Deploy includes releasing an open-source system.",
+          "src": [0, 1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Hawley, Blumenthal introduce bipartisan AI evaluation legislation",
+          "publisher": "US Senate",
+          "date": "2025-09-29",
+          "url": "https://www.hawley.senate.gov/hawley-blumenthal-introduce-bipartisan-ai-evaluation-legislation-to-put-americans-first/"
+        },
+        {
+          "title": "S. 2938, Artificial Intelligence Risk Evaluation Act",
+          "publisher": "Congress.gov",
+          "date": "2025-09-29",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/pdf/BILLS-119s2938is.pdf"
+        }
+      ],
+      "reasons": [
+        "The gate is mandatory and it attaches before release.",
+        "Open-source publication is named in the definition of deployment."
+      ],
+      "tags": ["pre-deployment", "open-weights", "regulation"],
+      "dimensions": { "access": -76 },
+      "lastChecked": "2026-12-07"
+    },
+    "B001277": {
+      "score": -72,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Blumenthal is the Democratic cosponsor of Hawley's 29 September 2025 evaluation bill. The bill text he signed treats an open-source release as deployment and blocks that deployment until the developer has complied with the Energy Department program.",
+      "actions": [
+        {
+          "date": "2025-09-29",
+          "title": "Cosponsors a pre-deployment gate that includes open-source release",
+          "detail": "Blumenthal joins S. 2938. The bill prohibits deployment, defined to include an open-source release, until program requirements are met.",
+          "src": [0, 1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Hawley, Blumenthal introduce bipartisan AI evaluation legislation",
+          "publisher": "US Senate",
+          "date": "2025-09-29",
+          "url": "https://www.hawley.senate.gov/hawley-blumenthal-introduce-bipartisan-ai-evaluation-legislation-to-put-americans-first/"
+        },
+        {
+          "title": "S. 2938, Artificial Intelligence Risk Evaluation Act",
+          "publisher": "Congress.gov",
+          "date": "2025-09-29",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/pdf/BILLS-119s2938is.pdf"
+        }
+      ],
+      "reasons": [
+        "He put his name on a bill that withholds release, including open-source release, until a federal office is satisfied."
+      ],
+      "tags": ["pre-deployment", "open-weights", "regulation"],
+      "dimensions": { "access": -72 },
+      "lastChecked": "2026-12-07"
+    },
+    "C001098": {
+      "score": 40,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "open",
+      "summary": "On 7 December 2026 Cruz said taking Jensen Huang out as Nvidia's CEO makes it more likely that China wins the AI race. On 10 September 2025 he said government should enable AI, not inhibit it, and introduced the SANDBOX Act so a developer can request a two-year waiver from a federal rule. He has not required weights to be released, and he has not tried to ban a release.",
+      "caution": "The December remarks defend Huang's job. They are not a requirement to release weights. Blocking state AI laws can also shelter a closed lab.",
+      "actions": [
+        {
+          "date": "2026-12-07",
+          "title": "Says removing Huang makes a Chinese win more likely",
+          "detail": "Cruz says Nvidia is perhaps the most important company in the world, that pounding on Huang puts America at greater risk, and that taking him out as CEO makes it more likely China wins. He says the spy and export-control allegations now appear false.",
+          "src": [1, 2]
+        },
+        {
+          "date": "2025-09-10",
+          "title": "Says AI policy should enable builders, and files a regulatory sandbox",
+          "detail": "Cruz praises the administration plan for enabling rather than inhibiting AI and introduces the SANDBOX Act. Existing criminal, consumer, contract, negligence and copyright law still apply.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sen. Cruz: AI policy should harness the power of American ingenuity",
+          "publisher": "US Senate",
+          "date": "2025-09-10",
+          "url": "https://www.commerce.senate.gov/press/rep/release/sen-cruz-ai-policy-should-harness-the-power-of-american-ingenuity/"
+        },
+        {
+          "title": "Ted Cruz defends Nvidia CEO Jensen Huang against national security claims",
+          "publisher": "The Hill",
+          "date": "2026-12-07",
+          "url": "https://thehill.com/homenews/senate/6264471-cruz-defends-nvidia-ceo/"
+        },
+        {
+          "title": "Cruz on Jensen Huang and the AI race",
+          "publisher": "X / @firesidealpha",
+          "date": "2026-12-07",
+          "url": "https://x.com/firesidealpha/status/2130049969428336642"
+        }
+      ],
+      "reasons": [
+        "He is on the record that removing Huang makes a Chinese win more likely.",
+        "Enable, not inhibit, is the open direction on who gets to build and ship.",
+        "Neither statement defends the download itself."
+      ],
+      "tags": ["deregulation", "sandbox", "huang"],
+      "dimensions": { "access": 40 },
+      "lastChecked": "2026-12-07"
+    },
+    "E000300": {
+      "score": 76,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "open",
+      "summary": "Evans introduced H.R. 10152, the Open-Source AI Leadership Act, on 27 August 2026. Nothing in the act may be read to authorize the Commerce Secretary to ban, restrict, or otherwise make unavailable an open model. An open model is defined as weights publicly released for download, or a license that allows use, modification and redistribution. The Energy and Commerce Committee ordered it reported on 16 September 2026, 26 to 21. It had no cosponsors and has not had a floor vote.",
+      "actions": [
+        {
+          "date": "2026-09-16",
+          "title": "Committee advances the bill that forbids a ban on open models",
+          "detail": "Energy and Commerce orders H.R. 10152 reported, 26 to 21. The rule of construction says the Secretary is not authorized to ban, restrict, or make an open model unavailable.",
+          "src": [0]
+        },
+        {
+          "date": "2026-08-27",
+          "title": "Introduces the Open-Source AI Leadership Act",
+          "detail": "The bill directs Commerce to remove barriers to American open models and to publish a risk assessment of foreign-adversary models. It does not authorize a ban.",
+          "src": [0, 1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10152, Open-Source AI Leadership Act",
+          "publisher": "Congress.gov",
+          "date": "2026-08-27",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10152/text"
+        },
+        {
+          "title": "H.R. 10152 as introduced",
+          "publisher": "GovInfo",
+          "date": "2026-08-27",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr10152ih/html/BILLS-119hr10152ih.htm"
+        }
+      ],
+      "reasons": [
+        "A sitting member wrote the sentence that says the government may not make an open model unavailable.",
+        "The foreign-model assessment is a report, not a prohibition."
+      ],
+      "tags": ["open-weights", "legislation"],
+      "dimensions": { "access": 76 },
+      "lastChecked": "2026-12-07"
+    },
+    "P000603": {
+      "score": 38,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "open",
+      "summary": "On 4 December 2026 Paul asked why Congress would kill Nvidia, which he called America's most profitable chip company, in the name of stopping China from winning the AI race. One post. It does not say weights should be downloadable.",
+      "caution": "One post. It defends Nvidia the company. It is not a weights bill.",
+      "actions": [
+        {
+          "date": "2026-12-04",
+          "title": "Asks why Congress would kill Nvidia to beat China",
+          "detail": "Paul says alarm that China will win the AI race sits next to a move that could kill Nvidia, and calls that ironic.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Could Congress kill Nvidia and help China win",
+          "publisher": "X / @SenRandPaul",
+          "date": "2026-12-04",
+          "url": "https://x.com/SenRandPaul/status/2128979912006738259"
+        }
+      ],
+      "reasons": [
+        "He treats taking Nvidia down as a gift to China.",
+        "The post does not defend downloadable weights."
+      ],
+      "tags": ["nvidia", "china"],
+      "dimensions": { "access": 38 },
+      "lastChecked": "2026-12-07"
+    },
+    "F000479": {
+      "score": 34,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "open",
+      "summary": "Fetterman said America has to lead AI development and rejected hyperbole about data centers and AI doomsdaying. He has not asked for weights to be released.",
+      "caution": "He wants the United States to build and win. He has not said the weights should be downloadable.",
+      "actions": [
+        {
+          "date": "2026-08-22",
+          "title": "Rejects AI doomsdaying and the data-center panic",
+          "detail": "He says China benefits from the overreaction, and that he rejects pandering about data centers or AI doomsdaying.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Fetterman rejects AI doomsdaying",
+          "publisher": "X / @SenFettermanPA",
+          "date": "2026-08-22",
+          "url": "https://x.com/SenFettermanPA/status/2091157772649873870"
+        }
+      ],
+      "reasons": [
+        "Rejecting a development panic is the open direction.",
+        "Leading the race is not publishing weights."
+      ],
+      "tags": ["development"],
+      "dimensions": { "access": 34 },
+      "lastChecked": "2026-12-07"
+    },
+    "M001243": {
+      "score": -34,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "On 3 December 2026 McCormick urged passage of the AI OVERWATCH Act and three other chip-security bills. On 7 December he said who leads Nvidia is for the board, not politicians.",
+      "caution": "The posts are about chips and who may be CEO. They are not a ban on American open weights.",
+      "actions": [
+        {
+          "date": "2026-12-03",
+          "title": "Asks the Senate to pass OVERWATCH and three other chip bills",
+          "detail": "He lists the Remote Access Security Act, the AI OVERWATCH Act, the Chip Security Act, and the MATCH Act.",
+          "src": [0]
+        },
+        {
+          "date": "2026-12-07",
+          "title": "Says politicians should not pick Nvidia's CEO",
+          "detail": "The decision on who leads Nvidia is for its board, not for politicians.",
+          "src": [1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Pass OVERWATCH, the Chip Security Act, and MATCH",
+          "publisher": "X / @SenMcCormickPA",
+          "date": "2026-12-03",
+          "url": "https://x.com/SenMcCormickPA/status/2128324022819577880"
+        },
+        {
+          "title": "Who leads Nvidia is for the board",
+          "publisher": "X / @SenMcCormickPA",
+          "date": "2026-12-07",
+          "url": "https://x.com/SenMcCormickPA/status/2129990207974133881"
+        }
+      ],
+      "reasons": [
+        "Urging the AI OVERWATCH Act is a closed move.",
+        "He is not asking politicians to remove Huang."
+      ],
+      "tags": ["export-controls", "overwatch"],
+      "dimensions": { "access": -34 },
+      "lastChecked": "2026-12-07"
+    },
+    "W000779": {
+      "score": -46,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Wyden said Huang's reinstatement shows national security is for sale, and that he is investigating the administration's help for Nvidia's advanced-chip sales.",
+      "caution": "The posts do not propose a ban on releasing weights.",
+      "actions": [
+        {
+          "date": "2026-11-23",
+          "title": "Says Huang's reinstatement put national security up for sale",
+          "detail": "He says the reinstatement shows national security is for sale, and that letting China plunder American technology has a price.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Huang's reinstatement shows national security is for sale",
+          "publisher": "X / @RonWyden",
+          "date": "2026-11-23",
+          "url": "https://x.com/RonWyden/status/2124895880591352153"
+        }
+      ],
+      "reasons": [
+        "Using the chip fight to go after Huang's return is the closed direction."
+      ],
+      "tags": ["nvidia", "huang"],
+      "dimensions": { "access": -46 },
+      "lastChecked": "2026-12-07"
+    },
+    "B001288": {
+      "score": -48,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Booker said advanced AI has to stay safe and under human control, and called a push to fully automate AI research dangerous.",
+      "caution": "This is a control-of-development position. It is not a statute that bans a download.",
+      "actions": [
+        {
+          "date": "2026-11-22",
+          "title": "Says the technology has to stay under human control",
+          "detail": "He says the medical promise counts only if AI is safe, secure, and under human control.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "AI has to be under human control",
+          "publisher": "X / @SenBooker",
+          "date": "2026-11-22",
+          "url": "https://x.com/SenBooker/status/2124639275538870415"
+        }
+      ],
+      "reasons": [
+        "Requiring human control of development is a gate on who may build."
+      ],
+      "tags": ["safety"],
+      "dimensions": { "access": -48 },
+      "lastChecked": "2026-12-07"
+    },
+    "J000294": {
+      "score": -50,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "On 23 November 2026 Jeffries called Nvidia's decision to reinstate Jensen Huang egregious. The linked statement is not quoted because it is not in the post.",
+      "caution": "The card is the post. The attached statement was not in the post text.",
+      "actions": [
+        {
+          "date": "2026-11-23",
+          "title": "Calls Huang's reinstatement egregious",
+          "detail": "Jeffries labels the decision to bring Huang back as CEO egregious.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Statement on Nvidia reinstating Jensen Huang",
+          "publisher": "X / @RepJeffries",
+          "date": "2026-11-23",
+          "url": "https://x.com/RepJeffries/status/2124938809129439731"
+        }
+      ],
+      "reasons": [
+        "Opposing Huang's return is a move against the open camp's organizer."
+      ],
+      "tags": ["huang"],
+      "dimensions": { "access": -50 },
+      "lastChecked": "2026-12-07"
+    },
+    "M001157": {
+      "score": -52,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "McCaul said the United States should immediately pause advanced AI chip shipments to China, and later demanded a briefing if officials no longer treat Huang as a threat.",
+      "caution": "The posts are about chips to China and whether Huang is a threat. They are not a domestic weights ban.",
+      "actions": [
+        {
+          "date": "2026-11-08",
+          "title": "Says pause advanced AI chip shipments to China",
+          "detail": "He says the US should immediately pause those shipments until national security is assured.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Pause advanced AI chip shipments to China",
+          "publisher": "X / @RepMcCaul",
+          "date": "2026-11-08",
+          "url": "https://x.com/RepMcCaul/status/2119545238687539227"
+        }
+      ],
+      "reasons": [
+        "A pause on advanced chips, tied to the Huang episode, is the closed use of export control."
+      ],
+      "tags": ["export-controls", "huang"],
+      "dimensions": { "access": -52 },
+      "lastChecked": "2026-12-07"
+    },
+    "S001150": {
+      "score": -56,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "On 3 December 2026 Schiff announced a safety package to put guardrails on advanced AI development by requiring monitors. The post cuts off before saying what the monitors do.",
+      "caution": "The monitor sentence is cut off in the post. The score does not invent powers the text does not state.",
+      "actions": [
+        {
+          "date": "2026-12-03",
+          "title": "Announces guardrails and monitors for advanced AI development",
+          "detail": "He says frontier models may threaten society and that the package requires monitors on advanced development.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Safety package for advanced AI development",
+          "publisher": "X / @SenAdamSchiff",
+          "date": "2026-12-03",
+          "url": "https://x.com/SenAdamSchiff/status/2128620524670476352"
+        }
+      ],
+      "reasons": [
+        "A required monitor on advanced development is a gate on who may build and ship."
+      ],
+      "tags": ["safety", "development"],
+      "dimensions": { "access": -56 },
+      "lastChecked": "2026-12-07"
+    },
+    "S000148": {
+      "score": -58,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Schumer said Huang shipped extremely advanced chips to China in violation of export-control law, and that Huang could not be trusted after the Banking hearing.",
+      "caution": "The posts state the export-law violation as fact. This file uses them as his position, not as a court finding.",
+      "actions": [
+        {
+          "date": "2026-11-24",
+          "title": "Says Huang violated export-control law",
+          "detail": "He compares the shipments to selling rocket engines to the Soviets during the Space Race.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Huang shipped advanced chips to China",
+          "publisher": "X / @SenSchumer",
+          "date": "2026-11-24",
+          "url": "https://x.com/SenSchumer/status/2125288276034543676"
+        }
+      ],
+      "reasons": [
+        "The Democratic leader argued Huang broke export law and should not have been brought back."
+      ],
+      "tags": ["huang", "export-controls"],
+      "dimensions": { "access": -58 },
+      "lastChecked": "2026-12-07"
+    },
+    "W000805": {
+      "score": -64,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Warner's S. 5576, with Schatz and Kim, creates an AI Safety Board. A developer must give the board access to a frontier model, including the weights, 45 days before putting it into commerce.",
+      "caution": "Frontier models only. The duty is access for the board plus a safety plan, not a prohibition on open weights.",
+      "actions": [
+        {
+          "date": "2026-09-29",
+          "title": "Files the bill that demands the weights before release",
+          "detail": "Forty-five days before a frontier model enters commerce, the developer must give the board the weights and what is needed to run the model.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "S. 5576, Artificial Intelligence Risk Management and Security Act",
+          "publisher": "Congress.gov",
+          "date": "2026-09-29",
+          "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5576/text"
+        }
+      ],
+      "reasons": [
+        "Handing a government board the weights before release is a gate on who may ship."
+      ],
+      "tags": ["pre-release", "weights"],
+      "dimensions": { "access": -64 },
+      "lastChecked": "2026-12-07"
+    },
+    "K000367": {
+      "score": -66,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "On 19 September 2026 Klobuchar said she is writing bipartisan legislation to stop dangerous AI models before they hit the market.",
+      "caution": "The bill text was not in the post. The score is that sentence, not a section number.",
+      "actions": [
+        {
+          "date": "2026-09-19",
+          "title": "Says stop dangerous models before they hit the market",
+          "detail": "She says Congress cannot wait.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Stop dangerous AI models before they hit the market",
+          "publisher": "X / @SenAmyKlobuchar",
+          "date": "2026-09-19",
+          "url": "https://x.com/SenAmyKlobuchar/status/2101301390874136614"
+        }
+      ],
+      "reasons": [
+        "Stopping a model before it can be released is the closed direction."
+      ],
+      "tags": ["pre-release"],
+      "dimensions": { "access": -66 },
+      "lastChecked": "2026-12-07"
+    },
+    "G000586": {
+      "score": -80,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "García is an original cosponsor of H.R. 10538, the ban on artificial superintelligence and the pause on advanced development. On 9 September 2026 he wrote that Congress must ban AI superintelligence and pause data-center construction and advanced AI development.",
+      "caution": "The post continues into a demand for independent review that the text cut off. The score uses the ban and the pause.",
+      "actions": [
+        {
+          "date": "2026-09-24",
+          "title": "Original cosponsor of the superintelligence ban",
+          "detail": "His name is on H.R. 10538 as introduced. The bill bars release of an advanced system before a pre-deployment approval and pauses advanced development.",
+          "src": [0, 1]
+        },
+        {
+          "date": "2026-09-09",
+          "title": "Says ban superintelligence and pause advanced development",
+          "detail": "García says Congress must ban AI superintelligence and pause data-center construction and advanced AI development.",
+          "src": [2]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538, Ban Artificial Superintelligence Act of 2026",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538"
+        },
+        {
+          "title": "H.R. 10538 introduced text",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/119/bills/hr10538/BILLS-119hr10538ih.htm"
+        },
+        {
+          "title": "Ban AI superintelligence and pause advanced development",
+          "publisher": "X / @RepChuyGarcia",
+          "date": "2026-09-09",
+          "url": "https://x.com/RepChuyGarcia/status/2097795378905018543"
+        }
+      ],
+      "reasons": [
+        "A statutory pause and a ban on superintelligence stop training and release.",
+        "He said the pause himself, and he is an original cosponsor."
+      ],
+      "tags": ["pause", "superintelligence-ban"],
+      "dimensions": { "access": -80 },
+      "lastChecked": "2026-12-07"
+    },
+    "O000172": {
+      "score": -72,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Ocasio-Cortez cosponsored H.R. 10538 on 28 September 2026, the ban on superintelligence and the pause on advanced development. In October she backed a New York moratorium on data-center construction.",
+      "caution": "The September signature is the ban. Her autumn posts are about data centers and an FAA tool.",
+      "actions": [
+        {
+          "date": "2026-10-08",
+          "title": "Backs a New York moratorium on data-center construction",
+          "detail": "With Governor Hochul she points to the state moratorium and says Big Tech has to answer for air, water, and climate.",
+          "src": [2]
+        },
+        {
+          "date": "2026-09-28",
+          "title": "Cosponsors the superintelligence ban",
+          "detail": "She joins H.R. 10538, which pauses advanced development and requires pre-deployment approval before release.",
+          "src": [0, 1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538, Ban Artificial Superintelligence Act of 2026",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538"
+        },
+        {
+          "title": "H.R. 10538 cosponsors",
+          "publisher": "Congress.gov",
+          "date": "2026-09-28",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538/cosponsors"
+        },
+        {
+          "title": "New York moratorium on data center construction",
+          "publisher": "X / @RepAOC",
+          "date": "2026-10-08",
+          "url": "https://x.com/RepAOC/status/2108306197430550931"
+        }
+      ],
+      "reasons": [
+        "Her name is on the bill that pauses advanced training and bans superintelligence.",
+        "She is publicly for stopping new data-center construction."
+      ],
+      "tags": ["pause", "superintelligence-ban", "data-centers"],
+      "dimensions": { "access": -72 },
+      "lastChecked": "2026-12-07"
+    },
+    "T000469": {
+      "score": -66,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Tonko cosponsored H.R. 10538 on 13 October 2026. He had already said Congress should not leave until it reins AI in, and after Huang's return he said full-speed development damns safety.",
+      "caution": "He joined in October. He is not an original sponsor.",
+      "actions": [
+        {
+          "date": "2026-11-23",
+          "title": "Says full-speed AI development damns safety",
+          "detail": "After Huang's return, Tonko says the administration is pushing AI development with national security and safety damned.",
+          "src": [2]
+        },
+        {
+          "date": "2026-10-13",
+          "title": "Cosponsors the superintelligence pause",
+          "detail": "He joins H.R. 10538.",
+          "src": [0, 1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538, Ban Artificial Superintelligence Act of 2026",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538"
+        },
+        {
+          "title": "H.R. 10538 cosponsors",
+          "publisher": "Congress.gov",
+          "date": "2026-10-13",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538/cosponsors"
+        },
+        {
+          "title": "Full steam ahead for AI development, safety be damned",
+          "publisher": "X / @RepPaulTonko",
+          "date": "2026-11-23",
+          "url": "https://x.com/RepPaulTonko/status/2124883391027773454"
+        }
+      ],
+      "reasons": [
+        "He signed the bill that pauses advanced development and gates a release on approval.",
+        "His own line is that full-speed development is the failure."
+      ],
+      "tags": ["pause", "superintelligence-ban", "huang"],
+      "dimensions": { "access": -66 },
+      "lastChecked": "2026-12-07"
+    },
+    "S001194": {
+      "score": -62,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Schatz is an original cosponsor of S. 5576. Forty-five days before a frontier model enters commerce, the developer must give an AI Safety Board access to the model, including the weights.",
+      "caution": "His posts say act now. They do not describe the weight handover. The handover is in the bill.",
+      "actions": [
+        {
+          "date": "2026-09-29",
+          "title": "Cosponsors the bill that demands the weights before release",
+          "detail": "S. 5576, Warner for himself, Schatz, and Kim, requires the weights 45 days before a frontier model enters commerce.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "S. 5576, Artificial Intelligence Risk Management and Security Act",
+          "publisher": "Congress.gov",
+          "date": "2026-09-29",
+          "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5576/text"
+        }
+      ],
+      "reasons": [
+        "Handing a government board the weights before a frontier release is a gate on who may ship."
+      ],
+      "tags": ["pre-release", "safety-board", "weights"],
+      "dimensions": { "access": -62 },
+      "lastChecked": "2026-12-07"
+    },
+    "G000583": {
+      "score": -58,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "In late November 2026 Gottheimer called for mandatory pre-deployment reviews and wrote that researchers inside the leading labs say their internal models are too powerful to release safely.",
+      "caution": "The posts are cut off before a bill title. The score uses the complete sentences. A June 2025 public-compute cosponsorship is outside this window.",
+      "actions": [
+        {
+          "date": "2026-11-26",
+          "title": "Calls for mandatory pre-deployment reviews",
+          "detail": "He says a hands-off approach will not work and lists mandatory and timely pre-deployment reviews.",
+          "src": [0]
+        },
+        {
+          "date": "2026-11-25",
+          "title": "Says leading models are too powerful to release safely",
+          "detail": "He cites researchers inside the labs and says Congress needs pre-deployment testing of advanced models.",
+          "src": [1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Mandatory and timely pre-deployment reviews",
+          "publisher": "X / @RepJoshG",
+          "date": "2026-11-26",
+          "url": "https://x.com/RepJoshG/status/2126043318555697289"
+        },
+        {
+          "title": "Internal models are too powerful to release safely",
+          "publisher": "X / @RepJoshG",
+          "date": "2026-11-25",
+          "url": "https://x.com/RepJoshG/status/2125680927909261354"
+        }
+      ],
+      "reasons": [
+        "A mandatory review before release, justified because the model is too powerful to ship, is there to stop the release."
+      ],
+      "tags": ["pre-release", "huang"],
+      "dimensions": { "access": -58 },
+      "lastChecked": "2026-12-07"
+    },
+    "K000377": {
+      "score": -56,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "In November 2026 Kelly said AI companies cannot police themselves and asked for independent examiners inside the companies, with rules and consequences. His jobs bill is not this score.",
+      "caution": "The posts do not include the examiner proposal's text.",
+      "actions": [
+        {
+          "date": "2026-11-25",
+          "title": "Asks for independent examiners inside the companies",
+          "detail": "He compares the gap to nuclear safeguards and says the companies need safeguards and independent examiners now.",
+          "src": [0]
+        },
+        {
+          "date": "2026-11-17",
+          "title": "Offers rules, oversight, and consequences",
+          "detail": "His proposal is real rules, real oversight, and real consequences.",
+          "src": [1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Safeguards and independent examiners in these companies",
+          "publisher": "X / @SenMarkKelly",
+          "date": "2026-11-25",
+          "url": "https://x.com/SenMarkKelly/status/2125618176075386966"
+        },
+        {
+          "title": "Real rules, real oversight, and real consequences",
+          "publisher": "X / @SenMarkKelly",
+          "date": "2026-11-17",
+          "url": "https://x.com/SenMarkKelly/status/2122820936244371625"
+        }
+      ],
+      "reasons": [
+        "Independent examiners inside the lab are a check on release."
+      ],
+      "tags": ["pre-release", "evaluation"],
+      "dimensions": { "access": -56 },
+      "lastChecked": "2026-12-07"
+    },
+    "B001292": {
+      "score": -52,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "On 2 December 2026 Beyer released a SAFE AI Act discussion draft he described as safety requirements for frontier models, and said the labs can no longer be trusted on their own word.",
+      "caution": "The post announces a discussion draft and does not include the sections.",
+      "actions": [
+        {
+          "date": "2026-12-02",
+          "title": "Releases a frontier-safety discussion draft",
+          "detail": "He says the SAFE AI Act would set safety requirements for frontier models, and that 'just trust us' is no longer acceptable.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "SAFE AI Act discussion draft for frontier safety requirements",
+          "publisher": "X / @RepDonBeyer",
+          "date": "2026-12-02",
+          "url": "https://x.com/RepDonBeyer/status/2128213875795366367"
+        }
+      ],
+      "reasons": [
+        "Frontier safety requirements, justified by refusing to trust the lab, are a check on release."
+      ],
+      "tags": ["pre-release", "safety"],
+      "dimensions": { "access": -52 },
+      "lastChecked": "2026-12-07"
+    },
+    "O000019": {
+      "score": -46,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Obernolte sponsors the FRONTIER Act, H.R. 9925. A frontier developer above 10^26 operations must have its risk framework assessed by a licensed verification organisation before deployment.",
+      "caution": "He also sponsored H.R. 2385 in March 2025, a public research-compute resource. That is why he is not with the pause. The FRONTIER Act is the current position.",
+      "actions": [
+        {
+          "date": "2026-07-23",
+          "title": "Introduces the licensed pre-deployment review",
+          "detail": "H.R. 9925 requires the risk framework to be assessed by a verification organisation licensed under the act before deployment.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 9925, the FRONTIER Act",
+          "publisher": "Congress.gov",
+          "date": "2026-07-23",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/9925/text"
+        }
+      ],
+      "reasons": [
+        "A licensed organisation must assess the risk framework before a frontier model can be deployed."
+      ],
+      "tags": ["pre-release", "gatekeeping"],
+      "dimensions": { "access": -46 },
+      "lastChecked": "2026-12-07"
+    },
+    "S001184": {
+      "score": -46,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Scott chairs the Banking Committee that questioned Huang. He demanded Nvidia preserve its export-control records and said China should not have America's most advanced AI chips.",
+      "caution": "Hearing-week posts. The 3 December post is cut off. He has not filed a domestic release ban.",
+      "actions": [
+        {
+          "date": "2026-12-05",
+          "title": "Orders Nvidia to preserve its export-control records",
+          "detail": "He says China should not have the most advanced AI chips, and that Nvidia must preserve its export-control records.",
+          "src": [0, 1]
+        }
+      ],
+      "sources": [
+        {
+          "title": "China should not have America's most advanced AI chips",
+          "publisher": "X / @SenatorTimScott",
+          "date": "2026-12-05",
+          "url": "https://x.com/SenatorTimScott/status/2129275101862334599"
+        },
+        {
+          "title": "Nvidia must preserve export-control records",
+          "publisher": "X / @SenatorTimScott",
+          "date": "2026-12-05",
+          "url": "https://x.com/SenatorTimScott/status/2129244969869185183"
+        }
+      ],
+      "reasons": [
+        "The oversight is aimed at Nvidia and Huang over who got the chips."
+      ],
+      "tags": ["huang", "export-controls", "nvidia"],
+      "dimensions": { "access": -46 },
+      "lastChecked": "2026-12-07"
+    },
+    "G000606": {
+      "score": -76,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Grijalva is an original cosponsor of H.R. 10538. Her posts treat new data centers as something to rein in.",
+      "caution": "The posts are about data centers. The ban is the signature.",
+      "actions": [
+        {
+          "date": "2026-09-24",
+          "title": "Original cosponsor of the superintelligence ban",
+          "detail": "Her name is on H.R. 10538 as introduced.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538, Ban Artificial Superintelligence Act of 2026",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538"
+        }
+      ],
+      "reasons": ["She signed the bill that pauses advanced training and bans superintelligence."],
+      "tags": ["pause", "superintelligence-ban"],
+      "dimensions": { "access": -76 },
+      "lastChecked": "2026-12-07"
+    },
+    "H001094": {
+      "score": -74,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Hoyle is an original cosponsor of H.R. 10538, the superintelligence pause.",
+      "caution": "Her October post sets conditions on data-center construction. The pause is the bill.",
+      "actions": [
+        {
+          "date": "2026-09-24",
+          "title": "Original cosponsor of the superintelligence ban",
+          "detail": "Her name is on H.R. 10538 as introduced.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538, Ban Artificial Superintelligence Act of 2026",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538"
+        }
+      ],
+      "reasons": ["She signed the bill that pauses advanced training and bans superintelligence."],
+      "tags": ["pause", "superintelligence-ban"],
+      "dimensions": { "access": -74 },
+      "lastChecked": "2026-12-07"
+    },
+    "D000530": {
+      "score": -76,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Deluzio is an original cosponsor of H.R. 10538. In October he said the country needs national action on AI safety.",
+      "caution": "The safety post does not name the bill. A December Nvidia line is about the stock bubble, not a download ban.",
+      "actions": [
+        {
+          "date": "2026-10-15",
+          "title": "Says the country needs national action on AI safety",
+          "detail": "He says real AI safety needs national action, and criticizes sending the House home.",
+          "src": [1]
+        },
+        {
+          "date": "2026-09-24",
+          "title": "Original cosponsor of the superintelligence ban",
+          "detail": "His name is on H.R. 10538 as introduced.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538, Ban Artificial Superintelligence Act of 2026",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538"
+        },
+        {
+          "title": "We need national action toward real AI safety",
+          "publisher": "X / @RepDeluzio",
+          "date": "2026-10-15",
+          "url": "https://x.com/RepDeluzio/status/2110857418976428367"
+        }
+      ],
+      "reasons": ["He signed the bill that pauses advanced training and bans superintelligence."],
+      "tags": ["pause", "superintelligence-ban"],
+      "dimensions": { "access": -76 },
+      "lastChecked": "2026-12-07"
+    },
+    "L000562": {
+      "score": -72,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Lynch is an original cosponsor of H.R. 10538. His last 87 posts of 2026 do not mention it.",
+      "caution": "The score is the cosponsorship. The official page does not discuss the bill in this window.",
+      "actions": [
+        {
+          "date": "2026-09-24",
+          "title": "Original cosponsor of the superintelligence ban",
+          "detail": "His name is on H.R. 10538 as introduced.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538, Ban Artificial Superintelligence Act of 2026",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538"
+        }
+      ],
+      "reasons": ["He signed the bill that pauses advanced training and bans superintelligence."],
+      "tags": ["pause", "superintelligence-ban"],
+      "dimensions": { "access": -72 },
+      "lastChecked": "2026-12-07"
+    },
+    "M001246": {
+      "score": -72,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Mejia is an original cosponsor of H.R. 10538. Her Anthropic post is about taxing the IPO, not about model access.",
+      "caution": "The timeline does not argue the ban. The score is the signature.",
+      "actions": [
+        {
+          "date": "2026-09-24",
+          "title": "Original cosponsor of the superintelligence ban",
+          "detail": "Her name is on H.R. 10538 as introduced.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538, Ban Artificial Superintelligence Act of 2026",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538"
+        }
+      ],
+      "reasons": ["She signed the bill that pauses advanced training and bans superintelligence."],
+      "tags": ["pause", "superintelligence-ban"],
+      "dimensions": { "access": -72 },
+      "lastChecked": "2026-12-07"
+    },
+    "V000081": {
+      "score": -72,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Velázquez is an original cosponsor of H.R. 10538. Her last 99 posts of 2026 do not mention it.",
+      "caution": "The score is the cosponsorship. The official page does not discuss the bill in this window.",
+      "actions": [
+        {
+          "date": "2026-09-24",
+          "title": "Original cosponsor of the superintelligence ban",
+          "detail": "Her name is on H.R. 10538 as introduced.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538, Ban Artificial Superintelligence Act of 2026",
+          "publisher": "Congress.gov",
+          "date": "2026-09-24",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538"
+        }
+      ],
+      "reasons": ["She signed the bill that pauses advanced training and bans superintelligence."],
+      "tags": ["pause", "superintelligence-ban"],
+      "dimensions": { "access": -72 },
+      "lastChecked": "2026-12-07"
+    },
+    "R000579": {
+      "score": -68,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Ryan cosponsored H.R. 10538 on 30 November 2026. On 9 October, before he signed, he posted in favor of New York's data-center moratorium.",
+      "caution": "He joined on 30 November, two months after introduction. The October post is the moratorium, and it predates the signature.",
+      "actions": [
+        {
+          "date": "2026-11-30",
+          "title": "Cosponsors the superintelligence ban",
+          "detail": "He joins H.R. 10538.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538 cosponsors",
+          "publisher": "Congress.gov",
+          "date": "2026-11-30",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538/cosponsors"
+        }
+      ],
+      "reasons": ["He signed the bill that pauses advanced training and bans superintelligence."],
+      "tags": ["pause", "superintelligence-ban"],
+      "dimensions": { "access": -68 },
+      "lastChecked": "2026-12-07"
+    },
+    "R000621": {
+      "score": -66,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Randall cosponsored H.R. 10538 on 1 October 2026. Her verified account returned no posts for 2026.",
+      "caution": "The bio still calls her a state senator, and the account published nothing in 2026. The score is the cosponsorship alone.",
+      "actions": [
+        {
+          "date": "2026-10-01",
+          "title": "Cosponsors the superintelligence ban",
+          "detail": "She joins H.R. 10538.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10538 cosponsors",
+          "publisher": "Congress.gov",
+          "date": "2026-10-01",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10538/cosponsors"
+        }
+      ],
+      "reasons": ["She signed the bill that pauses advanced training and bans superintelligence."],
+      "tags": ["pause", "superintelligence-ban"],
+      "dimensions": { "access": -66 },
+      "lastChecked": "2026-12-07"
+    },
+    "B001267": {
+      "score": -60,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Bennet wants an independent federal agency that can pause unsafe technology and assess powerful models before they reach the public, with penalties up to 15 percent of global revenue.",
+      "caution": "The posts do not name the bill or say the agency takes the weights. Export-intelligence lines are the chip fight.",
+      "actions": [
+        {
+          "date": "2026-09-23",
+          "title": "Asks for the power to pause a model",
+          "detail": "He says companies should face a power to pause unsafe technology and penalties of up to 15 percent of global revenue.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Power to pause unsafe technology",
+          "publisher": "X / @SenatorBennet",
+          "date": "2026-09-23",
+          "url": "https://x.com/SenatorBennet/status/2102771376025420263"
+        }
+      ],
+      "reasons": ["A federal agency that must clear a model before the public sees it is a release licence."],
+      "tags": ["pre-release", "gatekeeping"],
+      "dimensions": { "access": -60 },
+      "lastChecked": "2026-12-07"
+    },
+    "T000482": {
+      "score": -58,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Trahan introduced the FRONTIER Act with Jay Obernolte. She sells it as independent auditors inside frontier labs.",
+      "caution": "The 4 September post is cut off after 'and the government.' Obernolte sits higher because he also sponsored a public-compute bill.",
+      "actions": [
+        {
+          "date": "2026-07-23",
+          "title": "Introduces the FRONTIER Act",
+          "detail": "She and Obernolte file H.R. 9925. A licensed reviewer must assess the risk framework before deployment.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 9925, the FRONTIER Act",
+          "publisher": "Congress.gov",
+          "date": "2026-07-23",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/9925/text"
+        }
+      ],
+      "reasons": ["She wrote the bill that requires a licensed review before a frontier model is deployed, and her posts put the auditors inside the labs."],
+      "tags": ["pre-release", "gatekeeping", "frontier"],
+      "dimensions": { "access": -58 },
+      "lastChecked": "2026-12-07"
+    },
+    "H000273": {
+      "score": -56,
+      "status": "scored",
+      "confidence": "strong",
+      "trend": "closed",
+      "summary": "Hickenlooper wants independent third-party safety evaluations of the most powerful models, plus accountability and mandatory incident reporting.",
+      "caution": "The 3 December post is cut off after 'including.' Export controls in the same thread are the chip fight. He has not filed a training ban.",
+      "actions": [
+        {
+          "date": "2026-12-03",
+          "title": "Requires third-party safety evaluations",
+          "detail": "He says Congress must require independent third-party safety evaluations and hold companies accountable when their technology causes harm.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Independent third-party safety evaluations",
+          "publisher": "X / @SenatorHick",
+          "date": "2026-12-03",
+          "url": "https://x.com/SenatorHick/status/2128495598261190727"
+        }
+      ],
+      "reasons": ["Independent testing of the most powerful models is an outside check on shipping."],
+      "tags": ["pre-release", "gatekeeping"],
+      "dimensions": { "access": -56 },
+      "lastChecked": "2026-12-07"
+    },
+    "B001303": {
+      "score": -52,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Blunt Rochester says even a 1 percent chance of catastrophe is a reason to pump the brakes, and she wants frontier CEOs in for hearings.",
+      "caution": "The 9 September post is cut off after 'before it's.' She also says she wants a balance with innovation. The Huang posts are the spy-and-chips case.",
+      "actions": [
+        {
+          "date": "2026-09-09",
+          "title": "Says pump the brakes",
+          "detail": "She says a 1 percent chance AI could wipe out human life is a reason to pump the brakes and put safeguards in place.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Pump the brakes",
+          "publisher": "X / @SenLBR",
+          "date": "2026-09-09",
+          "url": "https://x.com/SenLBR/status/2097747156908011765"
+        }
+      ],
+      "reasons": ["Pumping the brakes on development is a pause."],
+      "tags": ["pause", "safety"],
+      "dimensions": { "access": -52 },
+      "lastChecked": "2026-12-07"
+    },
+    "C001088": {
+      "score": -50,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Coons says the U.S. and China are racing off a cliff, that labs have to show their safety work, and that Nvidia spent years trying to weaken export controls.",
+      "caution": "He mentions a bipartisan transparency bill and does not name it. The No Fakes post is about likeness.",
+      "actions": [
+        {
+          "date": "2026-09-17",
+          "title": "Says the race is off a cliff",
+          "detail": "He says America and China are racing off a cliff and need common ground on guardrails.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Racing each other off a cliff",
+          "publisher": "X / @ChrisCoons",
+          "date": "2026-09-17",
+          "url": "https://x.com/ChrisCoons/status/2100376796948561943"
+        }
+      ],
+      "reasons": ["The cliff frame plus a demand that labs show their work is a brake, and the Nvidia posts are about strengthening export controls."],
+      "tags": ["safety", "export-controls"],
+      "dimensions": { "access": -50 },
+      "lastChecked": "2026-12-07"
+    },
+    "M001232": {
+      "score": -50,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Delaney praised OpenAI for hitting the brakes and said Congress should move with the same urgency on AI guardrails.",
+      "caution": "The FAA SMART posts are about an air-traffic tool. The bioweapons line is a call for standards, not a method.",
+      "actions": [
+        {
+          "date": "2026-09-29",
+          "title": "Praises a lab for hitting the brakes",
+          "detail": "She says OpenAI saw serious safety concerns and hit the brakes, and that Congress should match that urgency.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "OpenAI hit the brakes",
+          "publisher": "X / @RepAprilDelaney",
+          "date": "2026-09-29",
+          "url": "https://x.com/RepAprilDelaney/status/2104752973951758648"
+        }
+      ],
+      "reasons": ["Praising a lab for stopping is a pause."],
+      "tags": ["pause", "safety"],
+      "dimensions": { "access": -50 },
+      "lastChecked": "2026-12-07"
+    },
+    "E000301": {
+      "score": -44,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Elfreth calls CAISI the government office that evaluates AI systems, and she joined the Ansari letter urging a framework to regulate AI development.",
+      "caution": "The CAISI post is cut off after 'this office is.' The letter's text is not in the post. She is not scored at Ansari's level.",
+      "actions": [
+        {
+          "date": "2026-09-25",
+          "title": "Joins the call to regulate development",
+          "detail": "With Yassamin Ansari and other House Democrats, she urges a coordinated framework with allies to regulate AI development.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "A framework with allies to regulate AI development",
+          "publisher": "X / @RepSarahElfreth",
+          "date": "2026-09-25",
+          "url": "https://x.com/RepSarahElfreth/status/2103565946048635325"
+        }
+      ],
+      "reasons": ["She treats a government evaluation office as the center of oversight."],
+      "tags": ["regulation", "gatekeeping"],
+      "dimensions": { "access": -44 },
+      "lastChecked": "2026-12-07"
+    },
+    "M000312": {
+      "score": -42,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "McGovern is leading a national moratorium on AI data centers and says the point is to rein in the AI companies.",
+      "caution": "The moratorium is on data centers, not a weights ban. Two sentences are cut off. He has not signed the superintelligence ban.",
+      "actions": [
+        {
+          "date": "2026-11-19",
+          "title": "Calls for a national data-center moratorium",
+          "detail": "He says Big Tech is threatening safety and security and that Congress must rein the companies in.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "A national moratorium on AI data centers",
+          "publisher": "X / @RepMcGovern",
+          "date": "2026-11-19",
+          "url": "https://x.com/RepMcGovern/status/2123471159304028561"
+        }
+      ],
+      "reasons": ["He is leading a pause on the buildout and names the companies as the target."],
+      "tags": ["pause", "data-centers"],
+      "dimensions": { "access": -42 },
+      "lastChecked": "2026-12-07"
+    },
+    "D000624": {
+      "score": -42,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Dingell says the country should not build AI first and regulate later, and that guardrails should prioritize safety, accountability, and human oversight.",
+      "caution": "The posts do not name a bill. Her data-center Bill of Rights is about siting and who pays. A party-line committee vote is not this score.",
+      "actions": [
+        {
+          "date": "2026-09-22",
+          "title": "Says do not build first and regulate later",
+          "detail": "She says protecting lives, freedoms, and the future comes before building first.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Do not build first and regulate later",
+          "publisher": "X / @RepDebDingell",
+          "date": "2026-09-22",
+          "url": "https://x.com/RepDebDingell/status/2102506012947382588"
+        }
+      ],
+      "reasons": ["Build-first is the path she is rejecting."],
+      "tags": ["regulation", "safety"],
+      "dimensions": { "access": -42 },
+      "lastChecked": "2026-12-07"
+    },
+    "W000790": {
+      "score": -40,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Warnock says AI companies cannot be left to regulate their own products, and he called for a data-center construction moratorium conditioned on bills, pollution, and transparency.",
+      "caution": "The deepfake post is not the score. The construction moratorium is not a training ban. The line that Huang should resign is the scandal.",
+      "actions": [
+        {
+          "date": "2026-09-14",
+          "title": "Says the companies cannot regulate themselves",
+          "detail": "He says Congress must hold AI companies accountable for product safety.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Companies cannot regulate themselves",
+          "publisher": "X / @SenatorWarnock",
+          "date": "2026-09-14",
+          "url": "https://x.com/SenatorWarnock/status/2099618575690473603"
+        }
+      ],
+      "reasons": ["Refusing self-regulation is a government check on what ships."],
+      "tags": ["regulation", "data-centers"],
+      "dimensions": { "access": -40 },
+      "lastChecked": "2026-12-07"
+    },
+    "B001321": {
+      "score": -40,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Barrett introduced H.R. 10768 to put an Office of Artificial Intelligence and Emerging Technology Threats in the Executive Office of the President, and he wants an international AI guardrail treaty.",
+      "caution": "The 9 October post is cut off after 'prepare us for.' Data-center secrecy bills, the Doctors Not AI Act, and a lethal-force bill are not the score.",
+      "actions": [
+        {
+          "date": "2026-10-09",
+          "title": "Files a White House office to monitor AI",
+          "detail": "H.R. 10768 creates an EOP office for AI and emerging-technology threats. He says it puts an official at the cabinet table to monitor AI.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "H.R. 10768, Office of Artificial Intelligence and Emerging Technology Threats",
+          "publisher": "Congress.gov",
+          "date": "2026-10-09",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/10768"
+        }
+      ],
+      "reasons": ["The office is a White House post for AI threats, and the treaty is a government guardrail."],
+      "tags": ["regulation", "gatekeeping"],
+      "dimensions": { "access": -40 },
+      "lastChecked": "2026-12-07"
+    },
+    "P000597": {
+      "score": -38,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Pingree tells Congress to pass the Sanders and Ocasio-Cortez data-center moratorium and to use that pause to set federal rules.",
+      "caution": "The post is cut off after 'strong federal.' She has not signed the superintelligence ban. The Huang post is the spy-and-chips case.",
+      "actions": [
+        {
+          "date": "2026-11-18",
+          "title": "Backs the Sanders and Ocasio-Cortez moratorium",
+          "detail": "She says Congress should pass their data-center moratorium now and use that pause.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Pass the Sanders and Ocasio-Cortez data-center moratorium",
+          "publisher": "X / @chelliepingree",
+          "date": "2026-11-18",
+          "url": "https://x.com/chelliepingree/status/2122845072949420071"
+        }
+      ],
+      "reasons": ["She names their moratorium and calls it a pause. A construction pause is not a weights ban."],
+      "tags": ["pause", "data-centers"],
+      "dimensions": { "access": -38 },
+      "lastChecked": "2026-12-07"
+    },
+    "E000295": {
+      "score": 22,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "open",
+      "summary": "Ernst says America cannot afford to slow AI innovation while China races ahead.",
+      "caution": "The 1 October post is cut off after 'an important step toward.' She does not mention weights.",
+      "actions": [
+        {
+          "date": "2026-09-30",
+          "title": "Says do not slow American innovation",
+          "detail": "She says America must lead and cannot afford to slow innovation while China races ahead.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Do not slow American innovation",
+          "publisher": "X / @SenJoniErnst",
+          "date": "2026-09-30",
+          "url": "https://x.com/SenJoniErnst/status/2105302281419665666"
+        }
+      ],
+      "reasons": ["A refusal to slow development is the opposite of a training pause. It is not an open-weights program."],
+      "tags": ["race", "innovation"],
+      "dimensions": { "access": 22 },
+      "lastChecked": "2026-12-07"
+    },
+    "H001058": {
+      "score": 12,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "closed",
+      "summary": "Huizenga says Bernie Sanders is wrong and John Fetterman is right. He also sponsors the bill that punishes foreign copying of closed models, and his newer posts say Nvidia turned a blind eye to chip smuggling.",
+      "caution": "The August post is cut off after 'prioritizes American.' The theft bill does not stop a lab from publishing open weights.",
+      "actions": [
+        {
+          "date": "2026-08-10",
+          "title": "Says Sanders is wrong and Fetterman is right",
+          "detail": "He rejects Sanders and says America, not China, must set the rules.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Fetterman is right and Sanders is wrong",
+          "publisher": "X / @RepHuizenga",
+          "date": "2026-08-10",
+          "url": "https://x.com/RepHuizenga/status/2086907251223069058"
+        }
+      ],
+      "reasons": ["The pause rejection keeps him on the open side of zero. The theft bill and the Nvidia posts keep him near it."],
+      "tags": ["race", "export-controls"],
+      "dimensions": { "access": 12 },
+      "lastChecked": "2026-12-07"
+    }
+  }
+}

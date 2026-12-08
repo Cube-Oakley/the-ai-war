@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Congress, seat by seat — The AI War</title>
+<meta name="description" content="Every sitting member of the 119th Congress, with their public AI record, Anthropic-linked money and a stance score where the evidence allows one." />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/explore.css" />
+</head>
+<body class="explore-body">
+
+<header class="explore-bar">
+  <a class="brand" href="index.html" aria-label="The AI War home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="13" stroke="#f0b24a" stroke-width="1.4" opacity=".8"/>
+        <path d="M16 5v22M5 16h22" stroke="#f0b24a" stroke-width="1.1" opacity=".65"/>
+        <circle cx="16" cy="16" r="5.2" fill="#f0b24a"/>
+        <circle cx="16" cy="16" r="5.2" stroke="#090b10" stroke-width="1"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="brand-title">THE AI WAR</span>
+      <span class="brand-sub">closed hands vs. open hands</span>
+    </span>
+  </a>
+  <nav class="explore-nav" aria-label="Deep dive navigation">
+    <a href="index.html">← Map</a>
+    <a href="why.html">Why it matters</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="#method">Method</a>
+  </nav>
+</header>
+
+<main class="explore">
+  <section class="explore-hero">
+    <p class="eyebrow">Deep dive · Congress</p>
+    <h1>Every seat, <em>every signal we can find.</em></h1>
+    <p class="lede">
+      The homepage shows the loudest politicians. This is the whole 119th Congress: 100 senators and
+      439 representatives, including the six non-voting delegates. We log public AI statements,
+      sponsored bills, votes, export-control positions and the money that reaches them — from
+      Anthropic's PAC, from people who list Anthropic or OpenAI as their employer, and from the
+      PACs whose money exists because of AI policy, with other labs and safety networks later.
+      Where there is no public record, the member stays in the list, ungraded.
+    </p>
+    <div class="explore-stats" id="explore-stats" aria-live="polite"></div>
+    <details class="money-snapshot" id="money-snapshot">
+      <summary><span class="snap-label">Money snapshot</span> <span class="snap-sub">Anthropic · OpenAI · AI PACs</span></summary>
+      <div class="money-snapshot-body" id="money-snapshot-body"></div>
+    </details>
+  </section>
+
+  <section class="explore-controls" aria-label="Filter Congress">
+    <label class="field search-field">
+      <span class="sr-only">Search members</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="member-search" type="search" placeholder="Search a member, state or district…" autocomplete="off" spellcheck="false" />
+      <button id="member-clear" type="button" aria-label="Clear search" hidden>×</button>
+    </label>
+    <label class="field">
+      <span>Chamber</span>
+      <select id="chamber-filter">
+        <option value="all">Senate + House</option>
+        <option value="Senate">Senate</option>
+        <option value="House">House</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Party</span>
+      <select id="party-filter">
+        <option value="all">All parties</option>
+        <option value="Democrat">Democrat</option>
+        <option value="Republican">Republican</option>
+        <option value="Independent">Independent</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>AI record</span>
+      <select id="record-filter">
+        <option value="all">All members</option>
+        <option value="scored">Has a recorded position</option>
+        <option value="none">No public record yet</option>
+        <option value="bill-lean">Bills point closed or open</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Sort</span>
+      <select id="sort-filter">
+        <option value="record">Evidence first</option>
+        <option value="name">Name</option>
+        <option value="stance">Closed → open</option>
+        <option value="bill-lean">Bill lean, closed → open</option>
+        <option value="money">Anthropic money</option>
+        <option value="openai-money">OpenAI money</option>
+      </select>
+    </label>
+  </section>
+
+  <div class="explore-status">
+    <p id="result-count" role="status" aria-live="polite"></p>
+    <p class="explore-key"><span class="key-dot scored"></span> scored from a dated record
+      <span class="key-dot none"></span> no public AI record yet
+    </p>
+  </div>
+
+  <section class="member-table" aria-label="Members of Congress">
+    <div class="member-head" aria-hidden="true">
+      <span>Member</span>
+      <span>Party</span>
+      <span>Money · Anthropic / OpenAI</span>
+      <span>AI stance</span>
+      <span></span>
+    </div>
+    <div id="member-list"></div>
+    <p class="empty-state" id="member-empty" hidden>No member matches that filter.</p>
+  </section>
+
+  <section class="explore-note" id="method">
+    <h2>How to read the list</h2>
+    <p>
+      A score is only assigned when there is a dated action we can point to: a vote, a sponsored bill,
+      a floor or committee statement, a campaign filing, or a first-party post. The axis is
+      <strong>open vs. closed access to AI</strong>, not party. We keep it to one axis: a call to
+      “stop” or “slow” AI is scored as closed when it leaves the frontier private, gated or unreleased.
+      A member with no public AI record is <em>ungraded</em>, not “zero” — the empty score means we
+      have not found a defensible signal yet. Funding is context, not a verdict: a PAC cheque and an
+      employee's own gift are different evidence, and neither proves a vote.
+    </p>
+    <p class="fineprint">
+      Roster: <a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">unitedstates/congress-legislators</a>,
+      fetched 5 Dec 2026. All money: FEC
+      <a href="https://www.fec.gov/data/browse-data/?tab=bulk-data" target="_blank" rel="noopener">2026-cycle bulk data</a>
+      (29 Nov 2026 file) — individual receipts for employee gifts, committee transactions for AnthroPAC and the
+      AI-policy PACs — matched to members by recipient candidate committee. A gift counts once per donor, date,
+      amount and recipient, so conduit and earmark filings of the same gift are not counted twice. A gift to a
+      victory fund stays at the fund unless the fund's own filing shows the split. Anthropic's own PAC sits on its
+      separate line rather than being counted twice.
+      Photos: official congressional portraits via congress.gov;
+      missing portraits fall back to initials.
+    </p>
+  </section>
+</main>
+
+<aside class="member-panel" id="member-panel" aria-labelledby="member-panel-title" aria-hidden="true"></aside>
+<div class="member-scrim" id="member-scrim" hidden></div>
+
+<script src="assets/js/congress-data.js"></script>
+<script src="assets/js/explore.js"></script>
+</body>
+</html>

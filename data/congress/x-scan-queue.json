@@ -1,0 +1,3355 @@
+[
+{
+"bioguide": "M001153",
+"name": "Lisa Murkowski",
+"handle": "LisaMurkowski",
+"chamber": "S",
+"state": "AK"
+},
+{
+"bioguide": "S001198",
+"name": "Dan Sullivan",
+"handle": "SenDanSullivan",
+"chamber": "S",
+"state": "AK"
+},
+{
+"bioguide": "B001319",
+"name": "Katie Boyd Britt",
+"handle": "SenKatieBritt",
+"chamber": "S",
+"state": "AL"
+},
+{
+"bioguide": "B001236",
+"name": "John Boozman",
+"handle": "JohnBoozman",
+"chamber": "S",
+"state": "AR"
+},
+{
+"bioguide": "C001095",
+"name": "Tom Cotton",
+"handle": "SenTomCotton",
+"chamber": "S",
+"state": "AR"
+},
+{
+"bioguide": "G000574",
+"name": "Ruben Gallego",
+"handle": "RepRubenGallego",
+"chamber": "S",
+"state": "AZ"
+},
+{
+"bioguide": "P000145",
+"name": "Alex Padilla",
+"handle": "SenAlexPadilla",
+"chamber": "S",
+"state": "CA"
+},
+{
+"bioguide": "B001267",
+"name": "Michael F. Bennet",
+"handle": "SenatorBennet",
+"chamber": "S",
+"state": "CO"
+},
+{
+"bioguide": "H000273",
+"name": "John W. Hickenlooper",
+"handle": "SenatorHick",
+"chamber": "S",
+"state": "CO"
+},
+{
+"bioguide": "B001277",
+"name": "Richard Blumenthal",
+"handle": "SenBlumenthal",
+"chamber": "S",
+"state": "CT"
+},
+{
+"bioguide": "M001169",
+"name": "Christopher Murphy",
+"handle": "SenMurphyOffice",
+"chamber": "S",
+"state": "CT"
+},
+{
+"bioguide": "B001303",
+"name": "Lisa Blunt Rochester",
+"handle": "SenLBR",
+"chamber": "S",
+"state": "DE"
+},
+{
+"bioguide": "C001088",
+"name": "Christopher A. Coons",
+"handle": "ChrisCoons",
+"chamber": "S",
+"state": "DE"
+},
+{
+"bioguide": "O000174",
+"name": "Jon Ossoff",
+"handle": "SenOssoff",
+"chamber": "S",
+"state": "GA"
+},
+{
+"bioguide": "W000790",
+"name": "Raphael G. Warnock",
+"handle": "SenatorWarnock",
+"chamber": "S",
+"state": "GA"
+},
+{
+"bioguide": "H001042",
+"name": "Mazie K. Hirono",
+"handle": "MazieHirono",
+"chamber": "S",
+"state": "HI"
+},
+{
+"bioguide": "E000295",
+"name": "Joni Ernst",
+"handle": "SenJoniErnst",
+"chamber": "S",
+"state": "IA"
+},
+{
+"bioguide": "G000386",
+"name": "Chuck Grassley",
+"handle": "ChuckGrassley",
+"chamber": "S",
+"state": "IA"
+},
+{
+"bioguide": "C000880",
+"name": "Mike Crapo",
+"handle": "MikeCrapo",
+"chamber": "S",
+"state": "ID"
+},
+{
+"bioguide": "R000584",
+"name": "James E. Risch",
+"handle": "SenatorRisch",
+"chamber": "S",
+"state": "ID"
+},
+{
+"bioguide": "D000622",
+"name": "Tammy Duckworth",
+"handle": "SenDuckworth",
+"chamber": "S",
+"state": "IL"
+},
+{
+"bioguide": "B001299",
+"name": "Jim Banks",
+"handle": "RepJimBanks",
+"chamber": "S",
+"state": "IN"
+},
+{
+"bioguide": "M001198",
+"name": "Roger Marshall",
+"handle": "SenatorMarshall",
+"chamber": "S",
+"state": "KS"
+},
+{
+"bioguide": "M000934",
+"name": "Jerry Moran",
+"handle": "JerryMoran",
+"chamber": "S",
+"state": "KS"
+},
+{
+"bioguide": "M000355",
+"name": "Mitch McConnell",
+"handle": "McConnellPress",
+"chamber": "S",
+"state": "KY"
+},
+{
+"bioguide": "K000393",
+"name": "John Kennedy",
+"handle": "SenJohnKennedy",
+"chamber": "S",
+"state": "LA"
+},
+{
+"bioguide": "W000817",
+"name": "Elizabeth Warren",
+"handle": "SenWarren",
+"chamber": "S",
+"state": "MA"
+},
+{
+"bioguide": "V000128",
+"name": "Chris Van Hollen",
+"handle": "ChrisVanHollen",
+"chamber": "S",
+"state": "MD"
+},
+{
+"bioguide": "C001035",
+"name": "Susan M. Collins",
+"handle": "SenatorCollins",
+"chamber": "S",
+"state": "ME"
+},
+{
+"bioguide": "K000383",
+"name": "Angus S. King, Jr.",
+"handle": "SenAngusKing",
+"chamber": "S",
+"state": "ME"
+},
+{
+"bioguide": "P000595",
+"name": "Gary C. Peters",
+"handle": "SenGaryPeters",
+"chamber": "S",
+"state": "MI"
+},
+{
+"bioguide": "S001208",
+"name": "Elissa Slotkin",
+"handle": "RepSlotkin",
+"chamber": "S",
+"state": "MI"
+},
+{
+"bioguide": "S001203",
+"name": "Tina Smith",
+"handle": "SenTinaSmith",
+"chamber": "S",
+"state": "MN"
+},
+{
+"bioguide": "H001089",
+"name": "Josh Hawley",
+"handle": "SenHawleyPress",
+"chamber": "S",
+"state": "MO"
+},
+{
+"bioguide": "H001079",
+"name": "Cindy Hyde-Smith",
+"handle": "SenHydeSmith",
+"chamber": "S",
+"state": "MS"
+},
+{
+"bioguide": "W000437",
+"name": "Roger F. Wicker",
+"handle": "SenatorWicker",
+"chamber": "S",
+"state": "MS"
+},
+{
+"bioguide": "D000618",
+"name": "Steve Daines",
+"handle": "SteveDaines",
+"chamber": "S",
+"state": "MT"
+},
+{
+"bioguide": "B001305",
+"name": "Ted Budd",
+"handle": "RepTedBudd",
+"chamber": "S",
+"state": "NC"
+},
+{
+"bioguide": "T000476",
+"name": "Thom Tillis",
+"handle": "SenThomTillis",
+"chamber": "S",
+"state": "NC"
+},
+{
+"bioguide": "C001096",
+"name": "Kevin Cramer",
+"handle": "SenKevinCramer",
+"chamber": "S",
+"state": "ND"
+},
+{
+"bioguide": "H001061",
+"name": "John Hoeven",
+"handle": "SenJohnHoeven",
+"chamber": "S",
+"state": "ND"
+},
+{
+"bioguide": "F000463",
+"name": "Deb Fischer",
+"handle": "SenatorFischer",
+"chamber": "S",
+"state": "NE"
+},
+{
+"bioguide": "R000618",
+"name": "Pete Ricketts",
+"handle": "SenatorRicketts",
+"chamber": "S",
+"state": "NE"
+},
+{
+"bioguide": "H001076",
+"name": "Margaret Wood Hassan",
+"handle": "SenatorHassan",
+"chamber": "S",
+"state": "NH"
+},
+{
+"bioguide": "S001181",
+"name": "Jeanne Shaheen",
+"handle": "SenatorShaheen",
+"chamber": "S",
+"state": "NH"
+},
+{
+"bioguide": "L000570",
+"name": "Ben Ray Luj\u00e1n",
+"handle": "SenatorLujan",
+"chamber": "S",
+"state": "NM"
+},
+{
+"bioguide": "C001113",
+"name": "Catherine Cortez Masto",
+"handle": "SenCortezMasto",
+"chamber": "S",
+"state": "NV"
+},
+{
+"bioguide": "R000608",
+"name": "Jacky Rosen",
+"handle": "SenJackyRosen",
+"chamber": "S",
+"state": "NV"
+},
+{
+"bioguide": "G000555",
+"name": "Kirsten E. Gillibrand",
+"handle": "GillibrandNY",
+"chamber": "S",
+"state": "NY"
+},
+{
+"bioguide": "M001242",
+"name": "Bernie Moreno",
+"handle": "berniemoreno",
+"chamber": "S",
+"state": "OH"
+},
+{
+"bioguide": "H001082",
+"name": "Kevin Hern",
+"handle": "repkevinhern",
+"chamber": "S",
+"state": "OK"
+},
+{
+"bioguide": "L000575",
+"name": "James Lankford",
+"handle": "SenatorLankford",
+"chamber": "S",
+"state": "OK"
+},
+{
+"bioguide": "R000122",
+"name": "Jack Reed",
+"handle": "SenJackReed",
+"chamber": "S",
+"state": "RI"
+},
+{
+"bioguide": "R000605",
+"name": "Mike Rounds",
+"handle": "SenatorRounds",
+"chamber": "S",
+"state": "SD"
+},
+{
+"bioguide": "T000250",
+"name": "John Thune",
+"handle": "SenJohnThune",
+"chamber": "S",
+"state": "SD"
+},
+{
+"bioguide": "C001056",
+"name": "John Cornyn",
+"handle": "JohnCornyn",
+"chamber": "S",
+"state": "TX"
+},
+{
+"bioguide": "C001098",
+"name": "Ted Cruz",
+"handle": "SenTedCruz",
+"chamber": "S",
+"state": "TX"
+},
+{
+"bioguide": "C001114",
+"name": "John R. Curtis",
+"handle": "RepJohnCurtis",
+"chamber": "S",
+"state": "UT"
+},
+{
+"bioguide": "S000033",
+"name": "Bernard Sanders",
+"handle": "SenSanders",
+"chamber": "S",
+"state": "VT"
+},
+{
+"bioguide": "W000800",
+"name": "Peter Welch",
+"handle": "PeterWelch",
+"chamber": "S",
+"state": "VT"
+},
+{
+"bioguide": "M001111",
+"name": "Patty Murray",
+"handle": "PattyMurray",
+"chamber": "S",
+"state": "WA"
+},
+{
+"bioguide": "B001230",
+"name": "Tammy Baldwin",
+"handle": "SenatorBaldwin",
+"chamber": "S",
+"state": "WI"
+},
+{
+"bioguide": "C001047",
+"name": "Shelley Moore Capito",
+"handle": "SenCapito",
+"chamber": "S",
+"state": "WV"
+},
+{
+"bioguide": "B001261",
+"name": "John Barrasso",
+"handle": "SenJohnBarrasso",
+"chamber": "S",
+"state": "WY"
+},
+{
+"bioguide": "B001323",
+"name": "Nicholas J. Begich III",
+"handle": "repnickbegich",
+"chamber": "H",
+"state": "AK"
+},
+{
+"bioguide": "A000055",
+"name": "Robert B. Aderholt",
+"handle": "Robert_Aderholt",
+"chamber": "H",
+"state": "AL"
+},
+{
+"bioguide": "F000481",
+"name": "Shomari Figures",
+"handle": "repscfigures",
+"chamber": "H",
+"state": "AL"
+},
+{
+"bioguide": "M001212",
+"name": "Barry Moore",
+"handle": "RepBarryMoore",
+"chamber": "H",
+"state": "AL"
+},
+{
+"bioguide": "P000609",
+"name": "Gary J. Palmer",
+"handle": "USRepGaryPalmer",
+"chamber": "H",
+"state": "AL"
+},
+{
+"bioguide": "R000575",
+"name": "Mike Rogers",
+"handle": "RepMikeRogersAL",
+"chamber": "H",
+"state": "AL"
+},
+{
+"bioguide": "S001185",
+"name": "Terri A. Sewell",
+"handle": "RepTerriSewell",
+"chamber": "H",
+"state": "AL"
+},
+{
+"bioguide": "S001220",
+"name": "Dale W. Strong",
+"handle": "RepDaleStrong",
+"chamber": "H",
+"state": "AL"
+},
+{
+"bioguide": "C001087",
+"name": "Eric A. \"Rick\" Crawford",
+"handle": "RepRickCrawford",
+"chamber": "H",
+"state": "AR"
+},
+{
+"bioguide": "H001072",
+"name": "J. French Hill",
+"handle": "RepFrenchHill",
+"chamber": "H",
+"state": "AR"
+},
+{
+"bioguide": "W000821",
+"name": "Bruce Westerman",
+"handle": "RepWesterman",
+"chamber": "H",
+"state": "AR"
+},
+{
+"bioguide": "W000809",
+"name": "Steve Womack",
+"handle": "Rep_SteveWomack",
+"chamber": "H",
+"state": "AR"
+},
+{
+"bioguide": "R000600",
+"name": "Aumua Amata Coleman Radewagen",
+"handle": "RepAmata",
+"chamber": "H",
+"state": "AS"
+},
+{
+"bioguide": "A000381",
+"name": "Yassamin Ansari",
+"handle": "RepYassAnsari",
+"chamber": "H",
+"state": "AZ"
+},
+{
+"bioguide": "B001302",
+"name": "Andy Biggs",
+"handle": "RepAndyBiggsAZ",
+"chamber": "H",
+"state": "AZ"
+},
+{
+"bioguide": "C001133",
+"name": "Juan Ciscomani",
+"handle": "RepCiscomani",
+"chamber": "H",
+"state": "AZ"
+},
+{
+"bioguide": "C001132",
+"name": "Elijah Crane",
+"handle": "RepEliCrane",
+"chamber": "H",
+"state": "AZ"
+},
+{
+"bioguide": "G000565",
+"name": "Paul A. Gosar",
+"handle": "RepGosar",
+"chamber": "H",
+"state": "AZ"
+},
+{
+"bioguide": "H001098",
+"name": "Abraham J. Hamadeh",
+"handle": "RepAbeHamadeh",
+"chamber": "H",
+"state": "AZ"
+},
+{
+"bioguide": "S001183",
+"name": "David Schweikert",
+"handle": "RepDavid",
+"chamber": "H",
+"state": "AZ"
+},
+{
+"bioguide": "S001211",
+"name": "Greg Stanton",
+"handle": "RepGregStanton",
+"chamber": "H",
+"state": "AZ"
+},
+{
+"bioguide": "A000371",
+"name": "Pete Aguilar",
+"handle": "RepPeteAguilar",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "B001300",
+"name": "Nanette Diaz Barrag\u00e1n",
+"handle": "RepBarragan",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "B001287",
+"name": "Ami Bera",
+"handle": "RepBera",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "B001285",
+"name": "Julia Brownley",
+"handle": "RepBrownley",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "C000059",
+"name": "Ken Calvert",
+"handle": "KenCalvert",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "C001112",
+"name": "Salud O. Carbajal",
+"handle": "RepCarbajal",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "C001080",
+"name": "Judy Chu",
+"handle": "RepJudyChu",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "C001110",
+"name": "J. Luis Correa",
+"handle": "RepLouCorrea",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "C001059",
+"name": "Jim Costa",
+"handle": "RepJimCosta",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "D000623",
+"name": "Mark DeSaulnier",
+"handle": "RepDeSaulnier",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "F000480",
+"name": "Vince Fong",
+"handle": "RepVinceFong",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "F000483",
+"name": "Laura Friedman",
+"handle": "RepFriedmanCA",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "G000607",
+"name": "James Gallagher",
+"handle": "RepGallagherCA1",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "G000559",
+"name": "John Garamendi",
+"handle": "RepGaramendi",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "G000598",
+"name": "Robert Garcia",
+"handle": "RepRobertGarcia",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "G000585",
+"name": "Jimmy Gomez",
+"handle": "RepJimmyGomez",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "G000605",
+"name": "Adam Gray",
+"handle": "RepAdamGrayCA",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "H001090",
+"name": "Josh Harder",
+"handle": "RepJoshHarder",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "H001068",
+"name": "Jared Huffman",
+"handle": "RepHuffman",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "I000056",
+"name": "Darrell Issa",
+"handle": "repdarrellissa",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "J000305",
+"name": "Sara Jacobs",
+"handle": "RepSaraJacobs",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "K000400",
+"name": "Sydney Kamlager-Dove",
+"handle": "RepKamlagerDove",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "K000389",
+"name": "Ro Khanna",
+"handle": "RepRoKhanna",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "K000401",
+"name": "Kevin Kiley",
+"handle": "RepKiley",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "K000397",
+"name": "Young Kim",
+"handle": "RepYoungKim",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "L000593",
+"name": "Mike Levin",
+"handle": "RepMikeLevin",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "L000607",
+"name": "Sam T. Liccardo",
+"handle": "repliccardo",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "L000582",
+"name": "Ted Lieu",
+"handle": "RepTedLieu",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "L000397",
+"name": "Zoe Lofgren",
+"handle": "RepZoeLofgren",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "M001163",
+"name": "Doris O. Matsui",
+"handle": "DorisMatsui",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "M001177",
+"name": "Tom McClintock",
+"handle": "RepMcClintock",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "M001241",
+"name": "Dave Min",
+"handle": "CongressMin",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "M001225",
+"name": "Kevin Mullin",
+"handle": "RepKevinMullin",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "P000613",
+"name": "Jimmy Panetta",
+"handle": "RepJimmyPanetta",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "P000197",
+"name": "Nancy Pelosi",
+"handle": "SpeakerPelosi",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "P000608",
+"name": "Scott H. Peters",
+"handle": "RepScottPeters",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "R000620",
+"name": "Luz M. Rivas",
+"handle": "RepLuzRivas",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "R000599",
+"name": "Raul Ruiz",
+"handle": "RepRaulRuizMD",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "S000344",
+"name": "Brad Sherman",
+"handle": "BradSherman",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "S001231",
+"name": "Lateefah Simon",
+"handle": "RepLSimon",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "S001156",
+"name": "Linda T. S\u00e1nchez",
+"handle": "RepLindaSanchez",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "T000472",
+"name": "Mark Takano",
+"handle": "RepMarkTakano",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "T000460",
+"name": "Mike Thompson",
+"handle": "RepThompson",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "T000474",
+"name": "Norma J. Torres",
+"handle": "NormaJTorres",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "T000491",
+"name": "Derek Tran",
+"handle": "RepDerekTranCA",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "V000129",
+"name": "David G. Valadao",
+"handle": "RepDavidValadao",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "V000130",
+"name": "Juan Vargas",
+"handle": "RepJuanVargas",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "W000187",
+"name": "Maxine Waters",
+"handle": "RepMaxineWaters",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "W000830",
+"name": "George Whitesides",
+"handle": "Rep_Whitesides",
+"chamber": "H",
+"state": "CA"
+},
+{
+"bioguide": "B000825",
+"name": "Lauren Boebert",
+"handle": "RepBoebert",
+"chamber": "H",
+"state": "CO"
+},
+{
+"bioguide": "C001137",
+"name": "Jeff Crank",
+"handle": "RepJeffCrank",
+"chamber": "H",
+"state": "CO"
+},
+{
+"bioguide": "C001121",
+"name": "Jason Crow",
+"handle": "RepJasonCrow",
+"chamber": "H",
+"state": "CO"
+},
+{
+"bioguide": "D000197",
+"name": "Diana DeGette",
+"handle": "RepDianaDeGette",
+"chamber": "H",
+"state": "CO"
+},
+{
+"bioguide": "E000300",
+"name": "Gabe Evans",
+"handle": "repgabeevans",
+"chamber": "H",
+"state": "CO"
+},
+{
+"bioguide": "H001100",
+"name": "Jeff Hurd",
+"handle": "RepJeffHurd",
+"chamber": "H",
+"state": "CO"
+},
+{
+"bioguide": "N000191",
+"name": "Joe Neguse",
+"handle": "RepJoeNeguse",
+"chamber": "H",
+"state": "CO"
+},
+{
+"bioguide": "P000620",
+"name": "Brittany Pettersen",
+"handle": "reppettersen",
+"chamber": "H",
+"state": "CO"
+},
+{
+"bioguide": "C001069",
+"name": "Joe Courtney",
+"handle": "RepJoeCourtney",
+"chamber": "H",
+"state": "CT"
+},
+{
+"bioguide": "D000216",
+"name": "Rosa L. DeLauro",
+"handle": "RosaDeLauro",
+"chamber": "H",
+"state": "CT"
+},
+{
+"bioguide": "H001081",
+"name": "Jahana Hayes",
+"handle": "RepJahanaHayes",
+"chamber": "H",
+"state": "CT"
+},
+{
+"bioguide": "H001047",
+"name": "James A. Himes",
+"handle": "jahimes",
+"chamber": "H",
+"state": "CT"
+},
+{
+"bioguide": "L000557",
+"name": "John B. Larson",
+"handle": "RepJohnLarson",
+"chamber": "H",
+"state": "CT"
+},
+{
+"bioguide": "N000147",
+"name": "Eleanor Holmes Norton",
+"handle": "EleanorNorton",
+"chamber": "H",
+"state": "DC"
+},
+{
+"bioguide": "B001314",
+"name": "Aaron Bean",
+"handle": "RepAaronBean",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "B001257",
+"name": "Gus M. Bilirakis",
+"handle": "RepGusBilirakis",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "B001260",
+"name": "Vern Buchanan",
+"handle": "VernBuchanan",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "C001039",
+"name": "Kat Cammack",
+"handle": "RepKatCammack",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "C001066",
+"name": "Kathy Castor",
+"handle": "USRepKCastor",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "D000600",
+"name": "Mario Diaz-Balart",
+"handle": "MarioDB",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "D000032",
+"name": "Byron Donalds",
+"handle": "RepDonaldsPress",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "D000628",
+"name": "Neal P. Dunn",
+"handle": "DrNealDunnFL2",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "F000484",
+"name": "Randy Fine",
+"handle": "RepFine",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "F000462",
+"name": "Lois Frankel",
+"handle": "RepLoisFrankel",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "F000472",
+"name": "Scott Franklin",
+"handle": "RepFranklin",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "F000476",
+"name": "Maxwell Frost",
+"handle": "RepMaxwellFrost",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "G000593",
+"name": "Carlos A. Gimenez",
+"handle": "RepCarlos",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "H001099",
+"name": "Mike Haridopolos",
+"handle": "repharidopolos",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "L000597",
+"name": "Laurel M. Lee",
+"handle": "RepLaurelLee",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "L000596",
+"name": "Anna Paulina Luna",
+"handle": "RepLuna",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "M001199",
+"name": "Brian J. Mast",
+"handle": "RepBrianMast",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "M001216",
+"name": "Cory Mills",
+"handle": "RepMillsPress",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "M001217",
+"name": "Jared Moskowitz",
+"handle": "RepMoskowitz",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "P000622",
+"name": "Jimmy Patronis",
+"handle": "PatronisFL",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "R000609",
+"name": "John H. Rutherford",
+"handle": "RepRutherfordFL",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "S000168",
+"name": "Maria Elvira Salazar",
+"handle": "RepMariaSalazar",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "S001200",
+"name": "Darren Soto",
+"handle": "RepDarrenSoto",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "S001214",
+"name": "W. Gregory Steube",
+"handle": "RepGregSteube",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "W000797",
+"name": "Debbie Wasserman Schultz",
+"handle": "RepDWStweets",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "W000806",
+"name": "Daniel Webster",
+"handle": "RepWebster",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "W000808",
+"name": "Frederica S. Wilson",
+"handle": "RepWilson",
+"chamber": "H",
+"state": "FL"
+},
+{
+"bioguide": "A000372",
+"name": "Rick W. Allen",
+"handle": "RepRickAllen",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "B000490",
+"name": "Sanford D. Bishop, Jr.",
+"handle": "SanfordBishop",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "B001328",
+"name": "Everton Blair Jr.",
+"handle": "repevertonblair",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "C001103",
+"name": "Earl L. \"Buddy\" Carter",
+"handle": "RepBuddyCarter",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "C001116",
+"name": "Andrew S. Clyde",
+"handle": "Rep_Clyde",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "C001129",
+"name": "Mike Collins",
+"handle": "RepMikeCollins",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "F000485",
+"name": "Clay Fuller",
+"handle": "RepClayFuller",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "J000311",
+"name": "Brian Jack",
+"handle": "RepBrianJack",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "J000288",
+"name": "Henry C. \"Hank\" Johnson, Jr.",
+"handle": "RepHankJohnson",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "L000583",
+"name": "Barry Loudermilk",
+"handle": "RepLoudermilk",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "M001208",
+"name": "Lucy McBath",
+"handle": "RepLucyMcBath",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "M001218",
+"name": "Richard McCormick",
+"handle": "RepMcCormick",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "S001189",
+"name": "Austin Scott",
+"handle": "AustinScottGA08",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "W000788",
+"name": "Nikema Williams",
+"handle": "RepNikema",
+"chamber": "H",
+"state": "GA"
+},
+{
+"bioguide": "M001219",
+"name": "James C. Moylan",
+"handle": "JMoylanforGuam",
+"chamber": "H",
+"state": "GU"
+},
+{
+"bioguide": "C001055",
+"name": "Ed Case",
+"handle": "RepEdCase",
+"chamber": "H",
+"state": "HI"
+},
+{
+"bioguide": "T000487",
+"name": "Jill N. Tokuda",
+"handle": "RepJillTokuda",
+"chamber": "H",
+"state": "HI"
+},
+{
+"bioguide": "F000446",
+"name": "Randy Feenstra",
+"handle": "RepFeenstra",
+"chamber": "H",
+"state": "IA"
+},
+{
+"bioguide": "H001091",
+"name": "Ashley Hinson",
+"handle": "RepAshleyHinson",
+"chamber": "H",
+"state": "IA"
+},
+{
+"bioguide": "M001215",
+"name": "Mariannette Miller-Meeks",
+"handle": "RepMMM",
+"chamber": "H",
+"state": "IA"
+},
+{
+"bioguide": "N000193",
+"name": "Zachary Nunn",
+"handle": "ZachNunn",
+"chamber": "H",
+"state": "IA"
+},
+{
+"bioguide": "F000469",
+"name": "Russ Fulcher",
+"handle": "RepRussFulcher",
+"chamber": "H",
+"state": "ID"
+},
+{
+"bioguide": "S001148",
+"name": "Michael K. Simpson",
+"handle": "CongMikeSimpson",
+"chamber": "H",
+"state": "ID"
+},
+{
+"bioguide": "B001295",
+"name": "Mike Bost",
+"handle": "RepBost",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "B001315",
+"name": "Nikki Budzinski",
+"handle": "RepNikkiB",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "C001117",
+"name": "Sean Casten",
+"handle": "RepCasten",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "D000096",
+"name": "Danny K. Davis",
+"handle": "RepDannyDavis",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "F000454",
+"name": "Bill Foster",
+"handle": "RepBillFoster",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "K000385",
+"name": "Robin L. Kelly",
+"handle": "RepRobinKelly",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "K000391",
+"name": "Raja Krishnamoorthi",
+"handle": "CongressmanRaja",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "L000585",
+"name": "Darin LaHood",
+"handle": "RepLaHood",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "M001211",
+"name": "Mary E. Miller",
+"handle": "RepMaryMiller",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "Q000023",
+"name": "Mike Quigley",
+"handle": "RepMikeQuigley",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "R000617",
+"name": "Delia C. Ramirez",
+"handle": "repdeliaramirez",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "S001145",
+"name": "Janice D. Schakowsky",
+"handle": "JanSchakowsky",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "S001190",
+"name": "Bradley Scott Schneider",
+"handle": "RepSchneider",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "S001225",
+"name": "Eric Sorensen",
+"handle": "RepEricSorensen",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "U000040",
+"name": "Lauren Underwood",
+"handle": "RepUnderwood",
+"chamber": "H",
+"state": "IL"
+},
+{
+"bioguide": "B001307",
+"name": "James R. Baird",
+"handle": "RepJimBaird",
+"chamber": "H",
+"state": "IN"
+},
+{
+"bioguide": "C001072",
+"name": "Andr\u00e9 Carson",
+"handle": "RepAndreCarson",
+"chamber": "H",
+"state": "IN"
+},
+{
+"bioguide": "H001093",
+"name": "Erin Houchin",
+"handle": "RepHouchin",
+"chamber": "H",
+"state": "IN"
+},
+{
+"bioguide": "M001214",
+"name": "Frank J. Mrvan",
+"handle": "RepMrvan",
+"chamber": "H",
+"state": "IN"
+},
+{
+"bioguide": "S001229",
+"name": "Jefferson Shreve",
+"handle": "repshreve",
+"chamber": "H",
+"state": "IN"
+},
+{
+"bioguide": "S000929",
+"name": "Victoria Spartz",
+"handle": "RepSpartz",
+"chamber": "H",
+"state": "IN"
+},
+{
+"bioguide": "S001188",
+"name": "Marlin A. Stutzman",
+"handle": "RepStutzman",
+"chamber": "H",
+"state": "IN"
+},
+{
+"bioguide": "Y000067",
+"name": "Rudy Yakym III",
+"handle": "RepRudyYakym",
+"chamber": "H",
+"state": "IN"
+},
+{
+"bioguide": "D000629",
+"name": "Sharice Davids",
+"handle": "RepDavids",
+"chamber": "H",
+"state": "KS"
+},
+{
+"bioguide": "E000298",
+"name": "Ron Estes",
+"handle": "RepRonEstes",
+"chamber": "H",
+"state": "KS"
+},
+{
+"bioguide": "M000871",
+"name": "Tracey Mann",
+"handle": "RepMann",
+"chamber": "H",
+"state": "KS"
+},
+{
+"bioguide": "S001228",
+"name": "Derek Schmidt",
+"handle": "repderekschmidt",
+"chamber": "H",
+"state": "KS"
+},
+{
+"bioguide": "B001282",
+"name": "Andy Barr",
+"handle": "RepAndyBarr",
+"chamber": "H",
+"state": "KY"
+},
+{
+"bioguide": "C001108",
+"name": "James Comer",
+"handle": "RepJamesComer",
+"chamber": "H",
+"state": "KY"
+},
+{
+"bioguide": "G000558",
+"name": "Brett Guthrie",
+"handle": "RepGuthrie",
+"chamber": "H",
+"state": "KY"
+},
+{
+"bioguide": "M001184",
+"name": "Thomas Massie",
+"handle": "RepThomasMassie",
+"chamber": "H",
+"state": "KY"
+},
+{
+"bioguide": "M001220",
+"name": "Morgan McGarvey",
+"handle": "RepMcGarvey",
+"chamber": "H",
+"state": "KY"
+},
+{
+"bioguide": "R000395",
+"name": "Harold Rogers",
+"handle": "RepHalRogers",
+"chamber": "H",
+"state": "KY"
+},
+{
+"bioguide": "C001125",
+"name": "Troy A. Carter",
+"handle": "RepTroyCarter",
+"chamber": "H",
+"state": "LA"
+},
+{
+"bioguide": "F000110",
+"name": "Cleo Fields",
+"handle": "repfields",
+"chamber": "H",
+"state": "LA"
+},
+{
+"bioguide": "H001077",
+"name": "Clay Higgins",
+"handle": "RepClayHiggins",
+"chamber": "H",
+"state": "LA"
+},
+{
+"bioguide": "J000299",
+"name": "Mike Johnson",
+"handle": "RepMikeJohnson",
+"chamber": "H",
+"state": "LA"
+},
+{
+"bioguide": "L000595",
+"name": "Julia Letlow",
+"handle": "RepJuliaLetlow",
+"chamber": "H",
+"state": "LA"
+},
+{
+"bioguide": "A000148",
+"name": "Jake Auchincloss",
+"handle": "RepAuchincloss",
+"chamber": "H",
+"state": "MA"
+},
+{
+"bioguide": "C001101",
+"name": "Katherine M. Clark",
+"handle": "RepKClark",
+"chamber": "H",
+"state": "MA"
+},
+{
+"bioguide": "K000375",
+"name": "William R. Keating",
+"handle": "USRepKeating",
+"chamber": "H",
+"state": "MA"
+},
+{
+"bioguide": "M000312",
+"name": "James P. McGovern",
+"handle": "RepMcGovern",
+"chamber": "H",
+"state": "MA"
+},
+{
+"bioguide": "M001196",
+"name": "Seth Moulton",
+"handle": "RepMoulton",
+"chamber": "H",
+"state": "MA"
+},
+{
+"bioguide": "N000015",
+"name": "Richard E. Neal",
+"handle": "RepRichardNeal",
+"chamber": "H",
+"state": "MA"
+},
+{
+"bioguide": "P000617",
+"name": "Ayanna Pressley",
+"handle": "RepPressley",
+"chamber": "H",
+"state": "MA"
+},
+{
+"bioguide": "T000482",
+"name": "Lori Trahan",
+"handle": "RepLoriTrahan",
+"chamber": "H",
+"state": "MA"
+},
+{
+"bioguide": "E000301",
+"name": "Sarah Elfreth",
+"handle": "repsarahelfreth",
+"chamber": "H",
+"state": "MD"
+},
+{
+"bioguide": "H001052",
+"name": "Andy Harris",
+"handle": "RepAndyHarrisMD",
+"chamber": "H",
+"state": "MD"
+},
+{
+"bioguide": "H000874",
+"name": "Steny H. Hoyer",
+"handle": "RepStenyHoyer",
+"chamber": "H",
+"state": "MD"
+},
+{
+"bioguide": "I000058",
+"name": "Glenn Ivey",
+"handle": "RepGlennIvey",
+"chamber": "H",
+"state": "MD"
+},
+{
+"bioguide": "M001232",
+"name": "April McClain Delaney",
+"handle": "RepAprilDelaney",
+"chamber": "H",
+"state": "MD"
+},
+{
+"bioguide": "M000687",
+"name": "Kweisi Mfume",
+"handle": "RepKweisiMfume",
+"chamber": "H",
+"state": "MD"
+},
+{
+"bioguide": "O000176",
+"name": "Johnny Olszewski, Jr.",
+"handle": "RepJohnnyO",
+"chamber": "H",
+"state": "MD"
+},
+{
+"bioguide": "R000606",
+"name": "Jamie Raskin",
+"handle": "RepRaskin",
+"chamber": "H",
+"state": "MD"
+},
+{
+"bioguide": "G000592",
+"name": "Jared F. Golden",
+"handle": "RepGolden",
+"chamber": "H",
+"state": "ME"
+},
+{
+"bioguide": "P000597",
+"name": "Chellie Pingree",
+"handle": "ChelliePingree",
+"chamber": "H",
+"state": "ME"
+},
+{
+"bioguide": "B001321",
+"name": "Tom Barrett",
+"handle": "reptombarrett",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "B001301",
+"name": "Jack Bergman",
+"handle": "RepJackBergman",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "D000624",
+"name": "Debbie Dingell",
+"handle": "RepDebDingell",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "H001058",
+"name": "Bill Huizenga",
+"handle": "RepHuizenga",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "J000307",
+"name": "John James",
+"handle": "RepJames",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "M001136",
+"name": "Lisa C. McClain",
+"handle": "RepLisaMcClain",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "M001237",
+"name": "Kristen McDonald Rivet",
+"handle": "repkmr",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "M001194",
+"name": "John R. Moolenaar",
+"handle": "RepMoolenaar",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "S001221",
+"name": "Hillary J. Scholten",
+"handle": "RepScholten",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "S001215",
+"name": "Haley M. Stevens",
+"handle": "RepHaleyStevens",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "T000488",
+"name": "Shri Thanedar",
+"handle": "RepShriThanedar",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "T000481",
+"name": "Rashida Tlaib",
+"handle": "RepRashida",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "W000798",
+"name": "Tim Walberg",
+"handle": "RepWalberg",
+"chamber": "H",
+"state": "MI"
+},
+{
+"bioguide": "C001119",
+"name": "Angie Craig",
+"handle": "RepAngieCraig",
+"chamber": "H",
+"state": "MN"
+},
+{
+"bioguide": "E000294",
+"name": "Tom Emmer",
+"handle": "RepTomEmmer",
+"chamber": "H",
+"state": "MN"
+},
+{
+"bioguide": "F000475",
+"name": "Brad Finstad",
+"handle": "RepFinstad",
+"chamber": "H",
+"state": "MN"
+},
+{
+"bioguide": "F000470",
+"name": "Michelle Fischbach",
+"handle": "RepFischbach",
+"chamber": "H",
+"state": "MN"
+},
+{
+"bioguide": "M001143",
+"name": "Betty McCollum",
+"handle": "BettyMcCollum04",
+"chamber": "H",
+"state": "MN"
+},
+{
+"bioguide": "M001234",
+"name": "Kelly Morrison",
+"handle": "kellymorrisonmn",
+"chamber": "H",
+"state": "MN"
+},
+{
+"bioguide": "O000173",
+"name": "Ilhan Omar",
+"handle": "Ilhan",
+"chamber": "H",
+"state": "MN"
+},
+{
+"bioguide": "S001212",
+"name": "Pete Stauber",
+"handle": "RepPeteStauber",
+"chamber": "H",
+"state": "MN"
+},
+{
+"bioguide": "A000379",
+"name": "Mark Alford",
+"handle": "RepMarkAlford",
+"chamber": "H",
+"state": "MO"
+},
+{
+"bioguide": "B001324",
+"name": "Wesley Bell",
+"handle": "RepWesleyBellMO",
+"chamber": "H",
+"state": "MO"
+},
+{
+"bioguide": "B001316",
+"name": "Eric Burlison",
+"handle": "RepEricBurlison",
+"chamber": "H",
+"state": "MO"
+},
+{
+"bioguide": "C001061",
+"name": "Emanuel Cleaver",
+"handle": "RepCleaver",
+"chamber": "H",
+"state": "MO"
+},
+{
+"bioguide": "G000546",
+"name": "Sam Graves",
+"handle": "RepSamGraves",
+"chamber": "H",
+"state": "MO"
+},
+{
+"bioguide": "O000177",
+"name": "Robert F. Onder, Jr.",
+"handle": "RepBobOnder",
+"chamber": "H",
+"state": "MO"
+},
+{
+"bioguide": "S001195",
+"name": "Jason Smith",
+"handle": "RepJasonSmith",
+"chamber": "H",
+"state": "MO"
+},
+{
+"bioguide": "W000812",
+"name": "Ann Wagner",
+"handle": "RepAnnWagner",
+"chamber": "H",
+"state": "MO"
+},
+{
+"bioguide": "K000404",
+"name": "Kimberlyn King-Hinds",
+"handle": "RepKimKingHinds",
+"chamber": "H",
+"state": "MP"
+},
+{
+"bioguide": "E000235",
+"name": "Mike Ezell",
+"handle": "RepEzell",
+"chamber": "H",
+"state": "MS"
+},
+{
+"bioguide": "G000591",
+"name": "Michael Guest",
+"handle": "RepMichaelGuest",
+"chamber": "H",
+"state": "MS"
+},
+{
+"bioguide": "K000388",
+"name": "Trent Kelly",
+"handle": "RepTrentKelly",
+"chamber": "H",
+"state": "MS"
+},
+{
+"bioguide": "T000193",
+"name": "Bennie G. Thompson",
+"handle": "BennieGThompson",
+"chamber": "H",
+"state": "MS"
+},
+{
+"bioguide": "D000634",
+"name": "Troy Downing",
+"handle": "reptroydowning",
+"chamber": "H",
+"state": "MT"
+},
+{
+"bioguide": "Z000018",
+"name": "Ryan K. Zinke",
+"handle": "RepRyanZinke",
+"chamber": "H",
+"state": "MT"
+},
+{
+"bioguide": "A000370",
+"name": "Alma S. Adams",
+"handle": "RepAdams",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "D000230",
+"name": "Donald G. Davis",
+"handle": "RepDonDavis",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "E000246",
+"name": "Chuck Edwards",
+"handle": "RepChuckEdwards",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "F000477",
+"name": "Valerie P. Foushee",
+"handle": "ValerieFoushee",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "F000450",
+"name": "Virginia Foxx",
+"handle": "VirginiaFoxx",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "H001101",
+"name": "Pat Harrigan",
+"handle": "RepPatHarrigan",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "H001102",
+"name": "Mark Harris",
+"handle": "RepMarkHarrisNC",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "H001067",
+"name": "Richard Hudson",
+"handle": "RepRichHudson",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "K000405",
+"name": "Brad Knott",
+"handle": "RepKnott",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "M001240",
+"name": "Addison P. McDowell",
+"handle": "RepMcDowell",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "M001236",
+"name": "Tim Moore",
+"handle": "RepTimMooreNC",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "M001210",
+"name": "Gregory F. Murphy",
+"handle": "RepGregMurphy",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "R000305",
+"name": "Deborah K. Ross",
+"handle": "RepDeborahRoss",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "R000603",
+"name": "David Rouzer",
+"handle": "RepDavidRouzer",
+"chamber": "H",
+"state": "NC"
+},
+{
+"bioguide": "F000482",
+"name": "Julie Fedorchak",
+"handle": "RepFedorchak",
+"chamber": "H",
+"state": "ND"
+},
+{
+"bioguide": "B001298",
+"name": "Don Bacon",
+"handle": "RepDonBacon",
+"chamber": "H",
+"state": "NE"
+},
+{
+"bioguide": "F000474",
+"name": "Mike Flood",
+"handle": "USRepMikeFlood",
+"chamber": "H",
+"state": "NE"
+},
+{
+"bioguide": "S001172",
+"name": "Adrian Smith",
+"handle": "RepAdrianSmith",
+"chamber": "H",
+"state": "NE"
+},
+{
+"bioguide": "G000604",
+"name": "Maggie Goodlander",
+"handle": "RepGoodlander",
+"chamber": "H",
+"state": "NH"
+},
+{
+"bioguide": "P000614",
+"name": "Chris Pappas",
+"handle": "RepChrisPappas",
+"chamber": "H",
+"state": "NH"
+},
+{
+"bioguide": "C001136",
+"name": "Herbert C. Conaway, Jr.",
+"handle": "RepHerbConaway",
+"chamber": "H",
+"state": "NJ"
+},
+{
+"bioguide": "K000398",
+"name": "Thomas H. Kean, Jr.",
+"handle": "CongressmanKean",
+"chamber": "H",
+"state": "NJ"
+},
+{
+"bioguide": "M001229",
+"name": "LaMonica McIver",
+"handle": "RepLaMonica",
+"chamber": "H",
+"state": "NJ"
+},
+{
+"bioguide": "M001226",
+"name": "Robert Menendez",
+"handle": "RepMenendez",
+"chamber": "H",
+"state": "NJ"
+},
+{
+"bioguide": "N000188",
+"name": "Donald Norcross",
+"handle": "DonaldNorcross",
+"chamber": "H",
+"state": "NJ"
+},
+{
+"bioguide": "P000034",
+"name": "Frank Pallone, Jr.",
+"handle": "FrankPallone",
+"chamber": "H",
+"state": "NJ"
+},
+{
+"bioguide": "P000621",
+"name": "Nellie Pou",
+"handle": "RepNellie",
+"chamber": "H",
+"state": "NJ"
+},
+{
+"bioguide": "V000133",
+"name": "Jefferson Van Drew",
+"handle": "Congressman_JVD",
+"chamber": "H",
+"state": "NJ"
+},
+{
+"bioguide": "W000822",
+"name": "Bonnie Watson Coleman",
+"handle": "RepBonnie",
+"chamber": "H",
+"state": "NJ"
+},
+{
+"bioguide": "L000273",
+"name": "Teresa Leger Fernandez",
+"handle": "RepTeresaLF",
+"chamber": "H",
+"state": "NM"
+},
+{
+"bioguide": "S001218",
+"name": "Melanie A. Stansbury",
+"handle": "Rep_Stansbury",
+"chamber": "H",
+"state": "NM"
+},
+{
+"bioguide": "V000136",
+"name": "Gabe Vasquez",
+"handle": "RepGabeVasquez",
+"chamber": "H",
+"state": "NM"
+},
+{
+"bioguide": "A000369",
+"name": "Mark E. Amodei",
+"handle": "MarkAmodeiNV2",
+"chamber": "H",
+"state": "NV"
+},
+{
+"bioguide": "H001066",
+"name": "Steven Horsford",
+"handle": "RepHorsford",
+"chamber": "H",
+"state": "NV"
+},
+{
+"bioguide": "L000590",
+"name": "Susie Lee",
+"handle": "RepSusieLee",
+"chamber": "H",
+"state": "NV"
+},
+{
+"bioguide": "T000468",
+"name": "Dina Titus",
+"handle": "RepDinaTitus",
+"chamber": "H",
+"state": "NV"
+},
+{
+"bioguide": "E000297",
+"name": "Adriano Espaillat",
+"handle": "RepEspaillat",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "G000597",
+"name": "Andrew R. Garbarino",
+"handle": "RepGarbarino",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "G000602",
+"name": "Laura Gillen",
+"handle": "RepLauraGillen",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "G000599",
+"name": "Daniel S. Goldman",
+"handle": "RepDanGoldman",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "K000402",
+"name": "Timothy M. Kennedy",
+"handle": "reptimkennedy",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "L000598",
+"name": "Nick LaLota",
+"handle": "RepLaLota",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "L000600",
+"name": "Nicholas A. Langworthy",
+"handle": "RepLangworthy",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "L000606",
+"name": "George Latimer",
+"handle": "RepGLatimer",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "L000599",
+"name": "Michael Lawler",
+"handle": "RepMikeLawler",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "M000317",
+"name": "Nicole Malliotakis",
+"handle": "RepNicole",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "M001231",
+"name": "John W. Mannion",
+"handle": "JohnMannionNY22",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "M001137",
+"name": "Gregory W. Meeks",
+"handle": "RepGregoryMeeks",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "M001188",
+"name": "Grace Meng",
+"handle": "RepGraceMeng",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "M001206",
+"name": "Joseph D. Morelle",
+"handle": "RepJoeMorelle",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "N000002",
+"name": "Jerrold Nadler",
+"handle": "RepJerryNadler",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "S001196",
+"name": "Elise M. Stefanik",
+"handle": "RepStefanik",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "S001201",
+"name": "Thomas R. Suozzi",
+"handle": "reptomsuozzi",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "T000478",
+"name": "Claudia Tenney",
+"handle": "RepTenney",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "T000486",
+"name": "Ritchie Torres",
+"handle": "RepRitchie",
+"chamber": "H",
+"state": "NY"
+},
+{
+"bioguide": "B001306",
+"name": "Troy Balderson",
+"handle": "RepBalderson",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "B001281",
+"name": "Joyce Beatty",
+"handle": "RepBeatty",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "B001313",
+"name": "Shontel M. Brown",
+"handle": "RepShontelBrown",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "C001126",
+"name": "Mike Carey",
+"handle": "RepMikeCarey",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "D000626",
+"name": "Warren Davidson",
+"handle": "Rep_Davidson",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "J000289",
+"name": "Jim Jordan",
+"handle": "Jim_Jordan",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "J000295",
+"name": "David P. Joyce",
+"handle": "RepDaveJoyce",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "K000009",
+"name": "Marcy Kaptur",
+"handle": "RepMarcyKaptur",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "L000601",
+"name": "Greg Landsman",
+"handle": "repgreglandsman",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "L000566",
+"name": "Robert E. Latta",
+"handle": "BobLatta",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "M001222",
+"name": "Max L. Miller",
+"handle": "repmaxmiller",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "R000619",
+"name": "Michael A. Rulli",
+"handle": "repmichaelrulli",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "S001223",
+"name": "Emilia Strong Sykes",
+"handle": "RepEmiliaSykes",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "T000490",
+"name": "David J. Taylor",
+"handle": "RepDaveTaylor",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "T000463",
+"name": "Michael R. Turner",
+"handle": "RepMikeTurner",
+"chamber": "H",
+"state": "OH"
+},
+{
+"bioguide": "B000740",
+"name": "Stephanie I. Bice",
+"handle": "RepBice",
+"chamber": "H",
+"state": "OK"
+},
+{
+"bioguide": "B001317",
+"name": "Josh Brecheen",
+"handle": "repbrecheen",
+"chamber": "H",
+"state": "OK"
+},
+{
+"bioguide": "C001053",
+"name": "Tom Cole",
+"handle": "TomColeOK04",
+"chamber": "H",
+"state": "OK"
+},
+{
+"bioguide": "L000491",
+"name": "Frank D. Lucas",
+"handle": "RepFrankLucas",
+"chamber": "H",
+"state": "OK"
+},
+{
+"bioguide": "B000668",
+"name": "Cliff Bentz",
+"handle": "RepBentz",
+"chamber": "H",
+"state": "OR"
+},
+{
+"bioguide": "B001278",
+"name": "Suzanne Bonamici",
+"handle": "RepBonamici",
+"chamber": "H",
+"state": "OR"
+},
+{
+"bioguide": "B001326",
+"name": "Janelle S. Bynum",
+"handle": "RepBynum",
+"chamber": "H",
+"state": "OR"
+},
+{
+"bioguide": "D000635",
+"name": "Maxine Dexter",
+"handle": "RepDexterOR",
+"chamber": "H",
+"state": "OR"
+},
+{
+"bioguide": "S001226",
+"name": "Andrea Salinas",
+"handle": "repsalinas",
+"chamber": "H",
+"state": "OR"
+},
+{
+"bioguide": "B001296",
+"name": "Brendan F. Boyle",
+"handle": "CongBoyle",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "B001327",
+"name": "Robert P. Bresnahan, Jr.",
+"handle": "RepBresnahan",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "D000631",
+"name": "Madeleine Dean",
+"handle": "RepDean",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "E000296",
+"name": "Dwight Evans",
+"handle": "RepDwightEvans",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "F000466",
+"name": "Brian K. Fitzpatrick",
+"handle": "RepBrianFitz",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "H001085",
+"name": "Chrissy Houlahan",
+"handle": "RepHoulahan",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "J000302",
+"name": "John Joyce",
+"handle": "RepJohnJoyce",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "K000376",
+"name": "Mike Kelly",
+"handle": "MikeKellyPA",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "L000602",
+"name": "Summer L. Lee",
+"handle": "RepSummerLee",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "M001230",
+"name": "Ryan Mackenzie",
+"handle": "RepMackenzie",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "M001204",
+"name": "Daniel Meuser",
+"handle": "RepMeuser",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "P000605",
+"name": "Scott Perry",
+"handle": "RepScottPerry",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "R000610",
+"name": "Guy Reschenthaler",
+"handle": "GReschenthaler",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "S001205",
+"name": "Mary Gay Scanlon",
+"handle": "RepMGS",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "S001199",
+"name": "Lloyd Smucker",
+"handle": "RepSmucker",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "T000467",
+"name": "Glenn Thompson",
+"handle": "CongressmanGT",
+"chamber": "H",
+"state": "PA"
+},
+{
+"bioguide": "H001103",
+"name": "Pablo Jos\u00e9 Hern\u00e1ndez",
+"handle": "reppablojose",
+"chamber": "H",
+"state": "PR"
+},
+{
+"bioguide": "A000380",
+"name": "Gabe Amo",
+"handle": "RepGabeAmo",
+"chamber": "H",
+"state": "RI"
+},
+{
+"bioguide": "M001223",
+"name": "Seth Magaziner",
+"handle": "Rep_Magaziner",
+"chamber": "H",
+"state": "RI"
+},
+{
+"bioguide": "B001325",
+"name": "Sheri Biggs",
+"handle": "repsheribiggs",
+"chamber": "H",
+"state": "SC"
+},
+{
+"bioguide": "C000537",
+"name": "James E. Clyburn",
+"handle": "RepJamesClyburn",
+"chamber": "H",
+"state": "SC"
+},
+{
+"bioguide": "F000478",
+"name": "Russell Fry",
+"handle": "RepRussellFry",
+"chamber": "H",
+"state": "SC"
+},
+{
+"bioguide": "M000194",
+"name": "Nancy Mace",
+"handle": "RepNancyMace",
+"chamber": "H",
+"state": "SC"
+},
+{
+"bioguide": "N000190",
+"name": "Ralph Norman",
+"handle": "RepRalphNorman",
+"chamber": "H",
+"state": "SC"
+},
+{
+"bioguide": "T000480",
+"name": "William R. Timmons IV",
+"handle": "RepTimmons",
+"chamber": "H",
+"state": "SC"
+},
+{
+"bioguide": "W000795",
+"name": "Joe Wilson",
+"handle": "RepJoeWilson",
+"chamber": "H",
+"state": "SC"
+},
+{
+"bioguide": "J000301",
+"name": "Dusty Johnson",
+"handle": "RepDustyJohnson",
+"chamber": "H",
+"state": "SD"
+},
+{
+"bioguide": "B001309",
+"name": "Tim Burchett",
+"handle": "RepTimBurchett",
+"chamber": "H",
+"state": "TN"
+},
+{
+"bioguide": "C001068",
+"name": "Steve Cohen",
+"handle": "RepCohen",
+"chamber": "H",
+"state": "TN"
+},
+{
+"bioguide": "D000616",
+"name": "Scott DesJarlais",
+"handle": "DesJarlaisTN04",
+"chamber": "H",
+"state": "TN"
+},
+{
+"bioguide": "F000459",
+"name": "Charles J. \"Chuck\" Fleischmann",
+"handle": "RepChuck",
+"chamber": "H",
+"state": "TN"
+},
+{
+"bioguide": "H001086",
+"name": "Diana Harshbarger",
+"handle": "RepHarshbarger",
+"chamber": "H",
+"state": "TN"
+},
+{
+"bioguide": "K000392",
+"name": "David Kustoff",
+"handle": "RepDavidKustoff",
+"chamber": "H",
+"state": "TN"
+},
+{
+"bioguide": "O000175",
+"name": "Andrew Ogles",
+"handle": "repogles",
+"chamber": "H",
+"state": "TN"
+},
+{
+"bioguide": "R000612",
+"name": "John W. Rose",
+"handle": "RepJohnRose",
+"chamber": "H",
+"state": "TN"
+},
+{
+"bioguide": "V000139",
+"name": "Matt Van Epps",
+"handle": "repvanepps",
+"chamber": "H",
+"state": "TN"
+},
+{
+"bioguide": "A000375",
+"name": "Jodey C. Arrington",
+"handle": "RepArrington",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "B001291",
+"name": "Brian Babin",
+"handle": "RepBrianBabin",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "C001051",
+"name": "John R. Carter",
+"handle": "JudgeCarter",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "C001131",
+"name": "Greg Casar",
+"handle": "RepCasar",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "C001091",
+"name": "Joaquin Castro",
+"handle": "JoaquinCastrotx",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "C001115",
+"name": "Michael Cloud",
+"handle": "RepMichaelCloud",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "C001120",
+"name": "Dan Crenshaw",
+"handle": "RepDanCrenshaw",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "C001130",
+"name": "Jasmine Crockett",
+"handle": "RepJasmine",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "C001063",
+"name": "Henry Cuellar",
+"handle": "RepCuellar",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "D000594",
+"name": "Monica De La Cruz",
+"handle": "RepMonicaDLC",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "D000399",
+"name": "Lloyd Doggett",
+"handle": "RepLloydDoggett",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "E000071",
+"name": "Jake Ellzey",
+"handle": "RepEllzey",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "E000299",
+"name": "Veronica Escobar",
+"handle": "RepEscobar",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "F000246",
+"name": "Pat Fallon",
+"handle": "RepPatFallon",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "F000468",
+"name": "Lizzie Fletcher",
+"handle": "RepFletcher",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "G000587",
+"name": "Sylvia R. Garcia",
+"handle": "RepSylviaGarcia",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "G000603",
+"name": "Brandon Gill",
+"handle": "repbrandongill",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "G000601",
+"name": "Craig A. Goldman",
+"handle": "RepCraigGoldman",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "G000581",
+"name": "Vicente Gonzalez",
+"handle": "RepGonzalez",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "G000553",
+"name": "Al Green",
+"handle": "RepAlGreen",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "H001095",
+"name": "Wesley Hunt",
+"handle": "RepWPH",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "J000310",
+"name": "Julie Johnson",
+"handle": "RepJulieJohnson",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "L000603",
+"name": "Morgan Luttrell",
+"handle": "RepLuttrell",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "M001245",
+"name": "Christian D. Menefee",
+"handle": "RepCDMenefee",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "M001224",
+"name": "Nathaniel Moran",
+"handle": "RepNateMoran",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "N000026",
+"name": "Troy E. Nehls",
+"handle": "RepTroyNehls",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "P000048",
+"name": "August Pfluger",
+"handle": "RepPfluger",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "R000614",
+"name": "Chip Roy",
+"handle": "RepChipRoy",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "S001224",
+"name": "Keith Self",
+"handle": "repkeithself",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "S000250",
+"name": "Pete Sessions",
+"handle": "PeteSessions",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "V000134",
+"name": "Beth Van Duyne",
+"handle": "RepBethVanDuyne",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "V000131",
+"name": "Marc A. Veasey",
+"handle": "RepVeasey",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "W000814",
+"name": "Randy K. Weber, Sr.",
+"handle": "TXRandy14",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "W000816",
+"name": "Roger Williams",
+"handle": "RepRWilliams",
+"chamber": "H",
+"state": "TX"
+},
+{
+"bioguide": "K000403",
+"name": "Mike Kennedy",
+"handle": "repmikekennedy",
+"chamber": "H",
+"state": "UT"
+},
+{
+"bioguide": "M001228",
+"name": "Celeste Maloy",
+"handle": "RepMaloyUtah",
+"chamber": "H",
+"state": "UT"
+},
+{
+"bioguide": "M001213",
+"name": "Blake D. Moore",
+"handle": "RepBlakeMoore",
+"chamber": "H",
+"state": "UT"
+},
+{
+"bioguide": "O000086",
+"name": "Burgess Owens",
+"handle": "RepBurgessOwens",
+"chamber": "H",
+"state": "UT"
+},
+{
+"bioguide": "C001118",
+"name": "Ben Cline",
+"handle": "RepBenCline",
+"chamber": "H",
+"state": "VA"
+},
+{
+"bioguide": "G000568",
+"name": "H. Morgan Griffith",
+"handle": "RepMGriffith",
+"chamber": "H",
+"state": "VA"
+},
+{
+"bioguide": "K000399",
+"name": "Jennifer A. Kiggans",
+"handle": "RepJenKiggans",
+"chamber": "H",
+"state": "VA"
+},
+{
+"bioguide": "M001227",
+"name": "Jennifer L. McClellan",
+"handle": "RepMcClellan",
+"chamber": "H",
+"state": "VA"
+},
+{
+"bioguide": "M001239",
+"name": "John J. McGuire III",
+"handle": "RepJohnMcGuire",
+"chamber": "H",
+"state": "VA"
+},
+{
+"bioguide": "S000185",
+"name": "Robert C. \"Bobby\" Scott",
+"handle": "BobbyScott",
+"chamber": "H",
+"state": "VA"
+},
+{
+"bioguide": "S001230",
+"name": "Suhas Subramanyam",
+"handle": "RepSuhas",
+"chamber": "H",
+"state": "VA"
+},
+{
+"bioguide": "V000138",
+"name": "Eugene Simon Vindman",
+"handle": "RepVindman",
+"chamber": "H",
+"state": "VA"
+},
+{
+"bioguide": "W000831",
+"name": "James R. Walkinshaw",
+"handle": "Rep_Walkinshaw",
+"chamber": "H",
+"state": "VA"
+},
+{
+"bioguide": "W000804",
+"name": "Robert J. Wittman",
+"handle": "RobWittman",
+"chamber": "H",
+"state": "VA"
+},
+{
+"bioguide": "P000610",
+"name": "Stacey E. Plaskett",
+"handle": "StaceyPlaskett",
+"chamber": "H",
+"state": "VI"
+},
+{
+"bioguide": "B001318",
+"name": "Becca Balint",
+"handle": "RepBeccaB",
+"chamber": "H",
+"state": "VT"
+},
+{
+"bioguide": "B001322",
+"name": "Michael Baumgartner",
+"handle": "repbaumgartner",
+"chamber": "H",
+"state": "WA"
+},
+{
+"bioguide": "D000617",
+"name": "Suzan K. DelBene",
+"handle": "RepDelBene",
+"chamber": "H",
+"state": "WA"
+},
+{
+"bioguide": "G000600",
+"name": "Marie Gluesenkamp Perez",
+"handle": "RepMGP",
+"chamber": "H",
+"state": "WA"
+},
+{
+"bioguide": "J000298",
+"name": "Pramila Jayapal",
+"handle": "RepJayapal",
+"chamber": "H",
+"state": "WA"
+},
+{
+"bioguide": "L000560",
+"name": "Rick Larsen",
+"handle": "RepRickLarsen",
+"chamber": "H",
+"state": "WA"
+},
+{
+"bioguide": "N000189",
+"name": "Dan Newhouse",
+"handle": "RepNewhouse",
+"chamber": "H",
+"state": "WA"
+},
+{
+"bioguide": "S001216",
+"name": "Kim Schrier",
+"handle": "RepKimSchrier",
+"chamber": "H",
+"state": "WA"
+},
+{
+"bioguide": "S000510",
+"name": "Adam Smith",
+"handle": "RepAdamSmith",
+"chamber": "H",
+"state": "WA"
+},
+{
+"bioguide": "S001159",
+"name": "Marilyn Strickland",
+"handle": "RepStricklandWA",
+"chamber": "H",
+"state": "WA"
+},
+{
+"bioguide": "F000471",
+"name": "Scott Fitzgerald",
+"handle": "RepFitzgerald",
+"chamber": "H",
+"state": "WI"
+},
+{
+"bioguide": "G000576",
+"name": "Glenn Grothman",
+"handle": "RepGrothman",
+"chamber": "H",
+"state": "WI"
+},
+{
+"bioguide": "M001160",
+"name": "Gwen Moore",
+"handle": "RepGwenMoore",
+"chamber": "H",
+"state": "WI"
+},
+{
+"bioguide": "P000607",
+"name": "Mark Pocan",
+"handle": "RepMarkPocan",
+"chamber": "H",
+"state": "WI"
+},
+{
+"bioguide": "S001213",
+"name": "Bryan Steil",
+"handle": "RepBryanSteil",
+"chamber": "H",
+"state": "WI"
+},
+{
+"bioguide": "T000165",
+"name": "Thomas P. Tiffany",
+"handle": "RepTiffany",
+"chamber": "H",
+"state": "WI"
+},
+{
+"bioguide": "V000135",
+"name": "Derrick Van Orden",
+"handle": "RepVanOrden",
+"chamber": "H",
+"state": "WI"
+},
+{
+"bioguide": "W000829",
+"name": "Tony Wied",
+"handle": "RepTonyWied",
+"chamber": "H",
+"state": "WI"
+},
+{
+"bioguide": "M001205",
+"name": "Carol D. Miller",
+"handle": "RepCarolMiller",
+"chamber": "H",
+"state": "WV"
+},
+{
+"bioguide": "M001235",
+"name": "Riley M. Moore",
+"handle": "RepRileyMoore",
+"chamber": "H",
+"state": "WV"
+},
+{
+"bioguide": "H001096",
+"name": "Harriet M. Hageman",
+"handle": "RepHageman",
+"chamber": "H",
+"state": "WY"
+},
+{
+"bioguide": "M001244",
+"name": "Ashley Moody",
+"handle": "SenAshleyMoody",
+"chamber": "S",
+"state": "FL"
+},
+{
+"bioguide": "S001232",
+"name": "Tim Sheehy",
+"handle": "SenSheehy",
+"chamber": "S",
+"state": "MT"
+},
+{
+"bioguide": "H001104",
+"name": "Jon Husted",
+"handle": "SenJonHusted",
+"chamber": "S",
+"state": "OH"
+},
+{
+"bioguide": "K000384",
+"name": "Tim Kaine",
+"handle": "timkaine",
+"chamber": "S",
+"state": "VA"
+}
+]

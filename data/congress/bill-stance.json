@@ -1,0 +1,1028 @@
+{
+  "updated": "2026-12-07",
+  "rubric": "One axis: who gets to run, modify and release the model. Closed = a provision adds a gate or a fixed cost to releasing weights or deploying a model (licensing, registration, pre-deployment approval, audits, liability, compute taxes, moratoria on compute), or concentrates compute in a few hands. Open = a provision lowers the cost of entry or widens access (public research compute and data, open licensing, small-developer safe harbours, grants and prizes, antitrust and interoperability). A bill that says nothing about who controls access scores 0 even when it is about AI.",
+  "bills": {
+    "HR6875": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Chip-export licences for countries of concern. Restricts diffusion to China, not who may run a model at home.",
+      "quote": "License requirement for exports of covered integrated circuits to countries of concern",
+      "checked": "2026-12-06"
+    },
+    "HR4640": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Bans surveillance-based price and wage setting. Consumer and labour pricing, not model access.",
+      "quote": "A person may not engage in surveillance-based price setting",
+      "checked": "2026-12-06"
+    },
+    "HR633": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Criminalises non-consensual intimate deepfakes. Output harms, no access provision.",
+      "quote": "Criminal prohibition on intentional disclosure of nonconsensual intimate visual depictions",
+      "checked": "2026-12-06"
+    },
+    "HR2385": {
+      "leaning": "open",
+      "score": 45,
+      "why": "Funds a public research compute and data resource, on the stated ground that compute is concentrated in a few large firms.",
+      "quote": "Access to the computational resources and datasets necessary for artificial intelligence research and development is often limited to very large technology companies",
+      "checked": "2026-12-06"
+    },
+    "HR8031": {
+      "leaning": "mixed",
+      "score": 0,
+      "why": "Repeals the executive order creating a national AI policy framework, restoring state AI rules. A state patchwork is a heavier compliance load but also allows stricter local rules; both ends argued it.",
+      "quote": "To repeal the Executive order entitled Ensuring a National Policy Framework for Artificial Intelligence",
+      "checked": "2026-12-06"
+    },
+    "HR10841": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Criminalises using AI to deceive voters. Elections, no access provision.",
+      "quote": "To prohibit the use of artificial intelligence to deprive or defraud individuals of the right to vote",
+      "checked": "2026-12-06"
+    },
+    "HR5511": {
+      "leaning": "closed",
+      "score": -25,
+      "why": "FTC-mandated impact assessments and summaries for any entity deploying algorithms in critical decisions: an ongoing compliance cost that larger firms absorb and small deployers cannot.",
+      "quote": "To direct the Federal Trade Commission to require impact assessments of certain algorithms",
+      "checked": "2026-12-06"
+    },
+    "HR6356": {
+      "leaning": "closed",
+      "score": -35,
+      "why": "Pre-deployment evaluations by independent auditors plus post-deployment impact assessments, with a private right of action: a gate and a liability cost on releasing an algorithm.",
+      "quote": "Pre-deployment evaluations and post-deployment impact assessments",
+      "checked": "2026-12-06"
+    },
+    "HR1027": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Requires a disclosure on AI robocalls. No access provision.",
+      "quote": "Disclosure required for robocalls using AI",
+      "checked": "2026-12-06"
+    },
+    "HR5351": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Public scholarships and fellowships for AI study. Widens who can learn the field, but does not change who may build or release a model.",
+      "quote": "support scholarships and fellowships for undergraduate and graduate students",
+      "checked": "2026-12-06",
+      "tag": "talent"
+    },
+    "HR9914": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Antitrust safe harbour for sharing frontier-model security information. About cooperation between labs, not about who may run a model.",
+      "quote": "To establish the applicability of antitrust laws to the sharing of artificial intelligence frontier model risks",
+      "checked": "2026-12-06"
+    },
+    "HR6529": {
+      "leaning": "none",
+      "score": 0,
+      "why": "FERC technical conference and report on data-centre electricity costs. Energy, no access provision.",
+      "quote": "technical conference on increased costs associated with large loads",
+      "checked": "2026-12-06"
+    },
+    "HR9183": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Studies and discloses AI environmental impacts, and asks for open-source measurement tools. Reporting, no access provision.",
+      "quote": "development or cataloging of open-source software and hardware tools",
+      "checked": "2026-12-06"
+    },
+    "HR8283": {
+      "leaning": "closed",
+      "score": -15,
+      "why": "Punishes foreign copying of closed models in violation of the provider's terms. Enforces the owner's control over weights, so it protects the closed model's moat.",
+      "quote": "Closed-source AI model",
+      "checked": "2026-12-06"
+    },
+    "S146": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Criminalises non-consensual intimate deepfakes. Output harms, no access provision.",
+      "quote": "Criminal prohibition on intentional disclosure of nonconsensual intimate visual depictions",
+      "checked": "2026-12-06"
+    },
+    "HR9442": {
+      "leaning": "closed",
+      "score": -20,
+      "why": "Moratorium on new AI data centres plus export controls on compute hardware: less compute built and shipped, so compute access narrows.",
+      "quote": "Moratorium on construction of new artificial intelligence data centers",
+      "checked": "2026-12-06"
+    },
+    "HRES963": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Sense-of-the-House resolution urging AI safeguards. Advisory, no provision.",
+      "quote": "urging robust, transparent safeguards for AI",
+      "checked": "2026-12-06"
+    },
+    "HRES286": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Document request about DOGE's use of AI. Oversight, no access provision.",
+      "quote": "requesting the President to transmit certain documents",
+      "checked": "2026-12-06"
+    },
+    "S3062": {
+      "leaning": "closed",
+      "score": -15,
+      "why": "Criminal duties and age verification for chatbots, including keeping minors off AI companions: a compliance cost and an access restriction on the user side.",
+      "quote": "shall prohibit the minor from accessing or using any AI companion",
+      "checked": "2026-12-06"
+    },
+    "HR1788": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Bans algorithmic pricing coordination among food producers. Antitrust applied to grocers, not model access.",
+      "quote": "algorithmic systems by food producers to artificially inflate the price",
+      "checked": "2026-12-06"
+    },
+    "HR6879": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Prohibits chip sales to countries of concern. Export control, not domestic access.",
+      "quote": "To prohibit sales of the most advanced artificial intelligence chips to countries of concern",
+      "checked": "2026-12-06"
+    },
+    "HR7110": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Requires civil-rights offices in federal agencies that use or fund algorithms. Applies to agencies, not to model releases.",
+      "quote": "To require agencies that use, fund, or oversee algorithms to have an office of civil rights",
+      "checked": "2026-12-06"
+    },
+    "HR9917": {
+      "leaning": "closed",
+      "score": -30,
+      "why": "Shutdown-capability standard, graduated deployment corrections and audits for systems costing over $100M of compute: a pre-release capability gate aimed at the frontier.",
+      "quote": "Shutdown-capability standard and graduated deployment-corrections framework",
+      "checked": "2026-12-06"
+    },
+    "HR10538": {
+      "leaning": "closed",
+      "score": -60,
+      "why": "Mandatory pause on advanced AI and pre-deployment approval from a new department before any release: the frontier cannot ship without permission.",
+      "quote": "No person may deploy, release, import, or transfer an advanced artificial intelligence system before receiving a pre-deployment approval",
+      "checked": "2026-12-06"
+    },
+    "HR6371": {
+      "leaning": "closed",
+      "score": -20,
+      "why": "Annual independent bias testing and public results for automated decision systems used in hiring: compliance cost on every employer deploying one.",
+      "quote": "independently tested for discriminatory impact",
+      "checked": "2026-12-06"
+    },
+    "HRES1642": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Sense-of-the-House resolution against backstopping AI-exposed firms. Advisory, no provision.",
+      "quote": "must refuse to provide any additional funds or exceptional regulatory support",
+      "checked": "2026-12-06"
+    },
+    "S1792": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Protects AI whistleblowers from retaliation. Labour protection, no access provision.",
+      "quote": "",
+      "tag": "labour",
+      "checked": "2026-12-06"
+    },
+    "HR1941": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Criminalises intimate deepfakes. Output harms, no access provision.",
+      "quote": "",
+      "tag": "elections/media",
+      "checked": "2026-12-06"
+    },
+    "S4456": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Senate twin of the chip-export licence bill. Export control, not domestic access.",
+      "quote": "License requirement for exports of covered integrated circuits to countries of concern",
+      "tag": "export",
+      "checked": "2026-12-06"
+    },
+    "HR1734": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Creates a task force on deepfakes in financial services. Study, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR5332": {
+      "leaning": "none",
+      "score": 0,
+      "why": "GAO review of liquid cooling for AI data centres, with interoperability notes. Infrastructure study, no access provision.",
+      "quote": "",
+      "tag": "infra",
+      "checked": "2026-12-06"
+    },
+    "HR6461": {
+      "leaning": "none",
+      "score": 0,
+      "why": "NIST templates for documenting AI models, published for comment. Disclosure, not a gate on release.",
+      "quote": "structured template and associated technical guidelines",
+      "tag": "disclosure",
+      "checked": "2026-12-06"
+    },
+    "HR9925": {
+      "leaning": "closed",
+      "score": -40,
+      "why": "Frontier developers above 10^26 FLOPs must have a risk framework assessed by an independently licensed verification organisation before deployment: a licensed gate on releasing a frontier model.",
+      "quote": "assessment means a review conducted by an IVO licensed under section 5",
+      "tag": "gatekeeping",
+      "checked": "2026-12-06"
+    },
+    "HR10146": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Disclosure when an AI tool is paid to recommend a product, plus an internal registry. Advertising transparency, not access.",
+      "quote": "",
+      "tag": "disclosure",
+      "checked": "2026-12-06"
+    },
+    "HR3460": {
+      "leaning": "none",
+      "score": 0,
+      "why": "House twin of the AI whistleblower bill. Labour protection, no access provision.",
+      "quote": "",
+      "tag": "labour",
+      "checked": "2026-12-06"
+    },
+    "HR5272": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Bans deceptive AI-made election audio and video. Elections, no access provision.",
+      "quote": "",
+      "tag": "elections/media",
+      "checked": "2026-12-06"
+    },
+    "HR6621": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Department of Education grants for technology education and credentials. Workforce, does not change who may build or release a model.",
+      "quote": "",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "HR7058": {
+      "leaning": "none",
+      "score": 0,
+      "why": "State Department assessments of adversaries' use of generative AI. Study and diplomacy, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR8488": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Requires AI data-centre developers to disclose site selection and land use. Disclosure about siting, not about models.",
+      "quote": "",
+      "tag": "disclosure",
+      "checked": "2026-12-06"
+    },
+    "S3557": {
+      "leaning": "mixed",
+      "score": 0,
+      "why": "Bars federal funds for the executive order that set a national AI policy framework, leaving state AI rules in force. A state patchwork raises compliance costs but allows stricter local rules; both sides claim it.",
+      "quote": "To prohibit the use of Federal funds to implement the Executive order",
+      "tag": "preemption",
+      "checked": "2026-12-06"
+    },
+    "HR9939": {
+      "leaning": "closed",
+      "score": -15,
+      "why": "Prohibits AI data centres on federal land. Shrinks where compute can be built, so compute access narrows.",
+      "quote": "the construction or operation of an Artificial Intelligence Data Center or associated infrastructure on Federal land is prohibited",
+      "tag": "infra",
+      "checked": "2026-12-06"
+    },
+    "HR10515": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Grants for AI apprenticeships, career-pathway training and minority-serving institutions. Workforce, no access provision.",
+      "quote": "Grant program for artificial intelligence apprenticeships",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "HR3919": {
+      "leaning": "none",
+      "score": 0,
+      "why": "CISA convenes a voluntary AI security playbook. Voluntary guidance, no gate.",
+      "quote": "AI security playbook",
+      "tag": "voluntary",
+      "checked": "2026-12-06"
+    },
+    "HR5584": {
+      "leaning": "none",
+      "score": 0,
+      "why": "K-12 AI literacy. Education, no access provision.",
+      "quote": "educational efforts related to artificial intelligence literacy",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "HR6275": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Report on China's AI power, including an assessment of open-weight models it ships. Study, no access provision.",
+      "quote": "if the model is open-weight, an evaluation of the files provided",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR7985": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Bars AI chatbots from implying a licensed professional is behind the answer. Consumer protection, no access provision.",
+      "quote": "falsely indicate or imply that the output is provided or verified by a human in possession of an appropriate license",
+      "tag": "consumer",
+      "checked": "2026-12-06"
+    },
+    "S232": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Requires firms using pricing algorithms to report on them to the FTC. Antitrust about prices, not about model access.",
+      "quote": "",
+      "tag": "competition",
+      "checked": "2026-12-06"
+    },
+    "HR10210": {
+      "leaning": "closed",
+      "score": -15,
+      "why": "Health-insurance denials involving clinical judgement must be made by a licensed professional rather than an AI system. Narrows where an AI may be deployed.",
+      "quote": "is made only by a licensed health care professional",
+      "tag": "health",
+      "checked": "2026-12-06"
+    },
+    "HR10594": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Prize competitions for interpretability and red-teaming research. Research funding, no access provision.",
+      "quote": "Prize competition for artificial intelligence interpretability research",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "HR2152": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Strategy against AI-enabled misinformation, fraud and financial crime. Study, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR4974": {
+      "leaning": "none",
+      "score": 0,
+      "why": "GAO report on AI for tax-fraud detection. Study, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR5360": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Educational resources about AI chatbots for minors. Consumer education, no access provision.",
+      "quote": "",
+      "tag": "consumer",
+      "checked": "2026-12-06"
+    },
+    "HR7968": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Study of the challenges small AI firms face, including R&D tax credits. A study that may help small firms, but changes no rule.",
+      "quote": "Study on challenges faced by small artificial intelligence businesses",
+      "tag": "small-business",
+      "checked": "2026-12-06"
+    },
+    "HR8623": {
+      "leaning": "closed",
+      "score": -15,
+      "why": "House twin of the chatbot-crime bill: age verification and a duty to keep minors off AI companions, a compliance cost and a user-side access restriction.",
+      "quote": "shall prohibit the minor from accessing or using any AI companion",
+      "tag": "consumer",
+      "checked": "2026-12-06"
+    },
+    "HR9363": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Creates a Center for AI Security and Innovation and states the section confers no regulatory authority; publication of evaluations is optional.",
+      "quote": "Prohibition on regulations This section does not confer upon the Director any regulatory, rulemaking, or enforcement authority",
+      "tag": "voluntary",
+      "checked": "2026-12-06"
+    },
+    "S1110": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Agencies use AI to review the Code of Federal Regulations. Government process, no access provision.",
+      "quote": "",
+      "tag": "procurement",
+      "checked": "2026-12-06"
+    },
+    "S2164": {
+      "leaning": "closed",
+      "score": -25,
+      "why": "Senate twin of the Algorithmic Accountability Act: FTC-mandated impact assessments for automated decision systems, an ongoing compliance cost.",
+      "quote": "To direct the Federal Trade Commission to require impact assessments of automated decision systems",
+      "tag": "gatekeeping",
+      "checked": "2026-12-06"
+    },
+    "S3586": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Small Business Development Centres advise firms on using AI. Support for adopters, no access provision.",
+      "quote": "",
+      "tag": "small-business",
+      "checked": "2026-12-06"
+    },
+    "S4441": {
+      "leaning": "open",
+      "score": 45,
+      "why": "Senate twin of CREATE AI: a public research resource of compute, data, models and testbeds, with a policy to keep the software open-source.",
+      "quote": "which shall include computational resources, data, software, models, testbeds, and educational resources",
+      "tag": "compute",
+      "checked": "2026-12-06"
+    },
+    "HR4628": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Criminalises AI impersonation of federal officials. Fraud, no access provision.",
+      "quote": "",
+      "tag": "elections/media",
+      "checked": "2026-12-06"
+    },
+    "HR4873": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Codifies the executive order on federal AI messaging. Government use, no access provision.",
+      "quote": "",
+      "tag": "procurement",
+      "checked": "2026-12-06"
+    },
+    "HR5227": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Study of AI data-centre growth and energy costs in rural areas. Study, no access provision.",
+      "quote": "",
+      "tag": "infra",
+      "checked": "2026-12-06"
+    },
+    "HR5784": {
+      "leaning": "none",
+      "score": 0,
+      "why": "SBA educational resources so small firms can evaluate AI tools. Support for adopters, no access provision.",
+      "quote": "",
+      "tag": "small-business",
+      "checked": "2026-12-06"
+    },
+    "HR9339": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Assessment of AI and high-performance computing for the power grid. Study, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR9578": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Requires AI-generated content to be labelled. Disclosure, no access provision.",
+      "quote": "",
+      "tag": "disclosure",
+      "checked": "2026-12-06"
+    },
+    "S1699": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Public awareness campaign about AI, including for small business owners. Education, no access provision.",
+      "quote": "",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "S3680": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Senate twin of the agency civil-rights-office bill. Applies to agencies, not to model releases.",
+      "quote": "",
+      "tag": "procurement",
+      "checked": "2026-12-06"
+    },
+    "S4833": {
+      "leaning": "closed",
+      "score": -20,
+      "why": "Senate twin of No Robot Bosses: predeployment evaluations and reports before an automated decision system is licensed or offered for employment decisions.",
+      "quote": "requirements for predeployment evaluations",
+      "tag": "gatekeeping",
+      "checked": "2026-12-06"
+    },
+    "HR10044": {
+      "leaning": "mixed",
+      "score": 0,
+      "why": "A 2-3% excise tax on model use and revenue, scaled to unemployment, with research exclusions. It taxes hosted model use (which makes self-hosted open weights comparatively cheaper) but taxes the whole market.",
+      "quote": "Imposition of tax on artificial intelligence token usage",
+      "tag": "tax",
+      "checked": "2026-12-06"
+    },
+    "HR5022": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Congressional approval before advanced AI chips may be exported to China. Export control, not domestic access.",
+      "quote": "Congressional approval requirement for advanced AI chip exports to China",
+      "tag": "export",
+      "checked": "2026-12-06"
+    },
+    "HR5466": {
+      "leaning": "open",
+      "score": 30,
+      "why": "A National Security and Defense AI Institute that brokers access to computing, networking and data facilities for AI research, with merit-reviewed financial assistance.",
+      "quote": "providing or brokering access to computing resources, networking, and data facilities",
+      "tag": "compute",
+      "checked": "2026-12-06"
+    },
+    "HR7158": {
+      "leaning": "open",
+      "score": 30,
+      "why": "Grants that require recipients to provide or broker access to research resources, including computing and data facilities.",
+      "quote": "Provide or broker access to research resources, including computing resources, networking, data facilities",
+      "tag": "compute",
+      "checked": "2026-12-06"
+    },
+    "HR7294": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Study of AI for telecommunications network security. Study, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR8893": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Guidelines for telling AI-generated content apart, developed through standards bodies. Disclosure, no access provision.",
+      "quote": "",
+      "tag": "disclosure",
+      "checked": "2026-12-06"
+    },
+    "HR9922": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Requires an AI disclaimer on political advertisements. Elections, no access provision.",
+      "quote": "",
+      "tag": "elections/media",
+      "checked": "2026-12-06"
+    },
+    "S2937": {
+      "leaning": "mixed",
+      "score": 0,
+      "why": "A federal products-liability framework for AI. It exposes developers to liability, which is a cost on release, but its stated aim is to remove the unpredictable-liability barrier to commerce.",
+      "quote": "Federal products liability framework for artificial intelligence systems",
+      "tag": "liability",
+      "checked": "2026-12-06"
+    },
+    "S3150": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Licences to export advanced chips require certifying that US customers are not deprioritised. Export control, not domestic access.",
+      "quote": "To require entities seeking a license to export advanced artificial intelligence chips",
+      "tag": "export",
+      "checked": "2026-12-06"
+    },
+    "S4216": {
+      "leaning": "mixed",
+      "score": 0,
+      "why": "Senate twin of the GUARDRAILS Act: repeals the national AI policy framework order, leaving state rules in force. A state patchwork is a heavier compliance load but allows stricter local rules.",
+      "quote": "",
+      "tag": "preemption",
+      "checked": "2026-12-06"
+    },
+    "S4627": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Makes AI a priority area in USDA research grants and adds fellowships. Research funding, no access provision.",
+      "quote": "Inclusion of artificial intelligence as priority area in Department of Agriculture research",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "S4774": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Bans false AI-generated election media and limits voter-roll purges. Elections, no access provision.",
+      "quote": "",
+      "tag": "elections/media",
+      "checked": "2026-12-06"
+    },
+    "S5252": {
+      "leaning": "closed",
+      "score": -15,
+      "why": "Senate twin of the AI model theft bill: punishes foreign copying that breaches a provider's terms, protecting the closed model's moat.",
+      "quote": "Closed-source artificial intelligence model",
+      "tag": "export",
+      "checked": "2026-12-06"
+    },
+    "SRES490": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Sense-of-the-Senate resolution on AI dominance. Advisory, no provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR10519": {
+      "leaning": "none",
+      "score": 0,
+      "why": "CISA pilot programme for AI cyber defence of critical infrastructure. Pilot funding, no access provision.",
+      "quote": "Critical Infrastructure AI Cyber Defense Pilot Program",
+      "tag": "procurement",
+      "checked": "2026-12-06"
+    },
+    "HR10719": {
+      "leaning": "closed",
+      "score": -10,
+      "why": "Developer duties and a ban on personified chatbots for minors, with liability shields for compliant defaults. Compliance cost, but it also shields compliant developers.",
+      "quote": "Limitation on personified chatbots available to minors",
+      "tag": "consumer",
+      "checked": "2026-12-06"
+    },
+    "HR10814": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Extends electioneering-communication rules to online political ads. Elections, no access provision.",
+      "quote": "",
+      "tag": "elections/media",
+      "checked": "2026-12-06"
+    },
+    "HR3210": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Grants for AI literacy programmes, including for small business owners. Education, no access provision.",
+      "quote": "Awards for artificial intelligence literacy programs",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "HR3679": {
+      "leaning": "none",
+      "score": 0,
+      "why": "NIST develops plain-language AI resources for small businesses. Support for adopters, no access provision.",
+      "quote": "",
+      "tag": "small-business",
+      "checked": "2026-12-06"
+    },
+    "HR5764": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Small business development centres advise firms on using AI. Support for adopters, no access provision.",
+      "quote": "",
+      "tag": "small-business",
+      "checked": "2026-12-06"
+    },
+    "HR5885": {
+      "leaning": "none",
+      "score": 0,
+      "why": "House twin of GAIN AI: chip export licences conditioned on US customers keeping priority. Export control, not domestic access.",
+      "quote": "",
+      "tag": "export",
+      "checked": "2026-12-06"
+    },
+    "HR6361": {
+      "leaning": "closed",
+      "score": -15,
+      "why": "Bars Medicare prior-authorisation pilots that use AI to deny care. Narrows where an AI may decide coverage.",
+      "quote": "Prohibiting implementation of future CMI models testing prior authorization (including through the use of AI)",
+      "tag": "health",
+      "checked": "2026-12-06"
+    },
+    "HR6573": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Creates technology and AI talent teams for federal hiring. Government staffing, no access provision.",
+      "quote": "",
+      "tag": "procurement",
+      "checked": "2026-12-06"
+    },
+    "HR7576": {
+      "leaning": "none",
+      "score": 0,
+      "why": "A 30% tax credit, capped per employee, for workforce AI training. Lowers employers' training cost, no access provision.",
+      "quote": "Tax credit for workforce artificial intelligence training",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "HR7907": {
+      "leaning": "open",
+      "score": 15,
+      "why": "Requires NIST standards and a publicly available federal database of AI-ready biological datasets. Widens access to the data AI work depends on.",
+      "quote": "A publicly available database to serve as a single point of access",
+      "tag": "data",
+      "checked": "2026-12-06"
+    },
+    "HR7997": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Task force on AI in the courts. Study, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR8516": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Omnibus R&D bill: a standards and red-teaming centre, health-care research grants, a workforce hub, small-business resources. No gate on releasing a model.",
+      "quote": "Center for AI Standards and Innovation",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "HR9125": {
+      "leaning": "closed",
+      "score": -25,
+      "why": "Gives sectoral regulators rulemaking authority over algorithmic decision-making, with no preemption of stricter state rules: a growing compliance stack on deployers.",
+      "quote": "Rulemaking authority related to the use of algorithmic decision-making systems",
+      "tag": "gatekeeping",
+      "checked": "2026-12-06"
+    },
+    "S1213": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Senate twin of the deceptive-election-media ban. Elections, no access provision.",
+      "quote": "",
+      "tag": "elections/media",
+      "checked": "2026-12-06"
+    },
+    "S1633": {
+      "leaning": "none",
+      "score": 0,
+      "why": "A working group to define AI measurement and testing standards, excluding citizens of covered foreign countries. Standards work, no access provision.",
+      "quote": "identify measurement standards",
+      "tag": "voluntary",
+      "checked": "2026-12-06"
+    },
+    "S2528": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Directs financial regulators to adapt their rules to AI use. Industry rulebooks, no access provision.",
+      "quote": "Unleashing AI Innovation in Financial Services",
+      "tag": "finance",
+      "checked": "2026-12-06"
+    },
+    "S3308": {
+      "leaning": "closed",
+      "score": -35,
+      "why": "Senate twin of the AI Civil Rights Act: pre-deployment evaluations by independent auditors plus impact assessments, with a private right of action.",
+      "quote": "Pre-deployment evaluations and post-deployment impact assessments",
+      "tag": "gatekeeping",
+      "checked": "2026-12-06"
+    },
+    "S3339": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Department of Labor training programme and studies on AI's workforce impact. Workforce, no access provision.",
+      "quote": "",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "S3387": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Senate twin of the surveillance-pricing ban, with a small-business impact note. Consumer pricing, no access provision.",
+      "quote": "",
+      "tag": "consumer",
+      "checked": "2026-12-06"
+    },
+    "S4407": {
+      "leaning": "closed",
+      "score": -10,
+      "why": "Kids' chatbot privacy and ad rules that preempt conflicting state law only where they conflict. Compliance cost, but a narrow preemption.",
+      "quote": "shall preempt any related State law",
+      "tag": "consumer",
+      "checked": "2026-12-06"
+    },
+    "S4727": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Senate twin of the AI environmental-impacts study and reporting bill. Study, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "S5225": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Lets federal education funds pay for AI curricula in K-12. Education, no access provision.",
+      "quote": "",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "HR10578": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Funds labour-market data collection to measure AI's effect on jobs. Statistics, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR10873": {
+      "leaning": "none",
+      "score": 0,
+      "why": "NIST standards on model distillation and AI cybersecurity. Standards, no gate.",
+      "quote": "",
+      "tag": "voluntary",
+      "checked": "2026-12-06"
+    },
+    "HR1736": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Annual assessments of terrorist use of generative AI. Study, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR1770": {
+      "leaning": "none",
+      "score": 0,
+      "why": "CPSC pilot on AI for consumer-product safety, plus a digital-taxonomy study. Government pilot, no access provision.",
+      "quote": "",
+      "tag": "procurement",
+      "checked": "2026-12-06"
+    },
+    "HR3434": {
+      "leaning": "open",
+      "score": 25,
+      "why": "Requires defence procurement of AI and cloud to keep an open competitive process, with interoperability, auditability, and reduced barriers for small and non-traditional contractors.",
+      "quote": "mitigates barriers to entry faced by small businesses and nontraditional contractors",
+      "tag": "competition",
+      "checked": "2026-12-06"
+    },
+    "HR3775": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Expands AI training and hiring of technical staff across federal agencies. Government staffing, no access provision.",
+      "quote": "",
+      "tag": "procurement",
+      "checked": "2026-12-06"
+    },
+    "HR4142": {
+      "leaning": "closed",
+      "score": -20,
+      "why": "Bars federal agencies from acquiring or using AI from a foreign adversary, certified model by model. A procurement bar that narrows which models can be used.",
+      "quote": "Prohibition on acquiring and use of foreign adversary AI",
+      "tag": "procurement",
+      "checked": "2026-12-06"
+    },
+    "HR4801": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Sets up a regulatory test project (sandbox) for AI in financial services. Industry rulebook, no access provision.",
+      "quote": "AI test project",
+      "tag": "finance",
+      "checked": "2026-12-06"
+    },
+    "HR6159": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Creates an AI literacy and education commission. Education, no access provision.",
+      "quote": "",
+      "tag": "talent",
+      "checked": "2026-12-06"
+    },
+    "HR7209": {
+      "leaning": "mixed",
+      "score": 0,
+      "why": "Lets courts subpoena copies of and records about AI models in litigation, so model internals can be examined by an opposing party. Forces disclosure but is aimed at evidence, not release.",
+      "quote": "Subpoena for copies or records relating to artificial intelligence models",
+      "tag": "disclosure",
+      "checked": "2026-12-06"
+    },
+    "HR8094": {
+      "leaning": "open",
+      "score": 20,
+      "why": "Requires public documentation of foundation models, but exempts fully open-source models and gives small and new businesses a grace period: a rule that tilts toward releasing openly.",
+      "quote": "A fully open-source model is exempt from the regulations",
+      "tag": "gatekeeping",
+      "checked": "2026-12-06"
+    },
+    "HR8479": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Guidelines and standards for marking AI-generated content, with interoperability considered. Disclosure, no access provision.",
+      "quote": "",
+      "tag": "disclosure",
+      "checked": "2026-12-06"
+    },
+    "HR8819": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Requires federal AI acquisitions to be tested and evaluated against standards. Government buying, no access provision.",
+      "quote": "",
+      "tag": "procurement",
+      "checked": "2026-12-06"
+    },
+    "HR9352": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Requires disclosures about AI-related job impacts. Labour reporting, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR9371": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Requires disclosure of personalised algorithmic pricing with an opt-out. Consumer pricing, no access provision.",
+      "quote": "",
+      "tag": "consumer",
+      "checked": "2026-12-06"
+    },
+    "HR9477": {
+      "leaning": "closed",
+      "score": -15,
+      "why": "Designates covered models and requires developers to file initial and supplemental incident reports with the government: a standing reporting duty on developers.",
+      "quote": "Requirement to report AI incidents",
+      "tag": "gatekeeping",
+      "checked": "2026-12-06"
+    },
+    "HR9501": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Tax-fraud detection pilot and GAO report. Government pilot, no access provision.",
+      "quote": "",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "HR9619": {
+      "leaning": "closed",
+      "score": -10,
+      "why": "Privacy, risk-assessment and public-reporting duties for chatbot providers, plus design rules for minors. Compliance cost on providers.",
+      "quote": "Not less frequently than quarterly, an artificial intelligence chatbot provider shall make information concerning the risk assessment",
+      "tag": "consumer",
+      "checked": "2026-12-06"
+    },
+    "HR9729": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Requires a human in the loop for autonomous weapons. Defence, no access provision.",
+      "quote": "",
+      "tag": "defence",
+      "checked": "2026-12-06"
+    },
+    "HRES1007": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Sense-of-the-House resolution on AI in financial services and housing. Advisory, no provision.",
+      "quote": "",
+      "tag": "finance",
+      "checked": "2026-12-06"
+    },
+    "HRES694": {
+      "leaning": "closed",
+      "score": -10,
+      "why": "Sense-of-the-House resolution urging CMS to halt an AI pilot that determines Medicare coverage. Non-binding, but it narrows where an AI may decide care.",
+      "quote": "should halt the pilot program",
+      "tag": "health",
+      "checked": "2026-12-06"
+    },
+    "S1378": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Funds AI weather forecasting and data curation. Research funding, no access provision.",
+      "quote": "Artificial intelligence for weather forecasting",
+      "tag": "study",
+      "checked": "2026-12-06"
+    },
+    "S1638": {
+      "leaning": "closed",
+      "score": -20,
+      "why": "Prohibits federal use of AI applications produced by a foreign adversary, with case-by-case waivers. A procurement bar that narrows which models may be used.",
+      "quote": "waive the prohibition",
+      "tag": "procurement",
+      "checked": "2026-12-06"
+    },
+    "S2346": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Voluntary guidelines for election administrators using AI. Voluntary, no access provision.",
+      "quote": "Voluntary guidelines for administration of elections",
+      "tag": "voluntary",
+      "checked": "2026-12-06"
+    },
+    "S2455": {
+      "leaning": "mixed",
+      "score": 0,
+      "why": "Senate twin of the TRAIN Act: subpoenas for copies of and records about AI models in litigation. Forces disclosure of internals, aimed at evidence.",
+      "quote": "",
+      "tag": "disclosure",
+      "checked": "2026-12-06"
+    },
+    "HR10152": {
+      "leaning": "open",
+      "score": 60,
+      "why": "The operative sentence forbids reading the act as a ban, restriction, or unavailability of an open model. The foreign-adversary assessment is a report, not a prohibition. Energy and Commerce ordered it reported on 16 September 2026, 26–21, on a party line.",
+      "quote": "Nothing in this Act may be construed to authorize the Secretary to ban, restrict, or otherwise make unavailable an open artificial intelligence model in interstate or foreign commerce.",
+      "checked": "2026-12-07"
+    }
+  }
+}
