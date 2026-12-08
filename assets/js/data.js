@@ -388,13 +388,14 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-08",
       id: "anthropic", name: "Anthropic", short: "Anthropic", kind: "company",
       role: "Claude; the intellectual home of 'test before release'",
-      stance: -84, trend: "closed", trendNote: "Did not sign the open-weights letter; wants mandatory testing for all capable models.",
+      stance: -84, trend: "closed", trendNote: "Bars Claude from the math under widely used cryptography. Still no open-weight line.",
       confidence: "strong", image: "assets/img/anthropic.jpg", mono: "A",
-      summary: "Anthropic is the closed camp's most coherent voice: no open-weight line, mandatory safety testing for every sufficiently capable model (open or closed), chip export controls, a crackdown on distillation, and more than $20M of corporate money behind a pro-regulation super PAC. It says it does not want to ban open weights — but its policy programme is designed to slow everyone else down.",
+      summary: "Anthropic is the closed camp's most coherent voice: no open-weight line, mandatory safety testing for every sufficiently capable model (open or closed), chip export controls, a crackdown on distillation, and more than $20M of corporate money behind a pro-regulation super PAC. On 8 December 2026 it prohibited using Claude to develop new ways to break widely used cryptography, or to solve the mathematical problems that security depends on. The safeguard may also block overlapping work in number theory and computational complexity, and it applies even to vetted cyber customers. It says it does not want to ban open weights — but the programme keeps deciding what people may do with the model.",
       actions: [
+        { date: "2026-12-08", title: "Prohibits using Claude to break widely used cryptography, or to solve the math under it", detail: "The usage policy's new section, 'Do Not Develop Cryptographic Attacks,' forbids novel or improved methods to break widely used cryptography, including legacy schemes, and novel techniques for solving the mathematical problems that cryptography relies on. The written policy still allows teaching published work, implementing cryptography, designing new schemes, and unrelated math research. The safeguard Anthropic switched on the same day may block some of that anyway, including new cryptography design and overlapping number theory and computational complexity, and it applies to every customer, including the Cyber Verification Program.", src: [6, 7] },
         { date: "2026-10-20", title: "In-house lobbying names export controls, distillation and OVERWATCH", detail: "Anthropic's own third-quarter LD-2, and the second-quarter filing posted 20 July, list the AI OVERWATCH Act, the MATCH Act and the Chip Security Act under export controls and distillation, plus the BIS AI diffusion rule. An LD-2 names the subject. It does not say whether the ask was to tighten or loosen. The public position is still no ban on open weights, with chip controls and anti-distillation rules.", src: [4, 5] },
         { date: "2026-07-27", title: "Publishes its open-weights position: no ban, but testing for all", detail: "Amodei says open-weight models without dangerous capabilities are a public good, but calls for mandatory pre-release safety testing of every capable model, tighter chip controls and action against distillation.", src: [0] },
         { date: "2026-07-24", title: "The conspicuous holdout on the open-weights letter", detail: "Anthropic does not sign the Nvidia/Microsoft letter and declines to comment — the only major US frontier lab absent at launch.", src: [1] },
@@ -405,16 +406,19 @@ window.AI_WAR = {
         "No current open-weight flagship; Claude is API/consumer-product only.",
         "Advocates mandatory testing and export controls that raise the cost of releasing models openly.",
         "Funds the pro-regulation political network and stayed off the 2026 open-weights letter.",
-        "Its own safety alarms — including the 2026 'Mythos' cyber-capability disclosure — are used to justify pre-release review."
+        "Its own safety alarms — including the 2026 'Mythos' cyber-capability disclosure — are used to justify pre-release review.",
+        "December 2026: Claude may not be used to break widely used cryptography or to solve the math that security depends on. The live safeguard can also catch overlapping number theory and complexity research."
       ],
-      caution: "Anthropic explicitly denies supporting an open-weights ban. The lobbying reports name OVERWATCH, distillation and export controls; they do not record whether the ask was to tighten or loosen. The score is the public programme and the product line.",
+      caution: "Anthropic explicitly denies supporting an open-weights ban. The lobbying reports name OVERWATCH, distillation and export controls; they do not record whether the ask was to tighten or loosen. The 8 December policy is not a ban on all mathematics: the text still allows unrelated math research, teaching published work, and designing new cryptographic schemes. Anthropic says the safeguard may block some of that work by mistake. The score was already deep closed, and this action is recorded rather than used to push it further.",
       sources: [
         { title: "Our position on open-weights models", publisher: "Anthropic / Dario Amodei", date: "2026-07-27", url: "https://www.anthropic.com/news/position-open-weights-models" },
         { title: "OpenAI signs open-weights letter; Anthropic hasn't", publisher: "AI Stock Wire", date: "2026-07-25", url: "https://aistockwire.com/blog/openai-signs-open-weights-letter-anthropic-holdout-july-2026" },
         { title: "Anthropic accuses Alibaba's Qwen of largest Claude distillation", publisher: "AI Weekly", date: "2026-06-24", url: "https://aiweekly.co/alerts/anthropic-accuses-alibabas-qwen-of-largest-claude-distillation" },
         { title: "Anthropic gives $20 million to group pushing for AI regulations", publisher: "CNBC", date: "2026-02-12", url: "https://www.cnbc.com/2026/02/12/anthropic-gives-20-million-to-group-pushing-for-ai-regulations-.html" },
         { title: "LD-2, Anthropic in-house, third quarter 2026", publisher: "LDA / US Senate", date: "2026-10-20", url: "https://lda.gov/filings/public/filing/d0b9f104-2212-4fcc-8304-5c978c366768/print/" },
-        { title: "LD-2, Anthropic in-house, second quarter 2026", publisher: "LDA / US Senate", date: "2026-07-20", url: "https://lda.gov/filings/public/filing/812e5787-90df-48ef-a801-500468d63047/print/" }
+        { title: "LD-2, Anthropic in-house, second quarter 2026", publisher: "LDA / US Senate", date: "2026-07-20", url: "https://lda.gov/filings/public/filing/812e5787-90df-48ef-a801-500468d63047/print/" },
+        { title: "Updates to our Usage Policy and cyber safeguards for cryptanalysis", publisher: "Anthropic", date: "2026-12-08", url: "https://claude.com/changelog/cyber-safeguards-cryptanalysis" },
+        { title: "Usage Policy: Do Not Develop Cryptographic Attacks", publisher: "Anthropic", date: "2026-12-08", url: "https://www.anthropic.com/legal/aup" }
       ],
       tags: ["closed-frontier", "policy", "super-pac", "safety-testing"]
     },

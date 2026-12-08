@@ -31,6 +31,97 @@
     .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 
+  const fmtMoney = (n) => {
+    if (!n) return '—';
+    if (n >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
+    if (n >= 1e3) return `$${Math.round(n / 1e3)}k`;
+    return `$${Math.round(n)}`;
+  };
+
+  const NAME_GROUPS = [
+    ['chuck', 'charles'], ['jim', 'james'], ['bill', 'william', 'will'],
+    ['bob', 'rob', 'robert'], ['dick', 'rick', 'richard'], ['ed', 'edward'],
+    ['ted', 'theodore'], ['joe', 'joseph'], ['dan', 'daniel'], ['dave', 'david'],
+    ['steve', 'steven', 'stephen'], ['tim', 'timothy'], ['ben', 'benjamin'],
+    ['jeff', 'jeffrey'], ['andy', 'andrew'], ['tony', 'anthony'], ['greg', 'gregory'],
+    ['josh', 'joshua'], ['alex', 'alexander'], ['matt', 'matthew'], ['sam', 'samuel'],
+    ['mike', 'michael'], ['tom', 'thomas'], ['pat', 'patrick'], ['don', 'donald'],
+    ['chris', 'christopher'],
+  ];
+  const normPerson = (s) => String(s || '')
+    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/["“”]/g, ' ')
+    .replace(/\b(jr|sr|ii|iii|iv)\b/g, ' ')
+    .replace(/[^a-z\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const corePerson = (s) => normPerson(s).split(' ').filter((w) => w.length > 1).join(' ');
+  const sameFirst = (a, b) => {
+    if (a === b) return true;
+    const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+    if (shorter.length >= 3 && longer.startsWith(shorter)) return true;
+    return NAME_GROUPS.some((g) => g.includes(a) && g.includes(b));
+  };
+  const congressByName = (() => {
+    const members = window.CONGRESS?.members || [];
+    const map = new Map();
+    const add = (key, member) => {
+      if (!key) return;
+      const prev = map.get(key);
+      if (!prev) map.set(key, member);
+      else if (prev.bioguide !== member.bioguide) map.set(key, null);
+    };
+    for (const member of members) {
+      add(corePerson(member.name), member);
+      add(corePerson(`${member.first} ${member.last}`), member);
+      if (member.knownAs) add(corePerson(member.knownAs), member);
+      const nick = /"([^"]+)"/.exec(member.name);
+      if (nick) add(corePerson(`${nick[1]} ${member.last}`), member);
+    }
+    return { map, members };
+  })();
+  const congressMember = (entity) => {
+    if (entity.kind !== 'politician') return null;
+    const key = corePerson(entity.name);
+    const direct = congressByName.map.get(key);
+    if (direct) return direct;
+    const parts = key.split(' ');
+    if (parts.length < 2) return null;
+    const first = parts[0];
+    const last = parts[parts.length - 1];
+    const hits = [];
+    const seen = new Set();
+    for (const member of congressByName.members) {
+      if (seen.has(member.bioguide)) continue;
+      if (corePerson(member.last) !== last) continue;
+      if (!sameFirst(first, corePerson(member.first).split(' ')[0])) continue;
+      seen.add(member.bioguide);
+      hits.push(member);
+    }
+    return hits.length === 1 ? hits[0] : null;
+  };
+  const fundingHTML = (entity) => {
+    const member = congressMember(entity);
+    if (!member?.funding) return '';
+    const f = member.funding;
+    const rows = [
+      ['Anthropic employees (own money)', fmtMoney(f.anthropicEmployees)],
+      ['Employees giving', f.anthropicPeople || '—'],
+      ['AnthroPAC to the campaign', fmtMoney(f.anthropicPac)],
+      ['OpenAI employees (own money)', fmtMoney(f.openaiEmployees)],
+      ['Employees giving', f.openaiPeople || '—'],
+      ...(f.aiPacPacs || []).map((r) => [r.pac, fmtMoney(r.amount)]),
+      ...((f.aiPacOutside || []).length ? [['Outside spending naming them', fmtMoney(f.aiPacOutsideAmount)]] : []),
+    ];
+    return `
+      <h3 class="p-section-title">Money</h3>
+      <div class="p-funding">
+        ${rows.map(([label, value]) => `<div class="p-fund-row"><span>${esc(label)}</span><b>${esc(value)}</b></div>`).join('')}
+        <p class="p-funding-note">FEC-derived, 2026 cycle through 29 Nov 2026. Employee gifts are people's own money, not company donations. PAC money is the committee's own money. Recorded as context. It is not the score. <a href="politicians.html#${esc(member.bioguide)}">Full Congress dossier</a>.</p>
+      </div>`;
+  };
+
   const fmtDate = (iso) => {
     const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(iso || '');
     if (!m) return esc(iso);
@@ -436,6 +527,8 @@
       <h3 class="p-section-title">Why this placement</h3>
       <ol class="reasons">${entity.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ol>
 
+      ${fundingHTML(entity)}
+
       ${entity.caution ? `<p class="p-caution"><strong>Note.</strong> ${esc(entity.caution)}</p>` : ''}
 
       <h3 class="p-section-title">Sources</h3>
@@ -473,6 +566,9 @@
     $('#panel-close', panelInner).addEventListener('click', closePanel);
     $('#panel-close', panelInner).focus({ preventScroll: true });
   }
+
+  const hashId = location.hash.slice(1);
+  if (hashId && hashId !== 'method' && DATA.entities.some((e) => e.id === hashId)) openPanel(hashId);
 
   function closePanel() {
     if (!panel.classList.contains('is-open')) return;
