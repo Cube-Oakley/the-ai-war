@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-17",
   "note": "Per-member evidence for the Congress deep dive. Add an entry only when there is a dated public action; absence means ungraded, not undecided.",
   "members": {
     "W000817": {
@@ -535,13 +535,19 @@
       "lastChecked": "2026-12-05"
     },
     "M001194": {
-      "score": -60,
+      "score": -68,
       "status": "scored",
-      "confidence": "moderate",
+      "confidence": "strong",
       "trend": "closed",
-      "summary": "Moolenaar chairs the House Select Committee on China and was one of four members who questioned Jensen Huang behind closed doors on 1 December 2026. Afterwards he called Huang naive about China. He is also the lawmaker who described Nvidia's 2020 Mellanox conditions as a secret agreement, the line several outlets then ran as if it were a plot to dodge export controls. Those controls on advanced AI chips were not imposed until October 2022. The hearing is an attempt to take down the person the open-weight camp organised behind. The chip policy, if it works, also starves DeepSeek, Qwen and Kimi of the compute they train on. Anthropic employees gave his campaign $31,750. That is context, not the score.",
-      "caution": "He has not filed a bill to ban open weights. The score is the hearing, the narrative he fed, and the compute cut.",
+      "summary": "On 9 December 2026 Moolenaar was the original cosponsor of H.R. 11301, the TRACE Act. The bill requires a covered platform to collect a downloader's name, country, affiliation, and a verified email and phone number before that person may download a covered model. He also led the closed-door questioning of Jensen Huang and supplied the 'secret agreement' line about the 2020 Mellanox conditions. Anthropic employees gave his campaign $31,750. That is context, not the score.",
+      "caution": "TRACE does not ban American open weights and does not pause training. Commerce sets the size line. Congress.gov showed one cosponsor on the day this card was judged.",
       "actions": [
+        {
+          "date": "2026-12-09",
+          "title": "Cosponsors the TRACE Act",
+          "detail": "H.R. 11301 requires a covered platform to collect identity information before a user may download a covered model. Moolenaar says American platforms that host a Chinese model need to know who is using it.",
+          "src": [6, 7]
+        },
         {
           "date": "2026-11",
           "title": "Anthropic employees give $31,750",
@@ -613,23 +619,35 @@
           "publisher": "Bureau of Industry and Security",
           "date": "2022-10-07",
           "url": "https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples"
+        },
+        {
+          "title": "H.R. 11301, TRACE Act, as introduced",
+          "publisher": "Congress.gov",
+          "date": "2026-12-09",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/11301/text"
+        },
+        {
+          "title": "Gottheimer, Moolenaar introduce the TRACE Act",
+          "publisher": "Office of Rep. Josh Gottheimer",
+          "date": "2026-12-09",
+          "url": "https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools"
         }
       ],
       "reasons": [
         "He led the closed-door questioning of Huang, the open camp's main public organiser.",
-        "He supplied the 'secret agreement' framing that coverage then stretched into an export-control evasion story. The advanced-chip rules date from October 2022.",
-        "Keeping those chips out of China is a cut to the compute behind the strongest current open-weight labs.",
+        "The TRACE Act is a registration wall in front of a download of a covered model.",
         "Anthropic employees gave his campaign $31,750. Recorded, and not the basis of the score."
       ],
       "tags": [
         "china-hawk",
         "export-controls",
-        "huang"
+        "huang",
+        "trace-act"
       ],
       "dimensions": {
-        "access": -60
+        "access": -68
       },
-      "lastChecked": "2026-12-07"
+      "lastChecked": "2026-12-17"
     },
     "M001137": {
       "score": -54,
@@ -1084,6 +1102,37 @@
       "dimensions": { "access": -84 },
       "lastChecked": "2026-12-07"
     },
+    "H001098": {
+      "score": 36,
+      "status": "scored",
+      "confidence": "moderate",
+      "trend": "open",
+      "summary": "On 9 December 2026 Hamadeh called Jensen Huang a patriot and said you do not create a $4 trillion company out of nothing. Semafor reports he also posted a call to bring Huang back. That is a defense of the open camp's organizer, not a bill about who may download a model.",
+      "caution": "Semafor describes the reinstatement post and does not link it. The scored sentences are the ones from the event.",
+      "actions": [
+        {
+          "date": "2026-12-09",
+          "title": "Calls Huang a patriot",
+          "detail": "At Semafor's Resource Race event he says Jensen is important and compares replacing him to the attempt to replace Steve Jobs. The same account says he posted a call to bring Jensen back.",
+          "src": [0]
+        }
+      ],
+      "sources": [
+        {
+          "title": "GOP member calls Nvidia CEO a patriot amid bipartisan scrutiny",
+          "publisher": "Semafor",
+          "date": "2026-12-09",
+          "url": "https://www.semafor.com/article/12/09/2026/gop-member-calls-nvidia-ceo-a-patriot-amid-bipartisan-scrutiny"
+        }
+      ],
+      "reasons": [
+        "Defending Huang against the push to remove him is a defense of the person the open camp organised behind.",
+        "One event is not a weights policy."
+      ],
+      "tags": ["huang", "nvidia"],
+      "dimensions": { "access": 36 },
+      "lastChecked": "2026-12-17"
+    },
     "H001089": {
       "score": -76,
       "status": "scored",
@@ -1160,7 +1209,7 @@
       "status": "scored",
       "confidence": "moderate",
       "trend": "open",
-      "summary": "On 7 December 2026 Cruz said taking Jensen Huang out as Nvidia's CEO makes it more likely that China wins the AI race. On 10 September 2025 he said government should enable AI, not inhibit it, and introduced the SANDBOX Act so a developer can request a two-year waiver from a federal rule. He has not required weights to be released, and he has not tried to ban a release.",
+      "summary": "On 4 December 2026 Cruz said crippling Nvidia is not standing up to China. On 7 December he said taking Jensen Huang out as CEO makes it more likely that China wins the AI race. On 10 September 2025 he said government should enable AI, not inhibit it, and introduced the SANDBOX Act. He has not required weights to be released, and he has not tried to ban a release.",
       "caution": "The December remarks defend Huang's job. They are not a requirement to release weights. Blocking state AI laws can also shelter a closed lab.",
       "actions": [
         {
@@ -1168,6 +1217,12 @@
           "title": "Says removing Huang makes a Chinese win more likely",
           "detail": "Cruz says Nvidia is perhaps the most important company in the world, that pounding on Huang puts America at greater risk, and that taking him out as CEO makes it more likely China wins. He says the spy and export-control allegations now appear false.",
           "src": [1, 2]
+        },
+        {
+          "date": "2026-12-04",
+          "title": "Says crippling Nvidia is not standing up to China",
+          "detail": "On his podcast he says crippling Nvidia is not standing up to China, and that he does not get why so many elected officials want to destroy Huang and destroy Nvidia.",
+          "src": [3]
         },
         {
           "date": "2025-09-10",
@@ -1194,6 +1249,12 @@
           "publisher": "X / @firesidealpha",
           "date": "2026-12-07",
           "url": "https://x.com/firesidealpha/status/2130049969428336642"
+        },
+        {
+          "title": "Ted Cruz defends Jensen Huang, breaking with Senate colleagues",
+          "publisher": "The Hill",
+          "date": "2026-12-04",
+          "url": "https://thehill.com/homenews/senate/6260933-ted-cruz-defends-huang-nvidia-senate/"
         }
       ],
       "reasons": [
@@ -1203,7 +1264,7 @@
       ],
       "tags": ["deregulation", "sandbox", "huang"],
       "dimensions": { "access": 40 },
-      "lastChecked": "2026-12-07"
+      "lastChecked": "2026-12-17"
     },
     "E000300": {
       "score": 76,
@@ -1770,13 +1831,19 @@
       "lastChecked": "2026-12-07"
     },
     "G000583": {
-      "score": -58,
+      "score": -70,
       "status": "scored",
-      "confidence": "moderate",
+      "confidence": "strong",
       "trend": "closed",
-      "summary": "In late November 2026 Gottheimer called for mandatory pre-deployment reviews and wrote that researchers inside the leading labs say their internal models are too powerful to release safely.",
-      "caution": "The posts are cut off before a bill title. The score uses the complete sentences. A June 2025 public-compute cosponsorship is outside this window.",
+      "summary": "On 9 December 2026 Gottheimer introduced H.R. 11301, the TRACE Act. A covered platform must collect a downloader's name, country, affiliation, and a verified email and phone number before that person may download a covered model. In late November he had already called for mandatory pre-deployment reviews.",
+      "caution": "TRACE is aimed at covered models the sponsors describe as tools built by foreign adversaries. It does not ban a domestic open-weight release and does not pause training. Congress.gov showed one cosponsor, Moolenaar.",
       "actions": [
+        {
+          "date": "2026-12-09",
+          "title": "Introduces the TRACE Act",
+          "detail": "H.R. 11301 requires a covered platform to collect registration information before a user may upload or download a covered model. Gottheimer says the platform should know who is downloading powerful AI tools built by China and other foreign adversaries.",
+          "src": [2, 3]
+        },
         {
           "date": "2026-11-26",
           "title": "Calls for mandatory pre-deployment reviews",
@@ -1802,14 +1869,27 @@
           "publisher": "X / @RepJoshG",
           "date": "2026-11-25",
           "url": "https://x.com/RepJoshG/status/2125680927909261354"
+        },
+        {
+          "title": "H.R. 11301, TRACE Act, as introduced",
+          "publisher": "Congress.gov",
+          "date": "2026-12-09",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/11301/text"
+        },
+        {
+          "title": "Gottheimer, Moolenaar introduce the TRACE Act",
+          "publisher": "Office of Rep. Josh Gottheimer",
+          "date": "2026-12-09",
+          "url": "https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools"
         }
       ],
       "reasons": [
-        "A mandatory review before release, justified because the model is too powerful to ship, is there to stop the release."
+        "A mandatory review before release, justified because the model is too powerful to ship, is there to stop the release.",
+        "The TRACE Act puts a name, a country, and a verified phone number in front of downloading a covered model."
       ],
-      "tags": ["pre-release", "huang"],
-      "dimensions": { "access": -58 },
-      "lastChecked": "2026-12-07"
+      "tags": ["pre-release", "huang", "trace-act"],
+      "dimensions": { "access": -70 },
+      "lastChecked": "2026-12-17"
     },
     "K000377": {
       "score": -56,

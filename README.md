@@ -126,4 +126,4 @@ Portraits and logos are local copies of Wikimedia Commons / Wikipedia thumbnails
 
 ## Caveats
 
-Scores are editorial judgments from the cited record, not measurements. Reasonable people will disagree by 10–20 points. “Open weights” is not the same as “open source”. A few sources are paywalled or may change; each carries the date it was checked. The newest card is dated **8 December 2026**. Cards that were not reopened still carry the day they were last judged.
+Scores are editorial judgments from the cited record, not measurements. Reasonable people will disagree by 10–20 points. “Open weights” is not the same as “open source”. A few sources are paywalled or may change; each carries the date it was checked. The newest card is dated **17 December 2026**. Cards that were not reopened still carry the day they were last judged.

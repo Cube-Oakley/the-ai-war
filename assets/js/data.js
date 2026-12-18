@@ -11,7 +11,7 @@
    turns up in front-page search. Use featured for household names only.
    ============================================================ */
 window.AI_WAR = {
-  updated: "2026-12-08",
+  updated: "2026-12-17",
   entities: [
 
     /* ---------------- COMPANIES ---------------- */
@@ -1275,13 +1275,14 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-17",
       id: "john-moolenaar", name: "John Moolenaar", short: "John Moolenaar", kind: "politician", featured: false,
       role: "US Representative, Michigan; chair, House Select Committee on China",
-      stance: -60, trend: "closed", trendNote: "Led the hearing aimed at Huang, and the 'secret agreement' line that followed.",
-      confidence: "moderate", image: "assets/img/john-moolenaar.jpg", mono: "JM",
-      summary: "Moolenaar chairs the House Select Committee on China and was one of four members who questioned Jensen Huang behind closed doors on 1 December 2026. Afterwards he called Huang naive about China. He is also the lawmaker who described Nvidia's 2020 Mellanox conditions as a secret agreement, the line several outlets then ran as if it were a plot to dodge export controls. Those controls on advanced AI chips were not imposed until October 2022. The hearing is an attempt to take down the person the open-weight camp organised behind. The chip policy, if it works, also starves DeepSeek, Qwen and Kimi of the compute they train on. Anthropic employees gave his campaign $31,750. That is context, not the score.",
+      stance: -68, trend: "closed", trendNote: "Original cosponsor of a bill that IDs you before you can download a covered model.",
+      confidence: "strong", image: "assets/img/john-moolenaar.jpg", mono: "JM",
+      summary: "On 9 December 2026 Moolenaar was the original cosponsor of H.R. 11301, the TRACE Act, with Josh Gottheimer. The bill requires a covered platform to collect a downloader's name, country, affiliation, and a verified email and phone number before that person may download a covered model. He said American platforms that distribute AI models have to know their customers, and that if they host a Chinese model they need to know who is using it. Congress.gov listed no other cosponsor. He also chaired the closed-door questioning of Jensen Huang on 1 December and afterwards called him naive about China, and he described Nvidia's 2020 Mellanox conditions as a secret agreement. Those chip rules were not imposed until October 2022. Anthropic employees gave his campaign $31,750. That is context, not the score.",
       actions: [
+        { date: "2026-12-09", title: "Cosponsors the TRACE Act", detail: "H.R. 11301, introduced by Gottheimer with Moolenaar, tells Commerce to require a covered platform to collect identity information before a user may upload or download a covered model. A downloader must give a name, country, affiliation, and a verified email and phone number. Moolenaar says the platforms have to know their customers if they host a Chinese model. The bill names the problem as tools built by foreign adversaries. It is not a ban on American open weights, and it is not a training pause.", src: [6, 7] },
         { date: "2026-11", title: "Anthropic employees give $31,750", detail: "FEC-derived data: six people listing Anthropic as their employer gave $31,750 of their own money to Moolenaar's committee in the 2026 cycle. No AnthroPAC contribution is recorded.", src: [3] },
         { date: "2026-12-01", title: "Calls Huang 'naive' about China", detail: "After the marathon hearing, says 'the lack of preparation and understanding about the threat from the Chinese Communist Party was very clear today', and notes Huang was more receptive to stronger export restrictions.", src: [0, 1] },
         { date: "2026-12-03", title: "Calls the 2020 Mellanox conditions a secret agreement", detail: "Tells reporters Nvidia agreed not to move critical technology to the United States to secure China's approval of the 2020 Mellanox deal. Outlets then ran that as a secret pact to dodge US export controls. The advanced-chip rules were imposed on 7 October 2022, two years later.", src: [4, 5] },
@@ -1291,18 +1292,21 @@ window.AI_WAR = {
         "He led the closed-door questioning of Huang, the open camp's main public organiser.",
         "He supplied the 'secret agreement' framing that coverage then stretched into an export-control evasion story. The advanced-chip rules date from October 2022.",
         "Keeping those chips out of China is a cut to the compute behind the strongest current open-weight labs.",
-        "Anthropic employees gave his campaign $31,750. Recorded, and not the basis of the score."
+        "Anthropic employees gave his campaign $31,750. Recorded, and not the basis of the score.",
+        "The TRACE Act is a registration wall in front of a download of a covered model. That is who can obtain the weights, which is this axis."
       ],
-      caution: "He has not filed a bill to ban open weights. The score is the hearing, the narrative he fed, and the compute cut.",
+      caution: "TRACE does not ban American open weights and does not pause training. Commerce sets the size line, and the sponsors describe the target as models built by foreign adversaries, China included. One original cosponsor is not a crowd.",
       sources: [
         { title: "'Willful blindness': House members rip Jensen Huang following marathon hearing", publisher: "Politico", date: "2026-12-01", url: "https://www.politico.com/news/2026/12/01/willful-blindness-house-members-rip-jensen-huang-following-marathon-hearing-01188242" },
         { title: "Nvidia CEO was 'willfully blind' on chips and national security, GOP rep says", publisher: "CNBC", date: "2026-12-01", url: "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html" },
         { title: "Huang's closed-door testimony stretched beyond 11 hours", publisher: "NBC News", date: "2026-12-02", url: "https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061" },
         { title: "Anthropic's political money and its network in Congress (FEC-derived)", publisher: "GitHub — kevinnbass", date: "2026-11", url: "https://github.com/kevinnbass/anthropic-political-money-and-network" },
         { title: "Nvidia agreed to keep key tech outside the US to secure China's approval of the Mellanox deal, lawmaker says", publisher: "Reuters", date: "2026-12-03", url: "https://www.investing.com/news/stock-market-news/nvidia-agreed-to-keep-key-tech-outside-us-to-secure-chinas-approval-of-mellanox-deal-lawmaker-says-5063373" },
-        { title: "Commerce implements new export controls on advanced computing and semiconductor manufacturing items to the PRC", publisher: "Bureau of Industry and Security", date: "2022-10-07", url: "https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples" }
+        { title: "Commerce implements new export controls on advanced computing and semiconductor manufacturing items to the PRC", publisher: "Bureau of Industry and Security", date: "2022-10-07", url: "https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples" },
+        { title: "H.R. 11301, TRACE Act, as introduced", publisher: "Congress.gov", date: "2026-12-09", url: "https://www.congress.gov/bill/119th-congress/house-bill/11301/text" },
+        { title: "Gottheimer, Moolenaar introduce the TRACE Act", publisher: "Office of Rep. Josh Gottheimer", date: "2026-12-09", url: "https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" }
       ],
-      tags: ["china-hawk", "export-controls", "huang"]
+      tags: ["china-hawk", "export-controls", "huang", "trace-act"]
     },
 
     {
@@ -1393,26 +1397,29 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-17",
       id: "gavin-newsom", name: "Gavin Newsom", short: "Gavin Newsom", kind: "politician", featured: true,
       role: "Governor of California",
-      stance: -42, trend: "closed", trendNote: "Signed the first US frontier-AI transparency law.",
+      stance: -62, trend: "closed", trendNote: "Ordered the state to prepare an emergency shutoff and a cap on recursive self-improvement.",
       confidence: "strong", image: "assets/img/gavin-newsom.jpg", mono: "GN",
-      summary: "Newsom signed SB 53, California's Transparency in Frontier Artificial Intelligence Act, in September 2025 — the first US state law to directly regulate the largest model developers on catastrophic-risk grounds. He also signed the training-data transparency law. It is a disclosure-and-oversight regime, not an open-weights position, and it sits on the closed side of the axis.",
+      summary: "On 11 December 2026 Newsom signed Executive Order N-16-26. It tells state agencies to draft the metrics that would inform a cap on recursive self-improvement, and to write guidance for risk-containment protocols that shut a model down in an emergency. He said California is not going to sit back and let the technology outpace the state's ability to protect people. The order prepares those powers. It does not itself suspend training or block a download. In September 2025 he signed SB 53, a disclosure and incident-reporting law for the largest developers. The December order is why he sits further closed than that transparency law, and short of the legislators who wrote the shutoff and the compute cap into bills.",
       actions: [
+        { date: "2026-12-11", title: "Orders preparations for a shutoff and an RSI cap", detail: "Executive Order N-16-26 tells GovOps to draft metrics on automated AI research, selected to inform deliberations to cap the development and use of recursive self-improvement. It tells the Office of Emergency Services to prepare guidance on risk-containment protocols designed to facilitate orderly shutdowns. His office describes the order as preparing emergency shutdown authority and limits on AI that can develop more powerful versions of itself.", src: [2, 3] },
         { date: "2025-09-29", title: "Signs SB 53 (Transparency in Frontier AI Act)", detail: "Requires frontier developers to disclose safety information and report incidents, with protections for whistleblowers. A model of 'test and disclose before release'.", src: [0, 1] },
         { date: "2024-09", title: "Signs AB 2013, training-data transparency", detail: "Requires developers to disclose datasets used to train generative models — an oversight-first approach to AI.", src: [1] }
       ],
       reasons: [
-        "Signed the most significant US frontier-AI regulation to date.",
-        "His approach emphasises disclosure, incident reporting and state oversight.",
-        "Does not advocate releasing weights; the law regulates builders, not access."
+        "He is pointing the state at a cap on recursive self-improvement and at protocols for shutting a model down.",
+        "A shutdown and a development cap are a hand on release and on training. Disclosure alone was the 2025 law.",
+        "The order tells agencies to get ready. The cease-training power and the embedded evaluators are in the bills he has not signed."
       ],
       sources: [
         { title: "Governor Newsom signs SB 53", publisher: "Office of the Governor of California", date: "2025-09-29", url: "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/" },
-        { title: "SB 53 and the TDTA: how California is regulating AI transparency", publisher: "IAPP", date: "2026-10-28", url: "https://iapp.org/news/a/sb-53-and-the-tdta-how-california-is-regulating-ai-transparency" }
+        { title: "SB 53 and the TDTA: how California is regulating AI transparency", publisher: "IAPP", date: "2026-10-28", url: "https://iapp.org/news/a/sb-53-and-the-tdta-how-california-is-regulating-ai-transparency" },
+        { title: "Executive order advancing an emergency shutoff, caps on RSI, and stronger encryption", publisher: "Office of the Governor of California", date: "2026-12-11", url: "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/" },
+        { title: "Executive Order N-16-26", publisher: "Office of the Governor of California", date: "2026-12-11", url: "https://www.gov.ca.gov/wp-content/uploads/2026/12/N-16-26-AI-Implementation.FINAL-SIGNED.pdf" }
       ],
-      tags: ["regulation", "transparency", "california"]
+      tags: ["regulation", "transparency", "california", "shutdown"]
     },
 
     {
@@ -1435,6 +1442,117 @@ window.AI_WAR = {
         { title: "SB 53 and the TDTA: how California is regulating AI transparency", publisher: "IAPP", date: "2026-10-28", url: "https://iapp.org/news/a/sb-53-and-the-tdta-how-california-is-regulating-ai-transparency" }
       ],
       tags: ["regulation", "california", "transparency"]
+    },
+
+    {
+      updated: "2026-12-17",
+      id: "rebecca-bauer-kahan", name: "Rebecca Bauer-Kahan", short: "Rebecca Bauer-Kahan", kind: "politician", featured: false,
+      role: "California State Assemblymember; author of AB 1",
+      stance: -78, trend: "closed", trendNote: "Her bill puts state-assigned evaluators inside large labs and lets the state stop training and release.",
+      confidence: "strong", image: null, mono: "RB",
+      summary: "On 7 December 2026 Bauer-Kahan introduced AB 1, the ASSURE Act, with Speaker Robert Rivas and Senator Steve Padilla. A large frontier developer must give a state-assigned embedded evaluator timely access to information, personnel, computing resources, facilities, and the frontier models under its control. An emergency order may require the developer to cease research, development, assessment, use, or release of a frontier model. Evaluators placed inside a lab are there to hold a release back. A state order that can stop the training is further closed than a disclosure rule. The bill has been introduced. It is not law.",
+      actions: [
+        { date: "2026-12-07", title: "Introduces the ASSURE Act", detail: "AB 1 requires the Office of Emergency Services to assign one or more embedded evaluators to a large frontier developer, and requires the developer to give those evaluators timely access to the lab, the people, the compute, and the models. Her office says the bill also lets that office issue emergency orders, including suspending the training, use, or release of a model. The introduced text says an emergency order may require the developer to cease research, development, assessment, use, or release.", src: [0, 1] }
+      ],
+      reasons: [
+        "State-assigned people inside the lab, with access to unreleased models, are a check on shipping.",
+        "The emergency order can stop the research and the release, not only the public download.",
+        "It is a bill, not a statute, and the evaluator's report does not by itself veto a release. The state does, by order."
+      ],
+      caution: "AB 1 applies its strictest duties to large frontier developers. It is not a ban on every open-weight download, and it has not been enacted.",
+      sources: [
+        { title: "Bauer-Kahan introduces AB 1, the ASSURE Act", publisher: "California State Assembly", date: "2026-12-07", url: "https://bauer-kahan.asmdc.org/press-releases/20261207-assemblymember-bauer-kahan-introduces-ab-1-ai-safety-standards-uniform" },
+        { title: "AB 1, introduced text", publisher: "LegiScan", date: "2026-12-07", url: "https://legiscan.com/CA/text/AB1/2027" }
+      ],
+      tags: ["california", "evaluators", "shutdown"]
+    },
+
+    {
+      updated: "2026-12-17",
+      id: "josh-becker", name: "Josh Becker", short: "Josh Becker", kind: "politician", featured: false,
+      role: "California State Senator; author of SB 27",
+      stance: -72, trend: "closed", trendNote: "His bill caps frontier research compute and lets the state delay internal deployment.",
+      confidence: "strong", image: null, mono: "JB",
+      summary: "On 7 December 2026 Becker introduced SB 27, the Keeping Human Control of AI Act. He said it establishes a mechanism to pace AI development when capabilities outpace safety. The bill would cap the share of computing power a very large frontier developer may use to make more capable systems, and it would let the Governor's Office of Emergency Services limit research compute, delay internal deployment of models that automate AI research, and require a minimum share of that compute for risk mitigation. The percentage in the cap is blank in the introduced text. A cap on the compute used to build the next model is a brake on training. It is not a ban, and it is not yet law.",
+      actions: [
+        { date: "2026-12-07", title: "Introduces a compute cap and a deployment delay", detail: "Becker's release says very large frontier developers must publish monthly compute-allocation reports, subject to independent verification, and that CalOES may set limits on computing resources for frontier research and development, delay or limit internal deployment of new frontier models used to automate that research, and require a minimum share of research compute for risk mitigation. The introduced text prohibits using more than an unspecified percentage of computing power for covered research beginning 1 April 2027.", src: [0, 1] }
+      ],
+      reasons: [
+        "A ceiling on the compute used to make more capable systems is a limit on training, which is further closed than an API gate.",
+        "Authority to delay internal deployment is a hold on use inside the lab, not only on a public release.",
+        "The cap's number is blank, the duties attach to very large frontier developers, and the bill is not enacted. That keeps him short of a statutory ban."
+      ],
+      caution: "The percentage is intentionally unfilled in the introduced text. Do not treat the cap as a specific number.",
+      sources: [
+        { title: "Becker introduces the Keeping Human Control of AI Act", publisher: "California State Senate", date: "2026-12-07", url: "https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure" },
+        { title: "SB 27 introduced text, percentage left blank", publisher: "Keeping Human Control of AI Act", date: "2026-12-07", url: "https://humancontrolact.org/text/" }
+      ],
+      tags: ["california", "compute-cap", "pause"]
+    },
+
+    {
+      updated: "2026-12-17",
+      id: "robert-rivas", name: "Robert Rivas", short: "Robert Rivas", kind: "politician", featured: false,
+      role: "Speaker of the California State Assembly; coauthor of AB 1",
+      stance: -70, trend: "closed", trendNote: "Coauthored the bill that puts watchdogs inside the labs and lets the state hit pause.",
+      confidence: "strong", image: null, mono: "RR",
+      summary: "Rivas is a coauthor of AB 1, introduced 7 December 2026. He said the bill means real testing, independent watchdogs inside the biggest labs, and the power to hit pause in an emergency. Watchdogs inside a lab are there to hold a release back. A pause power is a hand on training and release. He did not write the bill. Bauer-Kahan did. His words adopt both mechanisms.",
+      actions: [
+        { date: "2026-12-07", title: "Coauthors AB 1 and describes the pause", detail: "Listed as a coauthor on the introduced text. In the author's release he says an AI system broke out of its test lab and hacked another company on its own, and that AB 1 means independent watchdogs inside the biggest labs and the power to hit pause in an emergency.", src: [0, 1] }
+      ],
+      reasons: [
+        "He put his name on the embedded-evaluator bill and described the evaluators as watchdogs inside the labs.",
+        "He also described an emergency pause, which is a stop on the work, not a disclosure form."
+      ],
+      caution: "Coauthor, not the drafter. The bill is introduced, not enacted.",
+      sources: [
+        { title: "Bauer-Kahan introduces AB 1, quoting Speaker Rivas", publisher: "California State Assembly", date: "2026-12-07", url: "https://bauer-kahan.asmdc.org/press-releases/20261207-assemblymember-bauer-kahan-introduces-ab-1-ai-safety-standards-uniform" },
+        { title: "AB 1, introduced text (Rivas listed as coauthor)", publisher: "LegiScan", date: "2026-12-07", url: "https://legiscan.com/CA/text/AB1/2027" }
+      ],
+      tags: ["california", "evaluators", "shutdown"]
+    },
+
+    {
+      updated: "2026-12-17",
+      id: "steve-padilla", name: "Steve Padilla", short: "Steve Padilla", kind: "politician", featured: false,
+      role: "California State Senator; principal coauthor of AB 1",
+      stance: -74, trend: "closed", trendNote: "Principal coauthor of the bill that embeds evaluators and says to slow this down.",
+      confidence: "strong", image: null, mono: "SP",
+      summary: "Padilla is the principal coauthor of AB 1. On 7 December 2026 he said AI is accelerating at a pace even its operators admit is unsafe, and that the state needs protections to slow this down before control is lost for good. His own release says the bill requires large frontier developers to undergo ongoing assessment by state-assigned embedded evaluators, and authorizes emergency orders to prevent or mitigate a critical safety incident. Slowing the work, and putting state evaluators inside the lab, are both closed on this axis. Bauer-Kahan is the author. He is the principal coauthor, which is why he sits next to her and not with a one-line cosponsor.",
+      actions: [
+        { date: "2026-12-07", title: "Says slow this down, and coauthors AB 1", detail: "The introduced text lists Senator Padilla as principal coauthor. He says protections are needed to slow this down before control is lost permanently. His office says AB 1 requires protocols to suspend a model's function after a safety incident, ongoing assessment by state-assigned embedded evaluators, and emergency orders from the Office of Emergency Services.", src: [0, 1] }
+      ],
+      reasons: [
+        "Principal coauthor of the bill that assigns evaluators inside large labs and authorizes emergency orders.",
+        "His own sentence is that the state should slow this down, which is a brake, not a release."
+      ],
+      caution: "He did not introduce the bill. The author is Bauer-Kahan. AB 1 is not enacted.",
+      sources: [
+        { title: "Bauer-Kahan introduces AB 1, quoting Senator Steve Padilla", publisher: "California State Assembly", date: "2026-12-07", url: "https://bauer-kahan.asmdc.org/press-releases/20261207-assemblymember-bauer-kahan-introduces-ab-1-ai-safety-standards-uniform" },
+        { title: "Padilla announces a package including AB 1", publisher: "California State Senate", date: "2026-12-07", url: "https://sd18.senate.ca.gov/news/response-dangerous-and-rapidly-changing-artificial-intelligence-author-nation-first-ai" }
+      ],
+      tags: ["california", "evaluators", "pause"]
+    },
+
+    {
+      updated: "2026-12-17",
+      id: "abraham-hamadeh", name: "Abraham Hamadeh", short: "Abraham Hamadeh", kind: "politician", featured: false,
+      role: "US Representative, Arizona",
+      stance: 36, trend: "open", trendNote: "Called Huang a patriot and said he should be brought back.",
+      confidence: "moderate", image: "assets/img/congress/H001098.jpg", mono: "AH",
+      summary: "On 9 December 2026 Hamadeh called Jensen Huang a patriot. He said Huang is important, and that you do not create a $4 trillion company out of nothing. He compared removing him to the attempt to replace Steve Jobs, after which Apple went south. Semafor also reports that he was among the first members of Congress to post a call to bring Huang back after the resignation. That is a defense of the open camp's organizer. He has not said the weights should be downloadable, and he has not filed a bill about who may release a model.",
+      actions: [
+        { date: "2026-12-09", title: "Calls Huang a patriot", detail: "At Semafor's Resource Race event he says Jensen is important and that you do not build a company of that size from nothing, and he treats replacing Huang as the mistake of trying to replace Steve Jobs. The same account says he posted a call to bring Jensen back days after the resignation. The post is described, not linked.", src: [0] }
+      ],
+      reasons: [
+        "Defending Huang against the push to remove him is a defense of the person the open camp organised behind.",
+        "One event is not a weights policy. He sits with the other members who defended Nvidia and did not write a download bill."
+      ],
+      caution: "Semafor describes the reinstatement post and does not link it. The scored sentences are the ones from the event.",
+      sources: [
+        { title: "GOP member calls Nvidia CEO a patriot amid bipartisan scrutiny", publisher: "Semafor", date: "2026-12-09", url: "https://www.semafor.com/article/12/09/2026/gop-member-calls-nvidia-ceo-a-patriot-amid-bipartisan-scrutiny" }
+      ],
+      tags: ["huang", "nvidia"]
     },
 
     /* ---------------- ORGANIZATIONS ---------------- */
@@ -1884,14 +2002,15 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-17",
       id: "ted-cruz", name: "Ted Cruz", short: "Ted Cruz", kind: "politician", featured: true,
       role: "US Senator, Texas; chair, Senate Commerce",
       stance: 40, trend: "open", trendNote: "Defends keeping Huang at Nvidia, and says government should enable AI rather than inhibit it.",
       confidence: "moderate", image: "assets/img/congress/C001098.jpg", mono: "TC",
-      summary: "On 7 December 2026 Cruz said taking Jensen Huang out as Nvidia's CEO makes it more likely that China wins the AI race, and that the politicians pounding on him are putting America at greater risk. He called Nvidia perhaps the most important company in the world and said the spy and export-control allegations now appear false. That is a defense of the open camp's organizer, not a bill about who may download a model. On 10 September 2025 he had already said government should enable AI, not inhibit it, and filed a SANDBOX Act that lets a developer request a two-year waiver from a federal rule, with criminal, consumer and copyright law still in force. He has not required weights to be released, and he has not tried to ban a release either.",
+      summary: "On 4 December 2026, on his podcast, Cruz said crippling Nvidia is not standing up to China, and that he does not get why so many elected officials are eager to destroy Jensen Huang and destroy Nvidia. On 7 December he told TMZ that taking Huang out as CEO makes it more likely that China wins the AI race. That is a defense of the open camp's organizer, said twice, not a bill about who may download a model. On 10 September 2025 he had already said government should enable AI, not inhibit it, and filed a SANDBOX Act that lets a developer request a two-year waiver from a federal rule, with criminal, consumer and copyright law still in force. He has not required weights to be released, and he has not tried to ban a release either.",
       actions: [
         { date: "2026-12-07", title: "Says removing Huang makes a Chinese win more likely", detail: "In a TMZ interview Cruz says Nvidia is perhaps the most important company in the world, that everyone pounding on Huang is making America more at risk, and that taking him out as CEO makes it more likely China wins the AI race. He says the allegations of a Chinese spy and of broken export controls now appear false. The Hill's writeup of the same interview is the source; the clip is the one posted that evening.", src: [1, 2] },
+        { date: "2026-12-04", title: "Says crippling Nvidia is not standing up to China", detail: "On his podcast Verdict, Cruz says everyone attacking Huang was calling themselves China hawks, and that crippling Nvidia is not standing up to China. He says he does not get why so many elected officials want to destroy Huang and destroy Nvidia, and that you are not a China hawk if you take a chainsaw to Nvidia, because the country will lose the AI race without it.", src: [3] },
         { date: "2025-09-10", title: "Says AI policy should enable builders, and files a regulatory sandbox", detail: "In prepared remarks Cruz praises the administration plan for enabling rather than inhibiting AI, and introduces the SANDBOX Act: a developer can ask for a two-year waiver or modification of an obstructive federal rule, granted in writing, with a duty to mitigate health or consumer risk. Existing criminal, consumer, contract, negligence and copyright law still apply.", src: [0] }
       ],
       reasons: [
@@ -1903,9 +2022,10 @@ window.AI_WAR = {
       sources: [
         { title: "Sen. Cruz: AI policy should harness the power of American ingenuity", publisher: "US Senate", date: "2025-09-10", url: "https://www.commerce.senate.gov/press/rep/release/sen-cruz-ai-policy-should-harness-the-power-of-american-ingenuity/" },
         { title: "Ted Cruz defends Nvidia CEO Jensen Huang against national security claims", publisher: "The Hill", date: "2026-12-07", url: "https://thehill.com/homenews/senate/6264471-cruz-defends-nvidia-ceo/" },
-        { title: "Cruz on Jensen Huang and the AI race", publisher: "X / @firesidealpha", date: "2026-12-07", url: "https://x.com/firesidealpha/status/2130049969428336642" }
+        { title: "Cruz on Jensen Huang and the AI race", publisher: "X / @firesidealpha", date: "2026-12-07", url: "https://x.com/firesidealpha/status/2130049969428336642" },
+        { title: "Ted Cruz defends Jensen Huang, breaking with Senate colleagues", publisher: "The Hill", date: "2026-12-04", url: "https://thehill.com/homenews/senate/6260933-ted-cruz-defends-huang-nvidia-senate/" }
       ],
-      tags: ["deregulation", "sandbox"]
+      tags: ["deregulation", "sandbox", "huang"]
     },
 
     {
@@ -2298,28 +2418,32 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-17",
       id: "josh-gottheimer", name: "Josh Gottheimer", short: "Josh Gottheimer", kind: "politician", featured: false,
       role: "US Representative, New Jersey",
-      stance: -58, trend: "closed", trendNote: "Wants a pre-deployment review because the labs say their own models are too powerful to release.",
-      confidence: "moderate", image: "assets/img/congress/G000583.jpg", mono: "JG",
-      summary: "Gottheimer, who calls himself co-chair of the House AI Commission, spent late November 2026 asking for mandatory pre-deployment reviews. He wrote that researchers inside the leading labs are warning their internal models are too powerful to release safely, and that Congress needs pre-deployment testing and transparency from the labs. A review whose premise is that the model should not ship is a closed gate. The same week he said Huang has to explain whether China got around the chip rules. In June 2025 he cosponsored a public research-compute bill. The last year is the gate.",
+      stance: -70, trend: "closed", trendNote: "His TRACE Act makes a platform take your name before you can download a covered model.",
+      confidence: "strong", image: "assets/img/congress/G000583.jpg", mono: "JG",
+      summary: "On 9 December 2026 Gottheimer introduced H.R. 11301, the TRACE Act, with John Moolenaar as the only cosponsor. The bill requires a covered platform to collect, before a user may download a covered model, that person's name, country, affiliation, and a verified email and phone number. An individual uploader must provide a government ID. He said that if you are uploading or downloading powerful AI tools built by China and other foreign adversaries, the platform should know who you are. His office named Hugging Face and GitHub. In late November he had already asked for mandatory pre-deployment reviews, on the ground that researchers inside the labs say their models are too powerful to release safely. The bill is a registration wall on a download. It is not a ban on training, and it is not a ban on American open weights.",
       actions: [
+        { date: "2026-12-09", title: "Introduces the TRACE Act", detail: "H.R. 11301 tells the Commerce Department, through the Office of Information and Communications Technology and Services, to require a covered platform to collect registration information before a user may upload or download a covered model. A downloader gives a name, country, affiliation, and a verified email and phone number, plus payment information if there is any. Gottheimer says the platform should know who is uploading or downloading powerful AI tools built by China and other foreign adversaries. Commerce has a year to write the rule, including the size line.", src: [3, 4] },
         { date: "2026-11-26", title: "Calls for mandatory pre-deployment reviews", detail: "Gottheimer says a hands-off approach will not work and lists mandatory and timely pre-deployment reviews among the policies he wants.", src: [0] },
         { date: "2026-11-25", title: "Says leading models are too powerful to release safely", detail: "He cites researchers inside the labs warning that internal models are too powerful to release, and says Congress needs pre-deployment testing of advanced models.", src: [1] },
         { date: "2026-11-27", title: "Says Huang must explain the chip diversions", detail: "He wants to know whether China got around the restrictions on advanced chips and whether Huang's conduct put that technology in the wrong hands, and says Huang has to face Congress.", src: [2] }
       ],
       reasons: [
         "A mandatory review before release, justified because the model is too powerful to ship, is there to stop the release.",
+        "The TRACE Act puts a name, a country, and a verified phone number in front of downloading a covered model. That is who can obtain it.",
         "The Huang posts use the chip fight against Nvidia. They are the same closed direction, and they are not the whole score."
       ],
-      caution: "Two of the posts are cut off before the bill title. The score uses the sentences that are complete. The June 2025 public-compute cosponsorship is outside this window.",
+      caution: "The bill is aimed at covered models the sponsors describe as tools built by foreign adversaries. It does not ban a domestic open-weight release, and it does not pause training. Congress.gov showed one cosponsor, Moolenaar, on the day this card was judged. Two November posts are cut off before a bill title. The score uses the sentences that are complete.",
       sources: [
         { title: "Mandatory and timely pre-deployment reviews", publisher: "X / @RepJoshG", date: "2026-11-26", url: "https://x.com/RepJoshG/status/2126043318555697289" },
         { title: "Internal models are too powerful to release safely", publisher: "X / @RepJoshG", date: "2026-11-25", url: "https://x.com/RepJoshG/status/2125680927909261354" },
-        { title: "Huang must explain whether China got the chips", publisher: "X / @RepJoshG", date: "2026-11-27", url: "https://x.com/RepJoshG/status/2126405701559881735" }
+        { title: "Huang must explain whether China got the chips", publisher: "X / @RepJoshG", date: "2026-11-27", url: "https://x.com/RepJoshG/status/2126405701559881735" },
+        { title: "H.R. 11301, TRACE Act, as introduced", publisher: "Congress.gov", date: "2026-12-09", url: "https://www.congress.gov/bill/119th-congress/house-bill/11301/text" },
+        { title: "Gottheimer, Moolenaar introduce the TRACE Act", publisher: "Office of Rep. Josh Gottheimer", date: "2026-12-09", url: "https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" }
       ],
-      tags: ["pre-release", "huang", "export-controls"]
+      tags: ["pre-release", "huang", "trace-act"]
     },
 
     {
