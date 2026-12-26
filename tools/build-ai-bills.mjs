@@ -26,6 +26,12 @@ const OUT = path.join(ROOT, 'data/congress');
 // otherwise the NDAA matches on one of its forty sub-titles.
 const AI_RE = /artificial intelligence|machine learning|deep ?fake|generative ai|large language|chatbot|algorithmic|automated decision|\bai\b|neural network|frontier model/i;
 
+// A reviewed provision can be central to model access even when CRS has
+// assigned only a trade title and no AI subject. Record the reason in the TSV.
+const reviewedText = new Map([
+  ['S6088', 'Section 6, Blocking Large-Scale Adversarial Distillation (closed-source AI models)'],
+]);
+
 const block = (s, tag) => {
   const i = s.indexOf(`<${tag}>`);
   if (i < 0) return '';
@@ -50,10 +56,12 @@ const displayTitle = (titles) =>
     titles.find((t) => /as Introduced/i.test(t.type)) ||
     titles[0] || { title: '' }).title;
 
-const cleanTitle = (t) => t.replace(/\s+/g, ' ').replace(/,$/, '').trim();
+const cleanTitle = (t) => t.replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/,$/, '').trim();
 
 async function parseBill(file) {
-  const s = await readFile(file, 'utf8');
+  // Companion bills have their own <latestAction>, sometimes before the
+  // current bill's. Their actions should never be attributed to this bill.
+  const s = (await readFile(file, 'utf8')).replace(/<relatedBills>[\s\S]*?<\/relatedBills>/g, '');
   const cut = s.indexOf('<actions>');
   const head = s.slice(0, cut > 0 ? cut : 3000);
   const number = tag(head, 'number');
@@ -62,22 +70,27 @@ async function parseBill(file) {
 
   const titles = titlesOf(s);
   const subjects = items(block(s, 'subjects')).map((it) => tag(it, 'name'));
-  const matched = titles.map((t) => t.title).find((t) => AI_RE.test(t));
+  const matched = titles.map((t) => t.title).find((t) => AI_RE.test(t)) || reviewedText.get(`${type}${number}`);
   const subjectMatch = subjects.find((t) => AI_RE.test(t));
   if (!matched && !subjectMatch) return null;
 
   const sponsors = items(block(s, 'sponsors'));
   const sponsor = sponsors.length ? tag(sponsors[0], 'bioguideId') : '';
   const cosponsors = items(block(s, 'cosponsors'))
+    .filter((it) => !tag(it, 'sponsorshipWithdrawnDate'))
     .map((it) => ({ bioguide: tag(it, 'bioguideId'), date: tag(it, 'sponsorshipDate') }))
     .filter((c) => c.bioguide);
 
-  const votes = [...block(s, 'recordedVotes').matchAll(/<recordedVote>([\s\S]*?)<\/recordedVote>/g)].map((m) => ({
-    chamber: tag(m[1], 'chamber'),
-    roll: tag(m[1], 'rollNumber'),
-    date: tag(m[1], 'date').slice(0, 10),
-    url: tag(m[1], 'url'),
-  })).filter((v) => v.roll && v.url);
+  // The chamber and Library of Congress often report the same roll call.
+  // Read every action, retaining each distinct vote once.
+  const votes = new Map();
+  for (const [, vote] of block(s, 'actions').matchAll(/<recordedVote>([\s\S]*?)<\/recordedVote>/g)) {
+    const chamber = tag(vote, 'chamber');
+    const roll = tag(vote, 'rollNumber');
+    const date = tag(vote, 'date').slice(0, 10);
+    const url = tag(vote, 'url');
+    if (roll && url) votes.set(`${chamber}-${date.slice(0, 4)}-${roll}`, { chamber, roll, date, url });
+  }
 
   return {
     id: `${type}${number}`,
@@ -90,7 +103,7 @@ async function parseBill(file) {
     latestAction: cleanTitle(tag(block(s, 'latestAction'), 'text')),
     sponsor,
     cosponsors,
-    votes,
+    votes: [...votes.values()],
     matched: cleanTitle(subjectMatch || matched),
   };
 }

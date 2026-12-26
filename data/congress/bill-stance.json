@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-26",
   "rubric": "One axis: who gets to run, modify and release the model. Closed = a provision adds a gate or a fixed cost to releasing weights or deploying a model (licensing, registration, pre-deployment approval, audits, liability, compute taxes, moratoria on compute), or concentrates compute in a few hands. Open = a provision lowers the cost of entry or widens access (public research compute and data, open licensing, small-developer safe harbours, grants and prizes, antitrust and interoperability). A bill that says nothing about who controls access scores 0 even when it is about AI.",
   "bills": {
     "HR6875": {
@@ -1023,6 +1023,104 @@
       "why": "The operative sentence forbids reading the act as a ban, restriction, or unavailability of an open model. The foreign-adversary assessment is a report, not a prohibition. Energy and Commerce ordered it reported on 16 September 2026, 26–21, on a party line.",
       "quote": "Nothing in this Act may be construed to authorize the Secretary to ban, restrict, or otherwise make unavailable an open artificial intelligence model in interstate or foreign commerce.",
       "checked": "2026-12-07"
+    },
+    "HR11301": {
+      "leaning": "closed",
+      "score": -70,
+      "why": "TRACE would put identity checks in front of downloads from covered platforms. The rule follows covered foreign models into derivatives, including fine-tuned and quantized copies. It has limits on how platforms can use those records.",
+      "quote": "before a user may upload or download a covered model",
+      "checked": "2026-12-26"
+    },
+    "HR11453": {
+      "leaning": "closed",
+      "score": -55,
+      "why": "Section 204 requires an independent audit before commercial distribution of a systemic-risk system and rules out a blanket ban on open weights under that section. Section 302 still lets the commission stop a specific distribution temporarily in an emergency.",
+      "quote": "temporarily suspending deployment or distribution of model weights",
+      "checked": "2026-12-26"
+    },
+    "HR11497": {
+      "leaning": "closed",
+      "score": -60,
+      "why": "Section 5 makes a licence a condition of public release for general-purpose models with systemic risk. It generally directs the office to grant the licence, subject to ownership conditions and possible revocation.",
+      "quote": "shall obtain from the Director a license with respect to such model to make such model available to the public",
+      "checked": "2026-12-26"
+    },
+    "HR11563": {
+      "leaning": "none",
+      "score": 0,
+      "why": "Funding for federal evaluators alone gives them no new authority to hold back a model.",
+      "quote": "There is authorized to be appropriated to the Center for AI Standards and Innovation",
+      "checked": "2026-12-26"
+    },
+    "S5856": {
+      "leaning": "closed",
+      "score": -80,
+      "why": "MONITOR counts making weights available as deployment. Section 9 requires independent evaluation and federal approval for covered frontier releases. Emergency orders can also restrict the transfer of weights.",
+      "quote": "restrict transfer or dissemination of model weights",
+      "checked": "2026-12-26"
+    },
+    "S5889": {
+      "leaning": "closed",
+      "score": -35,
+      "why": "A one-year hold on building or expanding covered AI data centres limits new compute. Projects can proceed if they meet the bill's conditions, including protections for ratepayers.",
+      "quote": "may not commence or proceed during the 1-year period beginning on the date of enactment",
+      "checked": "2026-12-26"
+    },
+    "S5896": {
+      "leaning": "open",
+      "score": 60,
+      "why": "Like H.R. 10152, it promotes qualifying US open models and requires reporting on foreign risks. Section 4 gives Commerce no power under this bill to restrict any open model. Publicly downloadable weights count.",
+      "quote": "Nothing in this Act may be construed to authorize the Secretary to ban, restrict, or otherwise make unavailable an open artificial intelligence model",
+      "checked": "2026-12-26"
+    },
+    "S5927": {
+      "leaning": "closed",
+      "score": -48,
+      "why": "Removes the fair-use defence for unauthorised training on copyrighted works. Developers of derivative models would also face an evidentiary burden that smaller teams may struggle to meet.",
+      "quote": "the derivative AI system was developed exclusively using authorized materials",
+      "checked": "2026-12-26"
+    },
+    "S5953": {
+      "leaning": "mixed",
+      "score": 0,
+      "why": "Section 6 gives Commerce temporary stop powers over risky activity at covered labs. Section 10 expressly withholds authority under this bill to regulate development, release or use of open-weight models.",
+      "quote": "authorize the Secretary to regulate the development, release, distribution, modification, or use of open-weight models",
+      "checked": "2026-12-26"
+    },
+    "S6088": {
+      "leaning": "closed",
+      "score": -15,
+      "why": "As with H.R. 8283, the small negative comes from backing closed providers' terms. Section 6 requires an Entity List review for certain foreign actors involved in unauthorised model extraction. It recognises authorised training. The chip provisions alone carry no weight here.",
+      "quote": "Export control action against model extraction attackers and fraudulent account network providers",
+      "checked": "2026-12-26"
+    },
+    "HR11312": {
+      "leaning": "closed",
+      "score": -30,
+      "why": "Developers face liability for certain foreseeable injuries to non-users even if they took care. For harm arising from a substantial change made to open weights, the person who made that change assumes the developer’s role.",
+      "quote": "shall be liable, regardless of the degree of care exercised, for all reasonably foreseeable injuries to a nonuser",
+      "checked": "2026-12-26"
+    },
+    "S5886": {
+      "leaning": "closed",
+      "score": -30,
+      "why": "Developers face liability for certain foreseeable injuries to non-users even if they took care. For harm arising from a substantial change made to open weights, the person who made that change assumes the developer’s role.",
+      "quote": "shall be liable, regardless of the degree of care exercised, for all reasonably foreseeable injuries to a nonuser",
+      "checked": "2026-12-26"
+    },
+    "HR10567": {
+      "leaning": "none",
+      "score": 0,
+      "why": "A human operator must be able to shut down an advanced AI system. The bill gives no outside party a switch over the model and imposes no approval step for publishing weights.",
+      "quote": "includes a technical capability for a human operator to shut down the system",
+      "checked": "2026-12-26"
+    },
+    "S5417": {
+      "leaning": "none",
+      "score": 0,
+      "why": "A human operator must be able to shut down an advanced AI system. The bill gives no outside party a switch over the model and imposes no approval step for publishing weights.",
+      "quote": "includes a technical capability for a human operator to shut down the system",
+      "checked": "2026-12-26"
     }
   }
 }

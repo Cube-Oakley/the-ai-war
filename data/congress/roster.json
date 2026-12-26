@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-05",
- "source": "unitedstates/congress-legislators (legislators-current.json), fetched 2026-12-05",
+ "updated": "2026-12-26",
+ "source": "unitedstates/congress-legislators (legislators-current.json), fetched 2026-12-05. House roster checked against https://clerk.house.gov/Members/ViewVacancies and House roll call 382 on 2026-12-26.",
  "counts": {
-  "total": 539,
+  "total": 538,
   "senate": 100,
-  "house": 439,
+  "house": 438,
   "delegates": 6
  },
  "members": [
@@ -2815,26 +2815,6 @@
    "senateClass": null,
    "delegate": false,
    "officialUrl": "https://robertgarcia.house.gov",
-   "startDate": "2025-01-03"
-  },
-  {
-   "bioguide": "G000585",
-   "govtrack": 412739,
-   "opensecrets": "N00040597",
-   "fec": [
-    "H8CA34266"
-   ],
-   "wikipedia": "Jimmy Gomez",
-   "name": "Jimmy Gomez",
-   "first": "Jimmy",
-   "last": "Gomez",
-   "chamber": "House",
-   "state": "CA",
-   "district": 34,
-   "party": "Democrat",
-   "senateClass": null,
-   "delegate": false,
-   "officialUrl": "https://gomez.house.gov",
    "startDate": "2025-01-03"
   },
   {

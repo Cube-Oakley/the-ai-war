@@ -2,13 +2,13 @@
 
 This folder is the working dataset behind `politicians.html`. The homepage stays curated; this list is exhaustive.
 
-Current snapshot: **539 members** — 100 senators, 439 representatives (433 voting members plus 6 non-voting delegates). The 119th Congress is still seated; two House seats are vacant.
+On 26 December 2026 the snapshot covered **538 members** of the 119th Congress. The 100 senators and 438 House members include 432 voting representatives and six non-voting delegates. Three voting House seats are vacant. The roster reflects the [Clerk’s vacancy list](https://clerk.house.gov/Members/ViewVacancies), including Jimmy Gomez’s departure. All 432 voting member IDs match [House roll call 382](https://clerk.house.gov/Votes/2026382).
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `roster.json` | Normalised member roster from `unitedstates/congress-legislators`, fetched 2026-12-05. One object per member with bioguide, GovTrack, OpenSecrets, FEC ids, chamber, state, district, party, official site and Senate class. |
+| `roster.json` | Normalised member roster from `unitedstates/congress-legislators`, fetched 2026-12-05 and checked against House records on 2026-12-26. One object per member with bioguide, GovTrack, OpenSecrets, FEC ids, chamber, state, district, party, official site and Senate class. |
 | `funding-anthropic-members.tsv` | Per-member Anthropic employee gifts for the 2026 cycle: bioguide, people giving, gifts, amount. Matched through the recipient candidate committee. |
 | `funding-anthropic-pac.tsv` | AnthroPAC's own contributions to each member's committee (FEC id C00946111), the committee's money rather than employees' money. |
 | `funding-anthropic.tsv` | Recipient committees for the Anthropic gifts, most money first, with the FEC candidate and member each committee belongs to. |
@@ -18,7 +18,7 @@ Current snapshot: **539 members** — 100 senators, 439 representatives (433 vot
 | `funding-openai-summary.json` | Org-level totals from that build: donors, gifts, committees, total, attributed-to-members slice, top donors. |
 | `funding-ai-pacs.tsv` | Per-member AI-policy PAC money, built by `node tools/build-ai-pac-funding.mjs` from FEC committee transactions: contributions that reached the campaign, and outside spending that named the candidate, listed PAC by PAC. |
 | `funding-ai-pacs-summary.json` | Per-PAC totals behind that file, plus the curated list (id, name, what it is). |
-| `ai-bills.tsv` | One row per AI measure of the 119th Congress: id, title, policy area, sponsor, cosponsor count, votes, latest action, and the title text that made it count as AI. |
+| `ai-bills.tsv` | One row per AI measure of the 119th Congress: id, title, policy area, sponsor, cosponsor count, votes, latest action, and the title, subject or reviewed provision that made it count as AI. |
 | `ai-bill-people.tsv` | Sponsor and cosponsor rows for those measures: bill, bioguide, role, date. |
 | `ai-votes.tsv` | Recorded floor votes taken on an AI measure: chamber, date, roll number, question, result and the Yea/Nay/Present/Not-voting tally counted from the roll-call file. Rebuilt by `tools/build-ai-bills.mjs`. |
 | `ai-vote-positions.tsv` | How each member voted on those floor roll calls. |
@@ -32,16 +32,16 @@ Current snapshot: **539 members** — 100 senators, 439 representatives (433 vot
 
 `bulk-data/` at the project root holds the downloaded FEC zips and the extracted `cm.txt`, `ccl.txt`, `cn.txt` and `itpas2.txt` (2.7 GB, git-ignored). `bash tools/fetch-fec-bulk.sh` refetches anything missing, extracts it and rebuilds the OpenAI employer extract and the committee lookup.
 | `evidence.json` | Per-member evidence dossiers, keyed by bioguide. **This is the file to grow.** |
-| `../assets/js/congress-data.js` | Generated output for the page. Do not hand-edit; run `node tools/build-congress.mjs`. |
+| `../../assets/js/congress-data.js` | Generated output for the page. Do not hand-edit; run `node tools/build-congress.mjs`. |
 
 ## Evidence schema
 
 ```json
 {
   "M001199": {
-    "score": -34,
+    "score": -52,
     "status": "scored",
-    "confidence": "moderate",
+    "confidence": "strong",
     "trend": "closed",
     "summary": "Why this placement, in one paragraph.",
     "actions": [
@@ -53,8 +53,8 @@ Current snapshot: **539 members** — 100 senators, 439 representatives (433 vot
     "reasons": ["…"],
     "caution": "A caveat, if the evidence is indirect.",
     "tags": ["china-hawk"],
-    "dimensions": { "access": -34 },
-    "lastChecked": "2026-12-05"
+    "dimensions": { "access": -52 },
+    "lastChecked": "2026-12-26"
   }
 }
 ```
@@ -114,11 +114,11 @@ Two kinds of money are kept apart: `24K` contributions reached the campaign, whi
 
 `tools/build-ai-bills.mjs` reads the CRS Bill Status files for the 119th Congress from govinfo (`bulk-data/bills-119/`, ~20,000 measures, 85 MB of zips; `bash tools/fetch-bills-bulk.sh`).
 
-- A measure counts as AI when one of its **own titles** or its **CRS subjects** mentions artificial intelligence, machine learning, deepfakes, chatbots, algorithmic or automated decision-making, model/neural-network language, or the word “AI”. **Titles that only cover a portion of an omnibus are ignored** — otherwise the NDAA matches on one of its forty sub-titles. That yields 312 measures: 188 House, 124 Senate, including concurrent and simple resolutions.
-- Titles are matched, subjects rarely carry the tag: CRS files most AI bills under “Advanced technology and technological innovations”, so a subject-only filter would find almost nothing.
-- Sponsorship and cosponsorship are read from the same file; sponsors who have since left the chamber stay in `ai-bill-people.tsv` but are not counted as sitting members. A member's count says what they are working on, **not** where they stand on open vs closed access; it goes in the dossier as evidence, not into the score.
-- Votes come from the `recordedVotes` block of each measure, which names the roll call. The House Clerk and Senate files are cached in `cache/votes/`, and the parsed per-member count is **checked against the tally each chamber publishes** in the same file, so a parsing slip shows up as a warning rather than a wrong number.
-- Only 3 AI measures have had a recorded floor vote in the 119th (HR 1770, HR 5764, S 146 — all under suspension of the rules, all passed). Everything else is pending or went through by voice vote, which is why most dossiers show no vote.
+- The importer searches the measure’s own titles and CRS subjects for AI terms, including machine learning, deepfakes, chatbots, neural networks and automated decisions. It skips the titles of individual sections of omnibus bills and the actions of related measures.
+- An exception in `reviewedText` records the relevant provision when titles and subjects miss a bill. [Section 6 of S. 6088](https://www.govinfo.gov/content/pkg/BILLS-119s6088is/pdf/BILLS-119s6088is.pdf) addresses unauthorised copying of closed models. The resulting set contains 209 House and 143 Senate measures, including resolutions.
+- A cosponsorship with a withdrawal date is excluded from the count and the bill average. Sponsors who have left office remain in `ai-bill-people.tsv` for historical reference. Only seated members appear in the explorer.
+- The importer reads the recorded votes from all actions, counts each chamber, year and roll number once and checks the individual positions against the chamber totals. The source files are in `cache/votes/`.
+- Four House floor votes appear in the snapshot, covering H.R. 1770, H.R. 5764, S. 146 and S. 6088. [Roll call 382](https://clerk.house.gov/Votes/2026382) on 21 December recorded 331 yeas, zero nays and 101 members who did not vote. Senate passage by unanimous consent supplies no individual positions.
 - One committee markup is kept by hand in `ai-votes-committee.tsv`: Energy and Commerce roll call 6 on 16 September 2026, ordering H.R. 10152 reported, 26 yeas, 21 nays, 7 not voting. It was a party line (the committee roster is the [Clerk's list of 2 November 2026](https://clerk.house.gov/committee_info/scsoal.pdf); the tally sheet is [CRPT-119-IF00-Vote006-20260916](https://docs.house.gov/meetings/IF/IF00/20260916/119573/CRPT-119-IF00-Vote006-20260916.pdf)). The "Joyce" yea is John Joyce of Pennsylvania (J000302), the member on the committee, not David Joyce of Ohio. A yea or a nay moves a member's bill-lean number only when they already have enough other graded bills to cross the weight threshold. It is not a score, and it is not evidence that each Republican is Evans-level open or each Democrat is closed.
 - Rebuild: `node tools/build-ai-bills.mjs && node tools/build-congress.mjs`.
 
@@ -133,27 +133,26 @@ The rubric is the same one axis, applied to what the bill does to `who may run, 
 - **mixed** — the bill cuts both ways, or its direction depends on how it is implemented (a federal liability framework, repealing the national AI policy framework and leaving state rules standing).
 - **none** — the bill is about AI but says nothing about who controls access: elections and deepfake labelling, workforce and education, data centres and energy, agency procurement, studies. A bill that only tightens chip export rules is tagged `export` and stays out of the bill lean, because the bill text itself is not a weight licence.
 
-Two rules that keep the grades honest:
+Three rules guide the grades.
 
 - A bill that only *funds talent* (scholarships, K-12 literacy, apprenticeships) is `none`, not open. It widens who can learn the field, not who may build or release a model. Only compute, data, weights and licensing count.
 - Data-centre siting and Medicare/VA programme rules are tagged, not scored, unless they actually bar a model from being used.
 - Chip export controls are not automatically a closed score, and they are not automatically irrelevant. They count on a member's score when they starve the labs that currently ship the leading open weights, or when the member uses the chip issue to go after the people and companies the open camp is organised around. A generic China speech with no such action stays ungraded.
 
-A member's lean is the weighted average of the graded bills in front of them — sponsoring counts 1, cosponsoring 0.45, a recorded vote 0.6 in the direction of the vote — and only bills that move the axis carry weight. It needs a total weight of at least 1, so one cosponsorship never makes a score. It is **evidence, not the member's score**: the score in `evidence.json` still needs a dated action and a judgement, and a bill lean of +5 from a gate bill and a compute-access bill is honestly "mixed".
+The bill average uses the nonzero grades. Weights are 1 for sponsorship, 0.45 for active cosponsorship and 0.6 for a recorded vote. A nay reverses the sign. Abstentions and missed votes add no weight. A combined weight of 1 is required. Both the rounded average and the separate editorial score use a mixed band of −24 to +24. Individual bills can have a small directional score within that range.
 
-Coverage so far: **131 of 312 measures graded** (25 closed, 8 open, 7 mixed, 91 neutral), chosen by cosponsor count so the highest-reach bills went first. That gives 66 members a bill-based lean (52 closed, 13 open) on top of the curated scores. The extra leans are people who already had a graded bill and then voted on the H.R. 10152 markup; a party-line yea or nay by itself is still under the weight that displays a lean. To continue: `node tools/show-bill-text.mjs --top 20` prints the next ungraded bills with their headings and access-relevant sentences, `node tools/show-bill-text.mjs HR2385` prints one bill, and `node tools/check-stance.mjs` checks the file afterwards.
+To review more bills, `node tools/show-bill-text.mjs --top 20` lists ungraded candidates. Use `node tools/show-bill-text.mjs HR2385` for a specific measure. After editing, run `node tools/check-stance.mjs` with the local bill texts available, then `node tools/build-congress.mjs`. The December review validated 90 quoted passages.
 
 ## Research queue
 
-The page currently shows:
+The 26 December snapshot uses FEC data through 29 November 2026.
 
-- **8 scored members** (the Congress entries already curated on the homepage).
+- **71 scored members** have dated profiles. The other **467** have no editorial placement yet.
 - **165 members with Anthropic-linked money** — $2,442,063 of employee gifts reached their committees, plus $195,750 from AnthroPAC; $16.3M in all itemized gifts from 313 donors went to 441 committees, most of it to PACs, conduits and victory funds rather than to a member.
 - **58 members with OpenAI-linked money** — employee gifts only, $178,069 reaching sitting members, out of $26.6M across 110 donors and 176 committees, of which $25.0M is Greg Brockman's two super-PAC cheques.
 - **111 members with AI-policy PAC money** — $273,500 in contributions to their committees from ARI PAC, Responsible Innovation PAC and Humanity Above AI PAC; $315,884 of AI outside spending named candidates instead of giving to them.
-- **312 AI measures in the 119th Congress**, 158 members sponsoring one, 381 cosponsoring one, 1,436 sponsor/cosponsor links, and 3 recorded floor votes with 1,295 member positions.
-- **131 of those measures graded on access** (25 closed, 8 open, 7 mixed, 91 neutral), giving **66 members a bill-based lean** (52 closed, 13 open) — a second, weaker signal next to the curated scores. H.R. 10152 is the new open grade.
-- **531 members with no graded AI record yet** — the bill and vote data above is evidence they are working on AI, not a stance.
+- **352 AI measures** with 352 sponsor and 1,489 active cosponsor links. Of the seated members, 171 sponsored at least one measure and 382 cosponsored at least one. The four recorded floor votes have 1,727 individual positions.
+- **145 measures reviewed** include 34 closed, 9 open, 8 mixed and 94 neutral. **171 members** have enough evidence for a bill average. Of these, 40 lean closed, 128 are mixed and 3 lean open.
 
 Next data to add, in order of usefulness:
 
@@ -165,4 +164,4 @@ Next data to add, in order of usefulness:
 
 One-axis rule: a “pause” or “stop AI” position is evidence for the closed end when it keeps the frontier private or gated. The score follows what happens to access, not the slogan.
 
-Photos: 538 of 539 members have a local portrait (congress.gov where available, Wikipedia fallback otherwise). James Gallagher has no free thumbnail and falls back to initials.
+537 of 538 members have a local portrait (congress.gov where available, Wikipedia fallback otherwise). James Gallagher has no free thumbnail and falls back to initials.

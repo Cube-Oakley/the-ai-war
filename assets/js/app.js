@@ -9,6 +9,9 @@
   if (!DATA) return;
 
   const politicianView = new URLSearchParams(location.search).get('view') === 'politicians';
+  const entries = DATA.entities.filter(e => !politicianView || e.kind === 'politician');
+  const byId = new Map(entries.map(e => [e.id, e]));
+  const memberCount = window.CONGRESS?.members.length;
 
   const LANES = [
     { kind: 'company',    kicker: '01 / capital', title: 'Labs & companies',   note: 'Who builds the models and sets the terms of access.' },
@@ -31,78 +34,13 @@
     .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 
-  const fmtMoney = (n) => {
-    if (!n) return '—';
-    if (n >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
-    if (n >= 1e3) return `$${Math.round(n / 1e3)}k`;
-    return `$${Math.round(n)}`;
-  };
+  const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 });
+  const fmtMoney = n => n ? dollars.format(n) : '—';
 
-  const NAME_GROUPS = [
-    ['chuck', 'charles'], ['jim', 'james'], ['bill', 'william', 'will'],
-    ['bob', 'rob', 'robert'], ['dick', 'rick', 'richard'], ['ed', 'edward'],
-    ['ted', 'theodore'], ['joe', 'joseph'], ['dan', 'daniel'], ['dave', 'david'],
-    ['steve', 'steven', 'stephen'], ['tim', 'timothy'], ['ben', 'benjamin'],
-    ['jeff', 'jeffrey'], ['andy', 'andrew'], ['tony', 'anthony'], ['greg', 'gregory'],
-    ['josh', 'joshua'], ['alex', 'alexander'], ['matt', 'matthew'], ['sam', 'samuel'],
-    ['mike', 'michael'], ['tom', 'thomas'], ['pat', 'patrick'], ['don', 'donald'],
-    ['chris', 'christopher'],
-  ];
-  const normPerson = (s) => String(s || '')
-    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/["“”]/g, ' ')
-    .replace(/\b(jr|sr|ii|iii|iv)\b/g, ' ')
-    .replace(/[^a-z\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  const corePerson = (s) => normPerson(s).split(' ').filter((w) => w.length > 1).join(' ');
-  const sameFirst = (a, b) => {
-    if (a === b) return true;
-    const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
-    if (shorter.length >= 3 && longer.startsWith(shorter)) return true;
-    return NAME_GROUPS.some((g) => g.includes(a) && g.includes(b));
-  };
-  const congressByName = (() => {
-    const members = window.CONGRESS?.members || [];
-    const map = new Map();
-    const add = (key, member) => {
-      if (!key) return;
-      const prev = map.get(key);
-      if (!prev) map.set(key, member);
-      else if (prev.bioguide !== member.bioguide) map.set(key, null);
-    };
-    for (const member of members) {
-      add(corePerson(member.name), member);
-      add(corePerson(`${member.first} ${member.last}`), member);
-      if (member.knownAs) add(corePerson(member.knownAs), member);
-      const nick = /"([^"]+)"/.exec(member.name);
-      if (nick) add(corePerson(`${nick[1]} ${member.last}`), member);
-    }
-    return { map, members };
-  })();
-  const congressMember = (entity) => {
-    if (entity.kind !== 'politician') return null;
-    const key = corePerson(entity.name);
-    const direct = congressByName.map.get(key);
-    if (direct) return direct;
-    const parts = key.split(' ');
-    if (parts.length < 2) return null;
-    const first = parts[0];
-    const last = parts[parts.length - 1];
-    const hits = [];
-    const seen = new Set();
-    for (const member of congressByName.members) {
-      if (seen.has(member.bioguide)) continue;
-      if (corePerson(member.last) !== last) continue;
-      if (!sameFirst(first, corePerson(member.first).split(' ')[0])) continue;
-      seen.add(member.bioguide);
-      hits.push(member);
-    }
-    return hits.length === 1 ? hits[0] : null;
-  };
+  const memberByProfile = new Map((window.CONGRESS?.members || [])
+    .filter(m => m.profileId).map(m => [m.profileId, m]));
   const fundingHTML = (entity) => {
-    const member = congressMember(entity);
+    const member = memberByProfile.get(entity.id);
     if (!member?.funding) return '';
     const f = member.funding;
     const rows = [
@@ -131,7 +69,7 @@
     return d ? `${month} ${Number(d)}, ${y}` : `${month} ${y}`;
   };
 
-  const sortDate = (iso) => (iso || '').padEnd(10, '0');
+  const campOf = (s) => s <= -25 ? 'closed' : s >= 25 ? 'open' : 'mixed';
 
   const stanceLabel = (s) => {
     if (s <= -75) return 'Deep closed';
@@ -145,7 +83,7 @@
     let hue;
     if (s <= 0) {
       const t = (s + 100) / 100;          // 0 → 352, 1 → 40
-      hue = 352 + (40 - 352) * t;
+      hue = -8 + 48 * t;                 // red to amber across the 360° boundary
     } else {
       const t = s / 100;                  // 0 → 40, 1 → 152
       hue = 40 + (152 - 40) * t;
@@ -154,11 +92,50 @@
   };
 
   const trendGlyph = (t) => t === 'open' ? '↗' : t === 'closed' ? '↘' : '→';
+  const signed = n => n > 0 ? '+' + n : String(n);
 
   const uniqueSources = new Set();
-  DATA.entities.forEach(e => e.sources.forEach(s => uniqueSources.add(s.url)));
+  entries.forEach(e => e.sources.forEach(s => uniqueSources.add(s.url)));
 
   const initials = (entity) => entity.mono || entity.name.split(/\s+/).slice(0, 2).map(w => w[0]).join('');
+
+  function renderNews() {
+    const news = $('#latest');
+    const items = (DATA.highlights || []).map(({ date, title, ids }) => {
+      const lead = DATA.entities.find(e => e.id === ids[0]);
+      const action = lead?.actions.find(a => a.date === date);
+      return {
+        date, title, profiles: ids.map(id => byId.get(id)).filter(Boolean),
+        source: action && lead.sources[action.src[0]],
+      };
+    }).filter(item => item.profiles.length).sort((a, b) => b.date.localeCompare(a.date));
+    if (!items.length) return;
+    const start = items.at(-1).date;
+    const end = items[0].date;
+    const range = start === end ? fmtDate(end)
+      : start.slice(0, 7) === end.slice(0, 7)
+        ? fmtDate(start).replace(',', '–' + Number(end.slice(8)) + ',')
+        : `${fmtDate(start)} – ${fmtDate(end)}`;
+    $('#news-dates').textContent = `${range} · ${items.length} ${items.length === 1 ? 'story' : 'stories'}`;
+    $('#news-list').innerHTML = items.map(({ date, title, profiles, source }) => `
+      <li>
+        <time datetime="${esc(date)}">${fmtDate(date).split(',')[0]}</time>
+        <div>
+          <p>${esc(title)}</p>
+          <div class="news-links">${profiles.map(e =>
+            `<button type="button" data-id="${esc(e.id)}" aria-label="See evidence for ${esc(e.name)}, score ${signed(e.stance)}">
+              ${esc(e.name)} <span style="color:${campColor(e.stance)}">${signed(e.stance)}</span></button>`
+          ).join('')}
+            ${source ? `<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer" aria-label="Read ${esc(source.title)} at ${esc(source.publisher)}">${esc(source.publisher)} ↗</a>` : ''}
+          </div>
+        </div>
+      </li>`).join('');
+    news.addEventListener('click', event => {
+      const button = event.target.closest('button[data-id]');
+      if (button) openPanel(button.dataset.id);
+    });
+    news.hidden = false;
+  }
 
   /* ---------- render chart ---------- */
 
@@ -171,7 +148,7 @@
 
     LANES.forEach((lane, laneIndex) => {
       if (politicianView && lane.kind !== 'politician') return;
-      const items = DATA.entities.filter(e => e.kind === lane.kind).sort((a, b) => a.stance - b.stance);
+      const items = entries.filter(e => e.kind === lane.kind).sort((a, b) => a.stance - b.stance);
       if (!items.length) return;
 
       const section = document.createElement('section');
@@ -182,11 +159,12 @@
       const note = lane.kind !== 'politician' ? lane.note
         : politicianView
           ? 'Every politician with a score, including the ones who are not household names.'
-          : 'Household names only. Search still finds the rest, or open the full politician chart.';
-      const links = lane.kind !== 'politician' ? ''
-        : politicianView
-          ? '<div class="lane-links"><a class="lane-all" href="index.html">← Full chart</a><a class="lane-all" href="politicians.html">All 539 members →</a></div>'
-          : '<div class="lane-links"><a class="lane-all" href="politicians-scored.html">Every scored politician →</a><a class="lane-all" href="politicians.html">All 539 members →</a></div>';
+          : 'Featured names by default. Search and filters include all scored politicians.';
+      const alternate = politicianView
+        ? '<a class="lane-all" href="index.html">← Full chart</a>'
+        : '<a class="lane-all" href="politicians-scored.html">Every scored politician →</a>';
+      const links = lane.kind !== 'politician' ? '' : `<div class="lane-links">${alternate}
+        <a class="lane-all" href="politicians.html">All ${memberCount || 'Congress'} members →</a></div>`;
 
       section.innerHTML = `
         <div class="lane-sticky">
@@ -301,7 +279,9 @@
   const hitsEl = $('#search-hits');
   let shownEntities = [];
 
-  const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD');
+  const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\b(h\.?r|s)\.?\s*(\d+)\b/g, (_, prefix, number) => prefix.replace('.', '') + number);
 
   function queryHits(entity, q) {
     if (!q) return { name: true, text: true };
@@ -323,24 +303,26 @@
   function applyFilters() {
     const q = norm(state.query.trim());
     let visible = 0;
-    const pool = DATA.entities.filter(e => nodeById.has(e.id));
-    const total = pool.length;
+    const total = entries.length;
+    const filtering = !!q || state.kind !== 'all' || !!state.camp;
+    const eligible = (e) => (state.kind === 'all' || e.kind === state.kind) &&
+      (!state.camp || campOf(e.stance) === state.camp);
+    $$('.chip[data-kind], .chip[data-camp]').forEach(chip => {
+      chip.setAttribute('aria-pressed', String(chip.classList.contains('is-on')));
+    });
 
     // Name/tag matches win. Only when nothing matches by name do we fall back
     // to matches found in summaries and action text.
-    const nameMode = !!q && pool.some(e => queryHits(e, q).name);
+    const nameMode = !!q && entries.some(e => eligible(e) && queryHits(e, q).name);
 
     const matches = [];
-    pool.forEach((entity) => {
+    entries.forEach((entity) => {
       const node = nodeById.get(entity.id);
 
-      const kindOk = state.kind === 'all' || entity.kind === state.kind;
-      const campOk = !state.camp ||
-        (state.camp === 'closed' ? entity.stance < 0 : entity.stance > 0);
       const hit = queryHits(entity, q);
       const textOk = !q || (nameMode ? hit.name : hit.text);
       const tucked = !politicianView && entity.kind === 'politician' && entity.featured === false;
-      const show = kindOk && campOk && textOk && (!tucked || !!q);
+      const show = eligible(entity) && textOk && (!tucked || filtering);
 
       node.classList.toggle('is-out', !show);
       node.setAttribute('aria-hidden', show ? 'false' : 'true');
@@ -351,7 +333,6 @@
       }
     });
 
-    const filtering = !!q || state.kind !== 'all' || !!state.camp;
     matches.sort((a, b) => a.stance - b.stance);
     shownEntities = matches;
 
@@ -449,11 +430,15 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    if (panel.classList.contains('is-open')) {
+      if (e.key === 'Escape') closePanel();
+      return;
+    }
+    if ($('dialog[open]')) return;
     if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
       e.preventDefault();
       searchInput.focus();
     }
-    if (e.key === 'Escape' && panel.classList.contains('is-open')) closePanel();
   });
 
   /* ---------- detail panel ---------- */
@@ -462,11 +447,12 @@
   const panelInner = $('#panel-inner');
   const scrim = $('#scrim');
   let lastFocused = null;
+  let returnHash = '';
 
   function panelHTML(entity) {
     const s = entity.stance;
     const markerPct = ((s + 100) / 200) * 100;
-    const actions = [...entity.actions].sort((a, b) => sortDate(b.date).localeCompare(sortDate(a.date)));
+    const actions = [...entity.actions].sort((a, b) => b.date.localeCompare(a.date));
     const newest = actions[0]?.date;
 
     const avatar = entity.image
@@ -495,7 +481,7 @@
         <div class="p-avatar ${entity.kind === 'company' || entity.kind === 'org' || entity.kind === 'media' ? 'is-logo' : ''}">${avatar}</div>
         <div class="p-id">
           <span class="p-kind">${esc(KIND_LABEL[entity.kind] || entity.kind)}</span>
-          <h2 class="p-name">${esc(entity.name)}</h2>
+          <h2 class="p-name" id="panel-name">${esc(entity.name)}</h2>
           <p class="p-role">${esc(entity.role)}</p>
         </div>
       </div>
@@ -503,7 +489,7 @@
       <div class="p-stance" style="--c:${campColor(s)}">
         <div class="p-stance-head">
           <span class="p-stance-label">${esc(stanceLabel(s))}</span>
-          <span class="p-stance-score">${s > 0 ? '+' : ''}${s} / 100</span>
+          <span class="p-stance-score">${signed(s)} / 100</span>
         </div>
         <div class="p-meter" role="img" aria-label="Stance ${s} on a −100 to +100 scale">
           <span class="p-meter-marker" style="left:${markerPct}%"></span>
@@ -516,6 +502,7 @@
         <span class="p-fact">Evidence <b>${esc(entity.confidence)}</b></span>
         ${newest ? `<span class="p-fact">Latest action <b>${fmtDate(newest)}</b></span>` : ''}
         <span class="p-fact">Position <b>${fmtDate(entity.updated || DATA.updated)}</b></span>
+        ${entity.previous ? `<span class="p-fact">Previous score <b>${signed(entity.previous.stance)}</b> on ${fmtDate(entity.previous.updated)}</span>` : ''}
         <span class="p-fact">Sources <b>${entity.sources.length}</b></span>
       </div>
 
@@ -546,12 +533,19 @@
   function openPanel(id) {
     const entity = DATA.entities.find(e => e.id === id);
     if (!entity) return;
-    lastFocused = document.activeElement;
+    if (!panel.classList.contains('is-open')) {
+      lastFocused = document.activeElement;
+      returnHash = location.hash === '#latest' ? '#latest' : '';
+    }
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
     panelInner.innerHTML = panelHTML(entity);
+    panel.inert = false;
     panel.classList.add('is-open');
     panel.setAttribute('aria-hidden', 'false');
+    panel.setAttribute('aria-labelledby', 'panel-name');
     scrim.hidden = false;
     document.body.classList.add('is-locked');
+    $('#topbar').inert = true;
     $('#top').inert = true;
     $('.site-footer').inert = true;
     panel.scrollTop = 0;
@@ -567,18 +561,20 @@
     $('#panel-close', panelInner).focus({ preventScroll: true });
   }
 
-  const hashId = location.hash.slice(1);
-  if (hashId && hashId !== 'method' && DATA.entities.some((e) => e.id === hashId)) openPanel(hashId);
-
   function closePanel() {
     if (!panel.classList.contains('is-open')) return;
     panel.classList.remove('is-open');
-    panel.setAttribute('aria-hidden', 'true');
+    panel.inert = true;
     scrim.hidden = true;
+    if (DATA.entities.some(e => '#' + e.id === location.hash)) {
+      history.replaceState(null, '', location.pathname + location.search + returnHash);
+    }
     document.body.classList.remove('is-locked');
+    $('#topbar').inert = false;
     $('#top').inert = false;
     $('.site-footer').inert = false;
     lastFocused?.focus?.({ preventScroll: true });
+    panel.setAttribute('aria-hidden', 'true');
   }
 
   panel.addEventListener('keydown', (e) => {
@@ -609,7 +605,9 @@
 
   $('#method-btn').addEventListener('click', () => openDialog(methodDialog));
   $('#method-btn-2').addEventListener('click', () => openDialog(methodDialog));
-  if (location.hash === '#method') openDialog(methodDialog);
+  methodDialog.addEventListener('close', () => {
+    if (location.hash === '#method') history.replaceState(null, '', location.pathname + location.search);
+  });
   $('#credits-btn').addEventListener('click', () => openDialog(creditsDialog));
   $$('[data-close-sheet]').forEach(btn => btn.addEventListener('click', () => {
     closeDialog($(`#${btn.dataset.closeSheet}`));
@@ -623,23 +621,39 @@
 
   const creditsList = $('#credits-list');
   creditsList.innerHTML = DATA.entities
-    .filter(e => e.image)
+    .filter(e => e.image && !e.image.startsWith('assets/img/congress/') && !document.getElementById('credit-' + e.id))
     .map(e => `<li>${esc(e.name)} — <a href="https://commons.wikimedia.org/wiki/Special:Search?search=${encodeURIComponent(e.name)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>`)
     .join('');
 
   /* ---------- stats ---------- */
 
-  $('#stat-count').textContent = DATA.entities.length;
+  $('#stat-count').textContent = entries.length;
   $('#stat-sources').textContent = uniqueSources.size;
-  $('#stat-date').textContent = fmtDate(DATA.updated);
+  $('#stat-date').textContent = fmtDate(entries.map(e => e.updated).sort().at(-1));
+  if (memberCount) $$('[data-congress-count]').forEach(el => { el.textContent = memberCount; });
 
   if (politicianView) {
+    $('.chip-group[aria-label="Entry type"]').remove();
     document.title = 'Politicians — The AI War';
     $('#intro-kicker').textContent = 'Every scored politician';
     $('#intro-title').innerHTML = 'The rest of the names<br><em>with a pen.</em>';
     $('#intro-lede').innerHTML = 'The front page keeps the people a general reader already knows. This page is every politician with a score, including the senators at the Huang hearing and the members who wrote a bill without becoming a household name. Same axis, same sources. <a href="index.html">Back to the full chart</a>.';
   }
 
+  renderNews();
   renderChart();
   applyFilters();
+
+  function followLink() {
+    const id = location.hash.slice(1);
+    if (DATA.entities.some(e => e.id === id)) {
+      openPanel(id);
+      return;
+    }
+    closePanel();
+    if (id === 'latest') $('#latest').open = true;
+    if (id === 'method' && !methodDialog.open) openDialog(methodDialog);
+  }
+  window.addEventListener('hashchange', followLink);
+  followLink();
 })();

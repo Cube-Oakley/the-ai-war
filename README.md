@@ -1,6 +1,6 @@
 # The AI War
 
-A static, self-contained map of the AI power fight: who wants the weights kept closed, and who wants them released. The plain-language case for why that fight matters, the models that drafted the cards (DeepSeek V4.1 Flash, run locally, and Grok 4.7), and the scoring rubric are in [`why.html`](why.html).
+A static, self-contained map of the AI power fight: who wants the weights kept closed, and who wants them released. The plain-language case for why that fight matters, the tools used to research and draft the cards (DeepSeek V4.1 Flash, Grok 4.7 and Codex), and the scoring rubric are in [`why.html`](why.html).
 
 Double-click `index.html` (or open it in a browser). It works straight from `file://`: no build, no server, no CDN, no database — just local files. A local server is optional and only useful for development.
 
@@ -27,13 +27,15 @@ Each circle is an entry. Click it for:
 
 The chart is weighted towards **current behaviour** (roughly the last 12 months), not old reputation. A 2025 open-weight side release does not cancel a 2026 gated frontier.
 
+Open [What changed](index.html#latest) for the 18–26 December 2026 roundup. Each headline has a dated source and links to the people or organisations involved. Opening a profile gives you a shareable URL such as `index.html#tom-cotton`. The [politician chart](index.html?view=politicians) includes every scored official. Search and filters on the homepage also include officials omitted from its initial view.
+
 ## Contents
 
 ```
 index.html                  the curated homepage
 why.html                    plain-language explanation of why open versus closed matters
 contribute.html             how to send a correction or a sourced addition
-politicians.html            the Congress deep dive (all 539 members)
+politicians.html            the Congress deep dive (all 538 seated members)
 assets/css/style.css        homepage styles
 assets/css/explore.css      deep-dive styles
 assets/js/data.js           ← the curated dataset (edit this)
@@ -41,7 +43,7 @@ assets/js/congress-data.js  generated Congress dataset
 assets/js/app.js            homepage rendering, search, filters, panel
 assets/js/explore.js        Congress table, filters, detail panel
 assets/img/                 local avatars, logos and member portraits
-assets/img/congress/        official congressional portraits
+assets/img/congress/        congressional portraits
 data/congress/              roster, funding and per-member evidence (see its README)
 bulk-data/                  downloaded FEC and Bill Status bulk files (git-ignored, ~3 GB)
 tools/fetch-avatars.mjs     one-off Wikipedia thumbnail fetcher
@@ -57,12 +59,12 @@ tools/show-bill-text.mjs    prints a bill's headings and access-relevant sentenc
 tools/check-stance.mjs      checks bill-stance.json against the bill text
 tools/build-fec-committees.mjs  builds the committee → candidate lookup from the bulk files
 tools/fetch-fec-bulk.sh     fetches the FEC 2026-cycle bulk files into bulk-data/
-tools/validate-data.mjs     checks ids, scores, dates, source refs and URLs
+tools/validate-data.mjs     checks ids, scores, review dates, source references and highlights
 ```
 
 ## Data schema
 
-`assets/js/data.js` exports `window.AI_WAR`:
+`assets/js/data.js` defines `window.AI_WAR`. Each item in its `entities` array has this shape.
 
 ```js
 {
@@ -70,11 +72,11 @@ tools/validate-data.mjs     checks ids, scores, dates, source refs and URLs
   name: "OpenAI",
   short: "OpenAI",            // label under the circle
   kind: "company",            // company | person | politician | org | media
-  role: "GPT frontier; 'Open' in name only",
-  stance: -58,                // -100 … +100
+  role: "GPT models, ChatGPT and the gpt-oss releases",
+  stance: -65,                // -100 … +100
   trend: "closed",            // open | closed | steady
   confidence: "strong",       // strong | moderate | thin
-  updated: "2026-12-05",      // the day this score and writeup were last judged
+  updated: "2026-12-26",      // the day this score and writeup were last judged
   image: "assets/img/openai.jpg",  // or null → monogram
   summary: "…",
   actions: [
@@ -91,15 +93,21 @@ tools/validate-data.mjs     checks ids, scores, dates, source refs and URLs
 
 `src` indexes are zero-based references into that entry's `sources` array, so an action can cite two or three receipts.
 
-`updated` on an entry is the day you judged that card. It is not the date of the newest action. The dataset's own `updated` (the "evidence as of" line in the header) must equal the newest card. The validator rejects a card dated after the header, and a header that lags the newest card. When you edit a card, set its `updated` to that day and leave every other card's date alone.
+The entry's `updated` value is its review date. The action date records when the event happened. Leave older reviews dated as they were. The dataset's own `updated` must equal the most recent review. When a score changes, copy the prior `updated` and `stance` into the optional `previous` object on the card. The Congress build carries this comparison into the relevant dossier.
 
-To add someone: copy an entry, give it a unique `id`, set `kind`, `stance`, `updated`, actions and sources, then run `node tools/validate-data.mjs` to catch broken dates, scores or `src` indexes. To add an avatar, drop a square image in `assets/img/` and point `image` at it; missing files fall back to a generated monogram. Congress dossiers live in `data/congress/evidence.json` (`lastChecked` is the same kind of date) and need `node tools/build-congress.mjs` afterwards. The generated `assets/js/congress-data.js` is what the page loads.
+Each item in `highlights` has a `date`, a `title` and an array of profile `ids`. The news list links to the first source on the first matching action for the lead profile. Put the best direct source first. Keep related profiles in the same item so readers can compare positions.
+
+To add an entry, give it a unique `id`, set the fields above and run `node tools/validate-data.mjs`. For a local avatar, add the file under `assets/img/`, set `image` and include the source and licence in the image credits in `index.html`. Leave `image` null to show initials.
+
+For sitting members of Congress, keep the profile and the Bioguide record in `data/congress/evidence.json` in sync. Use `lastChecked` for the dossier's review date. Run `node tools/build-congress.mjs` to regenerate `assets/js/congress-data.js`. See the [Congress data notes](data/congress/README.md) for rebuilding the underlying measures and checking bill text.
 
 ## The Congress deep dive
 
-`politicians.html` lists every sitting member of the 119th Congress, including the six non-voting delegates. It is a staging and research surface, not a second editorial chart: members with no public AI record are shown as **ungraded**, not as centrists. Funding covers Anthropic-linked money per member (employee gifts and AnthroPAC), OpenAI-linked employee gifts per member, and AI-policy PAC money — contributions to each member's committee and outside spending that named them. All of it is derived from the FEC 2026-cycle bulk files and matched through the recipient candidate committee; money paid to super PACs, joint funds, conduits and committees without a candidate stays at committee level.
+As of 26 December 2026, [the explorer](politicians.html) covers 538 sitting members of the 119th Congress, including six non-voting delegates. The 71 reviewed members have personal scores. The other 467 are marked **ungraded**. A member can have a bill record without a personal score.
 
-Alongside the money, every member carries their AI record: the 312 AI measures of the 119th Congress pulled from the CRS Bill Status bulk files, whether they sponsored or cosponsored one, and how they voted on the three that have had a recorded floor vote, plus the 16 September 2026 Energy and Commerce markup of H.R. 10152. Each bill is then read and graded on the same one axis — a bill that adds a gate or a fixed compliance cost to releasing a model scores closed, one that widens access to compute, data or weights scores open — so a member's sponsored and cosponsored bills add up to a bill lean (sponsoring counts fully, cosponsoring 0.45, a vote 0.6). 131 bills are graded so far, giving 66 members a lean; it is evidence in the dossier, not the member's score, which still needs a dated action and a judgement. Statements and press releases are the next layer; the file-by-file schema is in `data/congress/README.md`.
+The explorer tracks 352 measures, four House floor votes and the Energy and Commerce markup of H.R. 10152. Search by title or number, or link straight to [a bill’s member records](politicians.html?bill=HR11301#members). The 145 reviewed measures support a separate bill average for 171 members. Only measures with a nonzero score count. Sponsorship carries weight 1, active cosponsorship 0.45 and a recorded yea or nay 0.6. A member needs a total weight of at least 1 to show an average.
+
+Funding data covers 2026-cycle FEC filings through 29 November 2026. The explorer separates employees’ personal gifts, AnthroPAC, AI-policy PAC contributions and independent spending. Money is background information. It never determines a score.
 
 ## Deploying to GitHub Pages
 
@@ -107,14 +115,14 @@ This is the host the site is built for. GitHub Pages serves static files from th
 
 - `index.html` and `politicians.html` load CSS and JS with relative paths. The data is a plain script (`assets/js/data.js`, `assets/js/congress-data.js`), not something the page `fetch`es. It works from `file://` and from a Pages URL.
 - Images are local copies. Nothing on the page depends on a CDN or a live third-party host. Source links are ordinary outbound links the reader's browser follows.
-- The publishable tree, with `bulk-data/` left out, is about 23 MB. The largest file is the generated Congress script, well under GitHub's 100 MB file limit. `bulk-data/` is the multi-gigabyte FEC and bill download, it is gitignored, and it must stay that way. Pages would not want it, and the site does not read it at runtime.
+- The publishable tree, with `bulk-data/` left out, is about 26 MB. The largest file is the generated Congress script, well under GitHub's 100 MB file limit. `bulk-data/` is the multi-gigabyte FEC and bill download, it is gitignored, and it must stay that way. Pages would not want it, and the site does not read it at runtime.
 - An empty `.nojekyll` file tells Pages to serve the files as they are.
 
 The public site is [https://cube-oakley.github.io/the-ai-war/](https://cube-oakley.github.io/the-ai-war/). The repository is [Cube-Oakley/the-ai-war](https://github.com/Cube-Oakley/the-ai-war). Pages does not add a link back to the repository, so the site's Contribute page does.
 
 A contributor's path is a pull request that edits `assets/js/data.js` (and `data/congress/evidence.json` when a member of Congress changes), runs the validator, and commits the regenerated `congress-data.js` if the Congress file changed. There is no build step for the homepage. An Issue is enough when the correction is a link and a sentence.
 
-Pages bandwidth is GitHub's. A post that spreads is their CDN's problem, not an upload from the machine that holds the repo. GitHub documents a soft bandwidth allowance (historically 100 GB a month) and can throttle a site that treats Pages like a file host, but a chart of this size — a few hundred kilobytes of script, then portraits only as someone scrolls — is the kind of site Pages is for.
+Pages bandwidth is GitHub's. A post that spreads is their CDN's problem, not an upload from the machine that holds the repo. GitHub documents a soft bandwidth allowance (historically 100 GB a month) and can throttle a site that treats Pages like a file host, but a chart of this size — about 1.5 MB of scripts before compression, then portraits as someone scrolls — is the kind of site Pages is for.
 
 Hosting it at home through a Cloudflare tunnel does the opposite. Every visitor's HTML, script and portrait comes out of the home upload. The Congress page can lazy-load hundreds of portraits. A post that actually gets read would saturate a residential uplink and the site would stall. The tunnel is the option that falls over. Pages is the one that does not.
 

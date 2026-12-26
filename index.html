@@ -62,6 +62,12 @@
       fund or vote on — weighted towards the last twelve months, not old press releases.
     </p>
 
+    <details class="news" id="latest" hidden>
+      <summary>What changed <span id="news-dates"></span></summary>
+      <p class="news-key">Select a name to see the evidence. Current scores run from −100 (closed) to +100 (open), with −24 to +24 in the middle.</p>
+      <ol id="news-list"></ol>
+    </details>
+
     <div class="camp-head">
       <div class="camp camp-closed">
         <span class="camp-swatch"></span>
@@ -96,7 +102,7 @@
       <a href="why.html">Why it matters →</a>
       <a href="why.html#made">How this site was made →</a>
       <a href="contribute.html">Contribute, or read the source →</a>
-      <a href="politicians.html">Deep dive: all 539 members of Congress, seat by seat →</a>
+      <a href="politicians.html">Explore <span data-congress-count>538</span> members of Congress, seat by seat →</a>
     </p>
 
     <div class="meta-strip">
@@ -104,10 +110,11 @@
       <span class="dot" aria-hidden="true"></span>
       <span><strong id="stat-sources">—</strong> sources</span>
       <span class="dot" aria-hidden="true"></span>
-      <span title="The newest card on the chart. Each circle has its own position date, shown on the card.">evidence as of <strong id="stat-date">—</strong></span>
+      <span title="Each card has its own review date.">latest review <strong id="stat-date">—</strong></span>
       <span class="dot" aria-hidden="true"></span>
       <span class="meta-note">click any circle for the receipts</span>
     </div>
+
   </section>
 
   <nav class="filters" aria-label="Filter the chart">
@@ -121,6 +128,7 @@
     </div>
     <div class="chip-group camp-filter" role="group" aria-label="Camp">
       <button class="chip" data-camp="closed" type="button"><span class="swatch closed"></span>Closed camp</button>
+      <button class="chip" data-camp="mixed" type="button"><span class="swatch mixed"></span>Mixed</button>
       <button class="chip" data-camp="open" type="button"><span class="swatch open"></span>Open camp</button>
     </div>
     <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
@@ -154,7 +162,7 @@
 </footer>
 
 <!-- Detail panel -->
-<aside class="panel" id="panel" aria-label="Entry details" aria-hidden="true">
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Entry details" aria-hidden="true" inert>
   <div class="panel-inner" id="panel-inner"></div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
@@ -168,9 +176,10 @@
   <div class="sheet-body">
     <h3>How this site was made</h3>
     <p>
-      The cards were researched and drafted with two models: <strong>DeepSeek V4.1 Flash</strong>, run locally, and
-      <strong>Grok 4.7</strong>. They read public records and helped write the cards. The number itself is a judgment
-      under the rubric on this page. The sources sit on the card so anyone can read the same record and disagree.
+      The original research and drafts used <strong>DeepSeek V4.1 Flash</strong>, run locally, and
+      <strong>Grok 4.7</strong>. <strong>Codex</strong> researched and drafted the 26 December 2026 update.
+      The scores are editorial judgments under the rubric below. Each card links to the evidence so you can
+      check the reasoning yourself.
     </p>
     <p>
       Those records are public. Model releases and licenses, company posts, posts on X, bills, votes, hearing records,
@@ -183,7 +192,7 @@
       <strong>Left (negative)</strong> means AI is concentrated: weights stay private, access is metered through an API or
       subscription, and release is gated by the builder. <strong>Right (positive)</strong> means AI is distributed:
       the weights ship, licenses allow reuse, and outsiders can inspect, modify or self-host the model.
-      Zero is genuinely mixed — usually a company that keeps its frontier closed but ships a smaller open line.
+      Scores from −24 to +24 reflect a mixed record.
     </p>
     <p>
       <strong>One axis, not two.</strong> A call to “stop” or “slow” frontier AI is scored as closed when it keeps
@@ -223,19 +232,17 @@
 
     <h3>Who is on the front page</h3>
     <p>
-      The politician lane on the front page is the household names. Everyone else with a score lives on the
-      <a href="politicians-scored.html">full politician chart</a>, and front-page search still finds them.
-      A politician card sets <code>featured: true</code> or <code>featured: false</code>. The Congress page
-      is a third thing: all 539 seats, scored or not.
+      The front page initially shows a selection of politicians. Searching or filtering includes everyone
+      with a score, as does the <a href="politicians-scored.html">full politician chart</a>.
+      The <a href="politicians.html">Congress page</a> covers all <span data-congress-count>538</span>
+      sitting members, including those still awaiting a review.
     </p>
 
     <h3>Dates</h3>
     <p>
-      Two clocks, on purpose. The date in the header is the newest time any card was judged. Each card has its own
-      <em>position as of</em> date: the day that entry's score and writeup were last edited. Action dates are a third thing.
-      They are when the event happened. A contributor who changes a card sets that card's <code>updated</code> field to the
-      day they judged it, and moves the dataset date forward only if theirs is newer. Cards they did not reopen keep the old
-      date, so a reader can see which placements are fresh.
+      The latest review date belongs to the most recently reviewed profile. Each card also shows its own review
+      date and the dates of individual actions. Where a score changed in the December update, the card shows
+      the earlier assessment. A change may reflect new evidence about a long-held view or a new position.
     </p>
 
     <h3>Money</h3>
@@ -263,9 +270,17 @@
     <button class="icon-btn" data-close-sheet="credits" type="button" aria-label="Close">&times;</button>
   </div>
   <div class="sheet-body">
-    <p>Portraits and logos are local copies of Wikimedia Commons / Wikipedia thumbnails, fetched once by
-      <code>tools/fetch-avatars.mjs</code> so the site needs no external image host. Logos remain trademarks of their owners;
-      portraits remain under their original Commons licences. Organizations with no free image use a generated monogram.</p>
+    <p>Images are stored locally and displayed in round frames. Congressional portraits come from
+      <a href="https://www.congress.gov/members">Congress.gov</a> and Wikipedia. Other photos and logos come from
+      Wikimedia Commons and Wikipedia. Logos remain trademarks of their owners. Initials stand in for missing photos.</p>
+    <ul class="credits-list">
+      <li id="credit-clement-delangue"><a href="https://commons.wikimedia.org/wiki/File:Cl%C3%A9ment_Delangue_on_SiliconANGLE_theCUBE.jpg">Clément Delangue</a> · <a href="https://www.youtube.com/watch?v=PlqClqlsf-U">SiliconANGLE theCUBE</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+      <li id="credit-aidan-gomez"><a href="https://commons.wikimedia.org/wiki/File:Aidan_Gomez_at_%22ALL_IN%22_2025_06.jpg">Aidan Gomez</a> · Gabriel Hutchinson · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li id="credit-jeff-dean"><a href="https://commons.wikimedia.org/wiki/File:Jeff_Dean_in_2025_x.jpg">Jeff Dean</a> · Christopher P. Michel (Cmichel67) · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li id="credit-andrew-ng"><a href="https://commons.wikimedia.org/wiki/File:Andrew_Ng_at_TechCrunch_Disrupt_SF_2017.jpg">Andrew Ng</a> · Steve Jennings for TechCrunch · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+      <li id="credit-tencent"><a href="https://commons.wikimedia.org/wiki/File:Tencent_logo_2017.svg">Tencent logo</a> · Tencent</li>
+      <li id="credit-reflection"><a href="https://commons.wikimedia.org/wiki/File:Reflection_AI_logo.svg">Reflection AI logo</a> · Reflection AI</li>
+    </ul>
     <ul id="credits-list" class="credits-list"></ul>
   </div>
 </dialog>

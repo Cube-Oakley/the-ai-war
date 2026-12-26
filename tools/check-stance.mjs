@@ -26,7 +26,10 @@ for (const [id, entry] of Object.entries(stance.bills)) {
   if (entry.leaning === 'open' && entry.score <= 0) problems.push(`${id}: open but score ${entry.score}`);
   if (!entry.why) problems.push(`${id}: no reason given`);
   if (entry.quote) {
-    const matches = files.filter((f) => f.startsWith(`BILLS-119${id.toLowerCase()}`));
+    // A numeric prefix is ambiguous (e.g. S14 and S146). Require the
+    // version suffix to start immediately after this measure's number.
+    const prefix = `BILLS-119${id.toLowerCase()}`;
+    const matches = files.filter(f => f.startsWith(prefix) && /^[a-z]/.test(f.slice(prefix.length)));
     if (!matches.length) { problems.push(`${id}: no text on disk to check the quote against`); continue; }
     let found = false;
     for (const f of matches) {

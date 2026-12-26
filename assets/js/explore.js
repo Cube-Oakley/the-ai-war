@@ -7,9 +7,14 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD');
+  const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
   const byId = new Map(DATA.members.map((m) => [m.bioguide, m]));
   const state = { q: '', chamber: 'all', party: 'all', record: 'all', sort: 'record' };
+  const measures = Object.values(DATA.aiBills.bills);
+  const votesByKey = new Map(DATA.aiBills.votes.map(v => [v.key, v]));
+  const search = $('#member-search');
+  const initialBill = new URLSearchParams(location.search).get('bill');
+  if (measures.some(bill => bill.id === initialBill)) search.value = state.q = initialBill;
 
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const fmtDate = (iso) => {
@@ -20,14 +25,11 @@
     const month = MONTHS[Number(mo) - 1] || mo;
     return d ? `${month} ${Number(d)}, ${y}` : `${month} ${y}`;
   };
-  const fmtMoney = (n) => {
-    if (!n) return '—';
-    if (n >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
-    if (n >= 1e3) return `$${Math.round(n / 1e3)}k`;
-    return `$${Math.round(n)}`;
-  };
+  const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 });
+  const fmtMoney = n => n ? dollars.format(n) : '—';
   const initials = (m) => `${(m.first || '')[0] || ''}${(m.last || '')[0] || ''}`.toUpperCase();
-  const scoreLabel = (s) => s <= -75 ? 'closed by conviction' : s <= -25 ? 'leans closed' : s < 25 ? 'mixed / undecided' : s < 75 ? 'leans open' : 'open by conviction';
+  const scoreLabel = (s) => s <= -75 ? 'closed by conviction' : s <= -25 ? 'leans closed' : s < 25 ? 'mixed' : s < 75 ? 'leans open' : 'open by conviction';
+  const scoreClass = (s) => s === null ? 'is-none' : s <= -25 ? 'closed' : s >= 25 ? 'open' : 'mixed';
   const partyLetter = (p) => p === 'Democrat' ? 'D' : p === 'Republican' ? 'R' : p === 'Independent' ? 'I' : '?';
   const displayName = (m) => m.knownAs || m.name;
   const seat = (m) => m.chamber === 'Senate' ? `Senate · ${m.state}` : `House · ${m.state}${m.district ? '-' + m.district : ''}${m.delegate ? ' · delegate' : ''}`;
@@ -39,24 +41,37 @@
 
   function renderStats() {
     const c = DATA.counts;
+    $('#senate-count').textContent = c.senate;
+    $('#house-count').textContent = c.house;
     $('#explore-stats').innerHTML = [
       `<span class="stat-pill"><b>${c.total}</b> members</span>`,
       `<span class="stat-pill"><b>${c.senate}</b> Senate · <b>${c.house}</b> House</span>`,
       `<span class="stat-pill"><b>${c.scored}</b> scored from evidence</span>`,
-      `<span class="stat-pill"><b>${c.noRecord}</b> no public AI record</span>`,
+      `<span class="stat-pill"><b>${c.ungraded}</b> ungraded</span>`,
       `<span class="stat-pill is-accent"><b>${c.withAnthropicMoney}</b> with Anthropic-linked money</span>`,
       `<span class="stat-pill is-accent"><b>${c.withOpenAIMoney}</b> with OpenAI-linked money</span>`,
       `<span class="stat-pill is-accent"><b>${c.withAiPacMoney}</b> with AI-policy PAC money</span>`,
       `<span class="stat-pill"><b>${c.withAiBillSponsored}</b> sponsored an AI bill</span>`,
-      `<span class="stat-pill is-accent"><b>${c.withBillLeanClosed}</b> bills point closed · <b>${c.withBillLeanOpen}</b> open</span>`,
+      `<span class="stat-pill is-accent"><b>${c.withBillLean}</b> with a bill score</span>`,
     ].join('');
+  }
+
+  function voteLink(v) {
+    const committee = v.key === 'house-ec-2026-6';
+    const url = committee
+      ? 'https://docs.house.gov/meetings/IF/IF00/20260916/119573/CRPT-119-IF00-Vote006-20260916.pdf'
+      : /^house-\d{4}-\d+$/.test(v.key)
+        ? `https://clerk.house.gov/Votes/${v.date.slice(0, 4)}${v.roll}` : '';
+    const label = `${committee ? 'Committee' : esc(v.chamber)} roll call ${esc(v.roll)}`;
+    return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : label;
   }
 
   function aiBillCard() {
     const b = DATA.aiBills;
+    const c = DATA.counts;
     if (!b) return '';
-    const short = (id) => `${esc(id)}`;
-    const votes = (b.votes || []).map((v) => `<tr><td>${esc(v.date)}<br /><span class="snap-dim">${esc(v.bill)}</span></td><td>${v.yea}–${v.nay}<br /><span class="snap-dim">${esc(v.result)}</span></td></tr>`).join('');
+    const votes = b.votes.map(v => `<tr><td><a href="?bill=${esc(v.bill)}#members">${esc(v.bill)}</a> · ${fmtDate(v.date)}<br />${voteLink(v)}</td>
+      <td>${v.yea}–${v.nay}<br /><span class="snap-dim">${v.notVoting} did not vote</span></td></tr>`).join('');
     return `
         <div class="snap-card" id="snap-ai-bills">
           <h3>AI bills &amp; votes <span>119th Congress · CRS Bill Status</span></h3>
@@ -65,12 +80,13 @@
           <dl class="snap-facts">
             <div><dt>Members sponsoring one</dt><dd>${DATA.counts.withAiBillSponsored}</dd></div>
             <div><dt>Members cosponsoring one</dt><dd>${DATA.counts.withAiBillCosponsored}</dd></div>
-            <div><dt>Sponsor/cosponsor links</dt><dd>${b.cosponsorLinks}</dd></div>
-            <div><dt>Recorded votes</dt><dd>${b.votes.length}</dd></div>
+            <div><dt>Cosponsorships</dt><dd>${b.cosponsorLinks}</dd></div>
+            <div><dt>Bills reviewed for access</dt><dd>${b.graded}</dd></div>
+            <div><dt>Floor votes</dt><dd>${b.withVotes}</dd></div>
           </dl>
-          <p class="snap-note">A measure counts as AI when one of its own titles or subjects says so; titles that only cover a portion of an omnibus are ignored. ${b.withVotes} have a floor roll call. The table also includes a committee markup the clerk's floor files do not carry:</p>
+          <p class="snap-note">We used CRS titles and subjects, plus a review of section 6 of S. 6088 on AI models. The table includes floor votes and the Energy and Commerce Committee vote on H.R. 10152.</p>
           <table class="snap-table"><thead><tr><th>Vote</th><th>Tally</th></tr></thead><tbody>${votes}</tbody></table>
-          <p class="snap-note">Vote tallies are counted from each chamber's own roll-call file and checked against the totals it publishes. Sponsorship is not a position on open vs closed access — it says what a member is working on.</p>
+          <p class="snap-note">Bill scores across members fall into three bands. ${c.withBillLeanClosed} lean closed, ${c.withBillLeanMixed} are mixed and ${c.withBillLeanOpen} lean open. Updated ${fmtDate(b.generated)}.</p>
         </div>`;
   }
 
@@ -130,7 +146,32 @@
         Money is context, not a verdict.</p>`;
   }
 
-  function filtered() {
+  function voteLabel(position) {
+    return position === 'Not Voting' ? 'Did not vote' : position;
+  }
+
+  // Match bill numbers exactly. A search for S. 608 should not match S. 6088.
+  function billMatches(q) {
+    const matches = new Map();
+    if (!q) return matches;
+    const number = q.replace(/[.\s]/g, '').toUpperCase();
+    const ids = new Set(measures.filter(bill => bill.id === number ||
+      (q.length >= 3 && norm(bill.title).includes(q))).map(bill => bill.id));
+    if (!ids.size) return matches;
+    for (const { bioguide, record } of DATA.members) {
+      const hits = [];
+      const add = (id, label) => {
+        if (ids.has(id)) hits.push(`${id} · ${label}`);
+      };
+      for (const { bill } of record.sponsored) add(bill, 'Sponsor');
+      for (const { bill } of record.cosponsorships) add(bill, 'Cosponsor');
+      for (const { key, position } of record.votes) add(votesByKey.get(key).bill, voteLabel(position));
+      if (hits.length) matches.set(bioguide, hits.slice(0, 2).join(' / ') + (hits.length > 2 ? ' …' : ''));
+    }
+    return matches;
+  }
+
+  function filtered(matches) {
     const q = norm(state.q.trim());
     let rows = DATA.members.filter((m) => {
       if (state.chamber !== 'all' && m.chamber !== state.chamber) return false;
@@ -139,8 +180,8 @@
       if (state.record === 'none' && m.score !== null) return false;
       if (state.record === 'bill-lean' && !m.record?.lean) return false;
       if (!q) return true;
-      const hay = norm([displayName(m), m.name, m.state, m.party, m.chamber, m.district, m.first, m.last].join(' '));
-      return hay.includes(q);
+      const hay = norm([displayName(m), m.name, seat(m), m.party, m.first, m.last].join(' '));
+      return hay.includes(q) || matches.has(m.bioguide);
     });
     const byName = (a, b) => a.last.localeCompare(b.last) || a.first.localeCompare(b.first);
     if (state.sort === 'name') rows.sort(byName);
@@ -156,11 +197,16 @@
     return rows;
   }
 
-  function rowHtml(m) {
+  function rowHtml(m, match) {
     const score = m.score;
-    const scoreCls = score === null ? 'is-none' : score < 0 ? 'closed' : score > 0 ? 'open' : 'mixed';
+    const showAverage = state.sort === 'bill-lean' || state.record === 'bill-lean';
+    const billScore = m.record.lean?.score;
+    const average = showAverage && billScore != null
+      ? `Bill score ${billScore > 0 ? '+' : ''}${billScore}` : '';
+    const extra = [match, average].filter(Boolean).join(' · ');
+    const scoreCls = scoreClass(score);
     const scoreInner = score === null
-      ? `<span class="score-pill is-none">—</span><span class="score-label">no record yet</span>`
+      ? `<span class="score-pill is-none">—</span><span class="score-label">ungraded</span>`
       : `<span class="score-pill ${scoreCls}"><b>${score}</b></span><span class="score-label">${scoreLabel(score)}</span>`;
     const f = m.funding;
     const people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
@@ -174,8 +220,11 @@
     const money = anthropicBits || openaiBits
       ? `${anthropicBits ? `<span class="money-line"><span class="ml-src">Anthropic</span>${anthropicBits}</span>` : ''}${openaiBits}`
       : `<span class="none">—</span>`;
-    return `<button class="member-row${score === null ? ' is-unscored' : ''}" type="button" data-id="${esc(m.bioguide)}" aria-label="${esc(m.name)}, ${esc(seat(m))}. ${score === null ? 'No public AI record yet.' : 'AI stance ' + score + ', ' + scoreLabel(score) + '.'} Open details.">
-      <span class="m-person">${avatar(m, 'm-avatar')}<span><span class="m-name">${esc(displayName(m))}</span><span class="m-sub">${esc(seat(m))}${m.record && m.record.sponsored.length ? ` · ${m.record.sponsored.length} AI ${m.record.sponsored.length === 1 ? 'bill' : 'bills'} sponsored` : ''}</span></span></span>
+    return `<button class="member-row${score === null ? ' is-unscored' : ''}" type="button" data-id="${esc(m.bioguide)}" aria-label="${esc(m.name)}, ${esc(seat(m))}. ${esc(extra)} ${score === null ? 'Personal score pending.' : 'AI stance ' + score + ', ' + scoreLabel(score) + '.'} Open details.">
+      <span class="m-person">${avatar(m, 'm-avatar')}<span><span class="m-name">${esc(displayName(m))}</span>
+        <span class="m-sub">${esc(seat(m))}${m.record.sponsored.length ? ` · ${m.record.sponsored.length} AI ${m.record.sponsored.length === 1 ? 'bill' : 'bills'} sponsored` : ''}</span>
+        ${extra ? `<span class="m-sub m-bill">${esc(extra)}</span>` : ''}
+      </span></span>
       <span class="m-party"><span class="party-badge ${partyLetter(m.party)}">${partyLetter(m.party)}</span></span>
       <span class="m-money">${money}</span>
       <span class="m-score">${scoreInner}</span>
@@ -184,62 +233,81 @@
   }
 
   function render() {
-    const rows = filtered();
-    $('#member-list').innerHTML = rows.map(rowHtml).join('');
+    const matches = billMatches(norm(state.q.trim()));
+    const rows = filtered(matches);
+    $('#member-list').innerHTML = rows.map(m => rowHtml(m, matches.get(m.bioguide))).join('');
     $('#member-empty').hidden = rows.length !== 0;
     $('#result-count').innerHTML = `<b>${rows.length}</b> of ${DATA.members.length} members`;
     $('#member-clear').hidden = !state.q;
   }
 
-  // Sponsored/cosponsored AI bills, how each one cuts on the access axis, and the
-  // recorded votes on AI bills.
+
+  // Bill scores are separate from the personal assessment at the top of the panel.
+  const billTypes = {
+    HR: 'house-bill', S: 'senate-bill', HRES: 'house-resolution', SRES: 'senate-resolution',
+    HJRES: 'house-joint-resolution', SJRES: 'senate-joint-resolution',
+    HCONRES: 'house-concurrent-resolution', SCONRES: 'senate-concurrent-resolution',
+  };
   function recordBlock(m) {
     const b = DATA.aiBills;
     const r = m.record;
     if (!b || !r) return '';
-    const stances = b.stance || {};
-    const billOf = (id) => b.bills[id] || { id, title: id };
-    const chip = (id) => {
-      const s = stances[id];
-      if (!s || s.leaning === 'none') return '';
-      return ` <span class="stance ${s.leaning}">${s.leaning} ${s.score > 0 ? '+' : ''}${s.score}</span>`;
-    };
-    const sponsored = r.sponsored.slice()
-      .sort((a, b2) => String(billOf(b2.bill).introduced).localeCompare(String(billOf(a.bill).introduced)))
-      .map((r2) => {
-        const bill = billOf(r2.bill);
-        const outcome = bill.latestAction && /passed|became law|agreed to/i.test(bill.latestAction) ? bill.latestAction : '';
-        return `<li class="mp-action"><span class="mp-date">${esc(bill.introduced || r2.date)}</span><b>${esc(bill.id)}</b>${chip(bill.id)}<span>${esc(bill.title)}${outcome ? ` <span class="src">${esc(outcome)}</span>` : ''}</span></li>`;
-      }).join('');
-    const votes = r.votes
-      .map((v) => ({ position: v.position, vote: b.votes.find((x) => x.key === v.key) }))
-      .filter((x) => x.vote)
-      .sort((a, b2) => String(b2.vote.date).localeCompare(String(a.vote.date)))
-      .map(({ position, vote: v }) => {
-        const bill = billOf(v.bill);
-        return `<li class="mp-action"><span class="mp-date">${esc(v.date)}</span><b>${esc(bill.id)}</b>${chip(bill.id)}<span>${esc(v.question)} — voted <b>${esc(position)}</b>, ${v.yea}–${v.nay} (${esc(String(v.result).toLowerCase())})</span></li>`;
-      }).join('');
-    const count = r.cosponsored;
+    function billLine(id, date, role, note = '') {
+      const bill = b.bills[id];
+      const grade = b.stance[id];
+      const url = `https://www.congress.gov/bill/119th-congress/${billTypes[bill.type]}/${bill.number}`;
+      const badge = grade && grade.leaning !== 'none'
+        ? `<span class="stance ${esc(grade.leaning)}">${esc(grade.leaning)} ${grade.score > 0 ? '+' : ''}${grade.score}</span>`
+        : '';
+      const why = grade?.why ? `<details class="bill-why"><summary>Why this bill scored ${grade.score > 0 ? '+' : ''}${grade.score}</summary>
+        <p>${esc(grade.why)}</p><a href="?bill=${esc(id)}#members">See all member records for ${esc(id)}</a></details>` : '';
+      return `<li class="mp-action">
+        <span class="mp-date">${esc(role)} · ${fmtDate(date)}</span>
+        <b><a href="${esc(url)}" target="_blank" rel="noopener">${esc(id)}</a>${badge}</b>
+        <span>${esc(bill.title)}</span>${note}${why}
+      </li>`;
+    }
+    const recentFirst = (a, b) => b.date.localeCompare(a.date);
+    const sponsored = r.sponsored.slice().sort(recentFirst).map(({ bill, date }) => {
+      const outcome = b.bills[bill].latestAction;
+      return billLine(bill, date, 'Sponsored', outcome ? `<span class="src">${esc(outcome)}</span>` : '');
+    }).join('');
+    const cosponsored = r.cosponsorships.slice().sort(recentFirst).map(({ bill, date }) =>
+      billLine(bill, date, 'Cosponsored')).join('');
+    const votes = r.votes.map(({ key, position }) => ({
+      ...votesByKey.get(key), position,
+    })).sort(recentFirst).map(v => {
+      const position = voteLabel(v.position);
+      const label = v.key === 'house-ec-2026-6' ? 'Committee vote' : 'Floor vote';
+      return billLine(v.bill, v.date, label, `<span class="vote-result">${esc(position)} · ${esc(v.result)} ${v.yea}–${v.nay}</span>
+        <span class="src">${esc(v.question)} · ${voteLink(v)}</span>`);
+    }).join('');
     const lean = r.lean;
+    const count = new Set(lean?.bills.map(item => item.bill)).size;
     const leanLine = lean
-      ? `<p class="mp-lean">Their graded bills point <b>${lean.score > 0 ? '+' : ''}${lean.score}</b> (${esc(scoreLabel(lean.score))}), from ${lean.bills.length} bill${lean.bills.length === 1 ? '' : 's'} they sponsored, cosponsored or voted on.</p>`
+      ? `<p class="mp-lean">Bill score <b>${lean.score > 0 ? '+' : ''}${lean.score}</b> (${scoreLabel(lean.score)}) from ${count} graded ${count === 1 ? 'measure' : 'measures'}. It reflects sponsorships, cosponsorships and recorded votes.</p>`
       : '';
-    const lines = [
-      sponsored ? `<ul class="mp-actions">${sponsored}</ul>` : `<p>No AI bill introduced in the 119th with ${esc(displayName(m))} as sponsor.</p>`,
-      count ? `<p>${count} AI ${count === 1 ? 'measure' : 'measures'} cosponsored.</p>` : `<p>No AI measure cosponsored.</p>`,
-      votes ? `<ul class="mp-actions">${votes}</ul>` : `<p>No recorded vote on an AI measure.</p>`,
-    ].join('');
-    return `<div class="mp-section"><h3>AI bills and votes</h3>${leanLine}${lines}<div class="src">${b.graded} of the ${Object.keys(b.bills).length} measures are graded on the access axis (${b.gradedClosed} closed, ${b.gradedOpen} open); the rest say nothing about who may run a model. Bills from the CRS Bill Status files (govinfo bulk, 6 Dec 2026). The H.R. 10152 line, when it appears, is the 16 September 2026 Energy and Commerce markup: a party-line committee vote, not a floor roll call, and not that member's score. Sponsorship is not a stance on open vs closed access.</div></div>`;
+    return `<div class="mp-section mp-record"><h3>AI bills and votes</h3>${leanLine}
+      ${sponsored ? `<ul class="mp-actions">${sponsored}</ul>` : '<p>No sponsored AI measures in this collection.</p>'}
+      ${cosponsored ? `<details class="cosponsored"><summary>${r.cosponsored} cosponsored ${r.cosponsored === 1 ? 'measure' : 'measures'}</summary><ul class="mp-actions">${cosponsored}</ul></details>` : '<p>No cosponsored measures in this collection.</p>'}
+      ${votes ? `<ul class="mp-actions">${votes}</ul>` : '<p>No individual roll call on file for these measures.</p>'}
+      <p class="fineprint">We reviewed ${b.graded} of ${Object.keys(b.bills).length} measures for their effect on access.
+        <a href="${esc(b.source)}" target="_blank" rel="noopener">CRS Bill Status</a> updated ${fmtDate(b.generated)}.
+        A bill score alone cannot establish a personal position.</p>
+    </div>`;
   }
 
   function panelHtml(m) {
     const f = m.funding;
     const score = m.score;
-    const scoreCls = score === null ? 'is-none' : score < 0 ? 'closed' : score > 0 ? 'open' : 'mixed';
+    const scoreCls = scoreClass(score);
     const billLean = m.record?.lean;
     const scoreBlock = score === null
-      ? `<div class="mp-score"><span class="score-pill is-none">—</span><div class="score-why"><b>Ungraded, not centrist.</b>${billLean ? `<br />Their AI bills point <b>${billLean.score > 0 ? '+' : ''}${billLean.score}</b> — ${esc(scoreLabel(billLean.score))}.` : ''}<br />No statement or vote has been graded yet. Money alone is not a position.</div></div>`
-      : `<div class="mp-score"><span class="score-pill ${scoreCls}"><b>${score}</b></span><div class="score-why">${esc(scoreLabel(score))}${m.confidence ? ` · ${esc(m.confidence)} confidence` : ''}</div></div>`;
+      ? `<div class="mp-score"><span class="score-pill is-none">—</span><div class="score-why"><b>Personal score pending</b>${billLean ? `<br />Bill score <b>${billLean.score > 0 ? '+' : ''}${billLean.score}</b> — ${esc(scoreLabel(billLean.score))}.` : ''}<br />A personal assessment needs its own review of dated evidence.</div></div>`
+      : `<div class="mp-score"><span class="score-pill ${scoreCls}"><b>${score}</b></span>
+          <div class="score-why">${esc(scoreLabel(score))}${m.confidence ? ` · ${esc(m.confidence)} confidence` : ''}
+            ${m.previous ? `<br />Previous score <b>${m.previous.stance > 0 ? '+' : ''}${m.previous.stance}</b> on ${fmtDate(m.previous.updated)}` : ''}
+          </div></div>`;
 
     const actions = (m.actions || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
     const actionHtml = actions.map((a) => {
@@ -260,6 +328,7 @@
     ].join('');
 
     const links = [
+      m.profileId ? `<a href="index.html#${esc(m.profileId)}">View on the chart</a>` : '',
       m.officialUrl ? `<a href="${esc(m.officialUrl)}" target="_blank" rel="noopener">Official site</a>` : '',
       m.wikipedia ? `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(m.wikipedia)}" target="_blank" rel="noopener">Wikipedia</a>` : '',
       m.govtrack ? `<a href="https://www.govtrack.us/congress/members/${encodeURIComponent((m.wikipedia || m.name).replace(/ /g, '_'))}/${m.govtrack}" target="_blank" rel="noopener">GovTrack</a>` : '',
@@ -270,13 +339,13 @@
       <div class="mp-identity">${avatar(m, 'mp-avatar')}<div><h2 class="mp-name" id="member-panel-title">${esc(displayName(m))}</h2><div class="mp-role">${esc(seat(m))} · ${esc(m.party)}</div></div></div>
       ${scoreBlock}
       ${m.summary ? `<div class="mp-section"><h3>Why this placement</h3><p>${esc(m.summary)}</p></div>` : ''}
-      ${actions ? `<div class="mp-section"><h3>What they've done</h3><ul class="mp-actions">${actionHtml}</ul></div>` : ''}
+      ${actions.length ? `<div class="mp-section"><h3>What they've done</h3><ul class="mp-actions">${actionHtml}</ul></div>` : ''}
       ${reasons ? `<div class="mp-section"><h3>Reasoning</h3>${reasons}</div>` : ''}
       ${recordBlock(m)}
       <div class="mp-section"><h3>Money</h3><div class="mp-funding">${fundingRows}<div class="src">FEC-derived, 2026 cycle through 29 Nov 2026. Employee gifts are people's own money, not company donations; PAC money is the committee's own money and is listed by PAC.</div></div></div>
       ${m.caution ? `<p class="mp-caution">${esc(m.caution)}</p>` : ''}
       ${m.lastChecked ? `<p class="fineprint">Position as of ${esc(fmtDate(m.lastChecked))}. That is the day this score was last judged, not the date of the newest action.</p>` : ''}
-      ${score === null ? `<div class="mp-unscored"><b>Research queue.</b> This member has no public AI action in the dataset yet. Add a dated statement, bill, vote or filing to grade them. <div class="mp-links">${links}</div></div>` : `<div class="mp-links">${links}</div>`}
+      <div class="mp-links">${links}</div>
       <div class="mp-section"><h3>Funding source</h3><p class="fineprint">Employer gifts, AnthroPAC and AI-policy PAC money from the FEC <a href="https://www.fec.gov/data/browse-data/?tab=bulk-data" target="_blank" rel="noopener">2026-cycle bulk files</a> · roster from <a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">unitedstates/congress-legislators</a>.</p></div>
     `;
   }
@@ -285,15 +354,19 @@
   function openPanel(id) {
     const m = byId.get(id);
     if (!m) return;
-    lastFocused = document.activeElement;
     const panel = $('#member-panel');
+    if (!panel.classList.contains('is-open')) lastFocused = document.activeElement;
     panel.innerHTML = panelHtml(m);
+    panel.inert = false;
+    panel.scrollTop = 0;
     panel.classList.add('is-open');
     panel.setAttribute('aria-hidden', 'false');
     $('#member-scrim').hidden = false;
+    $('.explore-bar').inert = true;
+    $('main').inert = true;
     document.body.style.overflow = 'hidden';
-    history.replaceState(null, '', '#' + id);
-    $('#mp-close').focus();
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    $('#mp-close').focus({ preventScroll: true });
     $('#mp-close').addEventListener('click', closePanel);
   }
 
@@ -301,11 +374,14 @@
     const panel = $('#member-panel');
     if (!panel.classList.contains('is-open')) return;
     panel.classList.remove('is-open');
-    panel.setAttribute('aria-hidden', 'true');
+    panel.inert = true;
     $('#member-scrim').hidden = true;
+    $('.explore-bar').inert = false;
+    $('main').inert = false;
     document.body.style.overflow = '';
-    history.replaceState(null, '', location.pathname + location.search);
-    if (lastFocused) lastFocused.focus();
+    if (byId.has(location.hash.slice(1))) history.replaceState(null, '', location.pathname + location.search);
+    lastFocused?.focus({ preventScroll: true });
+    panel.setAttribute('aria-hidden', 'true');
   }
 
   renderStats();
@@ -317,16 +393,41 @@
     if (row) openPanel(row.dataset.id);
   });
 
-  const search = $('#member-search');
   let searchTimer;
+  function updateSearch() {
+    state.q = search.value;
+    const url = new URL(location.href);
+    const id = state.q.replace(/[.\s]/g, '').toUpperCase();
+    if (measures.some(bill => bill.id === id)) url.searchParams.set('bill', id);
+    else url.searchParams.delete('bill');
+    if (url.href !== location.href) history.replaceState(null, '', url);
+    render();
+  }
   search.addEventListener('input', () => {
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => { state.q = search.value; render(); }, 80);
+    searchTimer = setTimeout(updateSearch, 80);
   });
   search.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { search.value = ''; state.q = ''; render(); search.blur(); }
+    if (e.key === 'Escape') { search.value = ''; updateSearch(); search.blur(); }
   });
-  $('#member-clear').addEventListener('click', () => { search.value = ''; state.q = ''; render(); search.focus(); });
+  $('#member-clear').addEventListener('click', () => { search.value = ''; updateSearch(); search.focus(); });
+  // A link to the current measure can change only the hash, leaving an open
+  // dossier on top of the results. Handle all in-page bill links consistently.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="?bill="]');
+    if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    clearTimeout(searchTimer);
+    closePanel();
+    for (const key of ['chamber', 'party', 'record']) {
+      state[key] = 'all';
+      $(`#${key}-filter`).value = 'all';
+    }
+    search.value = new URL(link.href).searchParams.get('bill');
+    updateSearch();
+    $('#members').scrollIntoView({ block: 'start' });
+    search.focus({ preventScroll: true });
+  });
   $('#chamber-filter').addEventListener('change', (e) => { state.chamber = e.target.value; render(); });
   $('#party-filter').addEventListener('change', (e) => { state.party = e.target.value; render(); });
   $('#record-filter').addEventListener('change', (e) => { state.record = e.target.value; render(); });
@@ -334,6 +435,11 @@
   $('#member-scrim').addEventListener('click', closePanel);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
 
-  const hash = location.hash.slice(1);
-  if (hash && byId.has(hash)) openPanel(hash);
+  function followMemberLink() {
+    const id = location.hash.slice(1);
+    if (byId.has(id)) openPanel(id);
+    else closePanel();
+  }
+  window.addEventListener('hashchange', followMemberLink);
+  followMemberLink();
 })();

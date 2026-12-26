@@ -77,6 +77,8 @@
 .snap-table th:last-child, .snap-table td:last-child { text-align: right; }
 .snap-table td { padding: 5px 0; border-top: 1px solid var(--line); color: var(--muted); }
 .snap-table td:last-child { font-family: var(--mono); color: var(--ink); white-space: nowrap; }
+.snap-table a, .mp-record a { color: var(--mid); text-underline-offset: 2px; }
+.snap-table td:first-child { padding-right: 8px; }
 
 .explore-controls {
   display: grid;
@@ -153,7 +155,8 @@
 .m-name { display: block; font-size: 13.5px; font-weight: 550; line-height: 1.3; color: var(--ink); }
 .is-unscored .m-name { color: var(--muted); }
 .m-sub { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--muted-2); letter-spacing: .04em; margin-top: 2px; }
-.m-sub .delegate { color: var(--mid); }
+.m-sub .delegate, .m-bill { color: var(--mid); }
+#members { scroll-margin-top: 80px; }
 
 .m-party { font-family: var(--mono); font-size: 10px; color: var(--muted); }
 .party-badge { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 2px 7px; min-width: 15px; text-align: center; }
@@ -209,7 +212,12 @@
 .member-scrim { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.5); backdrop-filter: blur(2px); }
 .member-scrim[hidden] { display: none; }
 
-.mp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.mp-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  position: sticky; top: -22px; z-index: 1;
+  padding: 10px 0; margin-top: -10px; background: #0b0e14;
+}
+.mp-head .eyebrow { margin: 0; }
 .mp-close {
   width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-strong);
   background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer;
@@ -240,6 +248,17 @@
 .mp-action b { font-size: 12px; font-weight: 550; color: var(--ink); display: block; margin-bottom: 3px; }
 .mp-action span { font-size: 11.5px; line-height: 1.55; color: var(--muted); display: block; }
 .mp-action a { color: var(--muted-2); text-decoration: underline; text-underline-offset: 2px; }
+.mp-action .src a, .mp-action b a { color: var(--mid); }
+.mp-action .stance { display: inline-block; font-size: 10px; }
+.mp-action .vote-result { color: var(--ink); margin: 4px 0; font-weight: 600; }
+.mp-record .mp-actions { margin: 10px 0 15px; }
+.mp-record details { color: var(--muted); font-size: 12px; }
+.mp-record details summary { cursor: pointer; padding: 6px 0; }
+.mp-record details summary:hover { color: var(--ink); }
+.mp-record .cosponsored { border-block: 1px solid var(--line); margin: 12px 0; padding: 5px 0; }
+.mp-record .cosponsored > summary { color: var(--mid); }
+.mp-record .bill-why p { margin-bottom: 0; padding-left: 12px; }
+.mp-record .fineprint { font-size: 11px; margin-top: 12px; }
 .mp-funding { display: grid; gap: 7px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
 .mp-funding div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
 .mp-funding b { color: var(--ink); font-weight: 650; }
@@ -259,6 +278,8 @@
 
 @media (max-width: 780px) {
   .explore-bar { height: 58px; }
+  .explore-nav { gap: 6px 12px; justify-content: flex-end; flex-wrap: wrap; }
+  .explore-nav a { font-size: 11px; padding: 0; }
   .brand-sub { display: none; }
   .explore { padding-top: 28px; }
   .explore-hero h1 { font-size: clamp(29px, 8.5vw, 44px); }

@@ -3,6 +3,7 @@
    One object per entry. Edit freely; the UI reads this at load.
    stance: -100 (closed / concentrated) … +100 (open / distributed)
    actions are newest-first; `src` indexes into the entity's sources.
+   The optional previous field records the last review before a score change.
    Each entry's `updated` is the day that score and writeup were last judged.
    The dataset `updated` is the newest of those dates. Do not refresh a card
    you did not reopen. Action dates are when the thing happened.
@@ -11,71 +12,109 @@
    turns up in front-page search. Use featured for household names only.
    ============================================================ */
 window.AI_WAR = {
-  updated: "2026-12-17",
+  updated: "2026-12-26",
+  highlights: [
+    { date: "2026-12-26", title: "Magnitude improves local model support for AMD computers", ids: ["magnitude"] },
+    { date: "2026-12-25", title: "Ant Group shows how to run Ling-3.3-flash under an MIT licence", ids: ["ant-group"] },
+    { date: "2026-12-24", title: "Tencent releases full and compressed Hy4.1 flash weights", ids: ["tencent"] },
+    { date: "2026-12-24", title: "Trump says he will sign the chip export bill", ids: ["donald-trump"] },
+    { date: "2026-12-23", title: "Altman proposes a federal agency with power to set limits on advanced AI", ids: ["sam-altman", "openai"] },
+    { date: "2026-12-23", title: "GLM-5.4 is downloadable, with a review for large commercial providers", ids: ["zhipu"] },
+    { date: "2026-12-23", title: "Semafor reports a coalition forming against US download checks", ids: ["open-intelligence-foundation", "clement-delangue", "mozilla", "josh-gottheimer", "john-moolenaar"] },
+    { date: "2026-12-23", title: "Cohere and Aleph Alpha merge around a promise of local control", ids: ["cohere", "aidan-gomez"] },
+    { date: "2026-12-23", title: "A CMU group keeps its model public but excludes Anthropic from the new licence", ids: ["chenyan-xiong"] },
+    { date: "2026-12-23", title: "Blumenthal urges four AI companies to protect whistleblowers", ids: ["richard-blumenthal"] },
+    { date: "2026-12-23", title: "Four states pursue independent checks on high-risk AI releases in court", ids: ["peter-neronha", "raul-torrez", "russell-coleman", "john-formella"] },
+    { date: "2026-12-22", title: "Kimi K3.2 Flash reaches the apps with downloads promised later", ids: ["moonshot"] },
+    { date: "2026-12-22", title: "Axios examines which work continued during Anthropic’s slowdown", ids: ["axios", "anthropic", "dario-amodei"] },
+    { date: "2026-12-22", title: "Scott Kupor backs open weights as a check on concentrated power", ids: ["scott-kupor"] },
+    { date: "2026-12-21", title: "Claude Opus 5.6 sends some research requests to an older model", ids: ["anthropic", "sam-mccandlish", "dario-amodei"] },
+    { date: "2026-12-21", title: "OpenAI offers selected partners access to GPT-Ada through Voyager", ids: ["openai", "sam-altman"] },
+    { date: "2026-12-21", title: "Reflection invites applications for Beam 2.0 Base weights", ids: ["reflection"] },
+    { date: "2026-12-21", title: "House passes chip export bill targeting unauthorised copying of private models", ids: ["brian-mast", "gregory-meeks", "bill-huizenga", "tom-cotton", "jim-banks", "andy-kim"] },
+    { date: "2026-12-21", title: "Jacob Robinson argues that publishing model weights is protected speech", ids: ["jacob-robinson", "peter-neronha", "raul-torrez"] },
+    { date: "2026-12-21", title: "Delangue challenges Warren’s call for scrutiny of the Nvidia deal", ids: ["clement-delangue", "elizabeth-warren", "hugging-face", "nvidia"] },
+    { date: "2026-12-21", title: "Mistral offers its new Voxtral audio previews through hosted services", ids: ["mistral"] },
+    { date: "2026-12-20", title: "Four senators seek antitrust review of Nvidia’s planned Hugging Face purchase", ids: ["maria-cantwell", "elizabeth-warren", "chuck-schumer", "adam-schiff", "nvidia", "hugging-face"] },
+    { date: "2026-12-20", title: "Nvidia and Musk join the debate over limits on AI research", ids: ["nvidia", "elon-musk", "jensen-huang", "clement-delangue"] },
+    { date: "2026-12-19", title: "Researchers say they cancelled Claude after Anthropic announced limits", ids: ["chenyan-xiong", "nathan-lambert"] },
+    { date: "2026-12-18", title: "Meta releases Muse Glimmer 1.5 for single-GPU computers", ids: ["meta", "mark-zuckerberg"] },
+    { date: "2026-12-18", title: "Andrew Ng explains why he joined the petition against TRACE download checks", ids: ["andrew-ng", "open-intelligence-foundation", "jeff-dean", "yann-lecun", "clement-delangue"] },
+  ],
   entities: [
 
     /* ---------------- COMPANIES ---------------- */
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26",
       id: "nvidia", name: "Nvidia", short: "Nvidia", kind: "company",
-      role: "AI chipmaker; the compute layer under every camp",
-      stance: 92, trend: "open", trendNote: "Loudest corporate voice for open weights in 2026.",
+      role: "Chipmaker and developer of open models",
+      stance: 92, trend: "open", trendNote: "Helped train Mistral 5 and publicly defended open research.",
       confidence: "strong", image: "assets/img/nvidia.jpg", mono: "NV",
-      summary: "Nvidia sells the shovels, so it wins when AI runs everywhere, not just inside three closed labs. In 2026 it became the organising force of the open-weight camp: it bankrolled the July industry letter, ships its own open Nemotron line, and its CEO publicly defends Chinese open models that Washington wants to restrict.",
+      summary: "Nvidia helps developers get hold of models they can run on their own hardware. It co-trained the latest Mistral releases and organised the industry letter for open weights. Buying Hugging Face would also give the chipmaker a say in how millions of developers discover those models.",
       actions: [
-        { date: "2026-12-01", title: "Ships Nemotron 4 as an open family", detail: "At GTC Washington, Nvidia announces Nemotron 4 (including a Super flagship for early 2027) plus open models for finance, robotics, driving and biology — weights, data and recipes on Hugging Face.", src: [0, 1] },
-        { date: "2026-09-03", title: "Agrees to buy Hugging Face for $12.93B", detail: "The pending acquisition puts the biggest open-model hub inside a chip company — a bet on distribution, but also a concentration risk for the open ecosystem.", src: [2] },
+        { date: "2026-12-20", title: "Defends open research as Claude restrictions draw criticism", detail: "Nvidia’s AI account questioned limits on AI research and shared an excerpt of Jensen Huang’s March interview about open models. The post did not name Anthropic.", src: [5, 6, 7] },
+        { date: "2026-12-20", title: "Senators question its proposed purchase of Hugging Face", detail: "Four senators asked the Justice Department to look at how control of model discovery and deployment could favour Nvidia’s chips. Huang’s announcement explicitly promised hardware choice.", src: [8, 9] },
+        { date: "2026-12-17", title: "Co-trains the models behind both Mistral 5 previews", detail: "Mistral credits Nvidia as a partner in training both base models. Developers can download the resulting Nano and Flash previews under Mistral’s licence.", src: [10, 11] },
+        { date: "2026-12-01", title: "Announces Nemotron 4 with the first release due in 2027", detail: "Nvidia said Super would be the first of the new family, followed by Ultra and Lightning. It also announced work on models for fields including finance, medicine and driving.", src: [0, 1] },
+        { date: "2026-09-03", title: "Agrees to buy Hugging Face for $12.93B", detail: "If the companies complete the deal, the chipmaker will own a major distribution channel for other labs’ weights. Huang says developers will still be able to use competing hardware.", src: [2] },
         { date: "2026-07-24", title: "Launches the 'Open Weights and American AI Leadership' letter", detail: "Jensen Huang's first-ever X post is a coalition letter telling Washington not to restrict open-weight models before risks are demonstrated. It grows from 25 to 133 signatories in three days.", src: [3] },
         { date: "2026-07-17", title: "Huang defends Chinese open models", detail: "Says American firms should 'absolutely' be free to run Chinese models: 'These Chinese models are excellent. Open-source models that are excellent should be used.'", src: [4] }
       ],
       reasons: [
-        "Its own model line (Nemotron) is released with weights, data and training recipes, not just a demo.",
-        "It put its CEO's name and first X post behind the 2026 open-weights letter.",
-        "It defends the right to run Chinese open models even while US policy debates banning them.",
-        "Open, self-hosted inference increases demand for its chips — its commercial interest and its stated position point the same way.",
-        "CUDA is a closed software stack. That is not this axis. Nvidia is scored on the open models it ships, the coalition it organised, and the fact that its GPUs are what people use to run those weights on their own machines."
+        "Its joint work with Mistral produced two new downloads in December.",
+        "Nvidia organised the open-weights letter and backed researchers who want to use AI to build other models.",
+        "Its hardware business benefits when more companies can host models themselves."
       ],
-      caution: "CUDA and the driver stack are proprietary. The score does not treat that as closed hands: the axis is who can obtain, inspect and run models, and Nvidia's hardware is what makes local open-weight inference possible.",
+      caution: "Huang says developers will still be able to choose other hardware on Hugging Face. Four senators worry about what control of the hub would let Nvidia do. Their letter asks for an investigation and makes no finding of wrongdoing.",
       sources: [
         { title: "NVIDIA Open Models Advance Frontier for Enterprises and Industries", publisher: "NVIDIA Newsroom", date: "2026-12-01", url: "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" },
         { title: "Nvidia announces Nemotron 4 open models with Huang back as CEO", publisher: "CNBC", date: "2026-12-01", url: "https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html" },
         { title: "State of Open Source AI 2026 (Nvidia–Hugging Face deal)", publisher: "Mozilla", date: "2026-09", url: "https://stateofopensource.ai/state-of-open-source-ai-v1-1.pdf" },
         { title: "Tech leaders issue letter to train Uncle Sam about value of open-weight AI", publisher: "The Register", date: "2026-07-24", url: "https://www.theregister.com/ai-and-ml/2026/07/24/tech-leaders-issue-letter-to-train-uncle-sam-about-value-of-open-weight-ai/5278533" },
-        { title: "Jensen Huang defends Chinese AI: 'Open-source models that are excellent should be used'", publisher: "TechSpot", date: "2026-07", url: "https://www.techspot.com/news/113210-nvidia-jensen-huang-defends-chinese-ai-open-source.html" }
+        { title: "Jensen Huang defends Chinese AI: 'Open-source models that are excellent should be used'", publisher: "TechSpot", date: "2026-07", url: "https://www.techspot.com/news/113210-nvidia-jensen-huang-defends-chinese-ai-open-source.html" },
+        { title: "Nvidia shares Huang’s March comments on open research", publisher: "The Next Web", date: "2026-12-20", url: "https://thenextweb.com/news/nvidia-anthropic-research-block-musk-no-claude-licence" },
+        { title: "Nvidia’s post about freedom to do research", publisher: "Nvidia AI on X", date: "2026-12-20", url: "https://x.com/NVIDIAAI/status/2134458337437864235" },
+        { title: "Nvidia, Musk and Delangue respond to Claude research controls", publisher: "Axios", date: "2026-12-20", url: "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai" },
+        { title: "Signed letter to the Justice Department on Nvidia and Hugging Face", publisher: "US Senate", date: "2026-12-20", url: "https://www.commerce.senate.gov/wp-content/uploads/2026/12/2026.12.20-Letter-to-DOJ-re-NVIDIAs-Acquisition-of-Hugging-Face.pdf" },
+        { title: "Hugging Face acquisition agreement and hardware choice", publisher: "Jensen Huang · Nvidia", date: "2026-09-03", url: "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/" },
+        { title: "Mistral 5 Nano and Flash preview releases", publisher: "Mistral AI", date: "2026-12-17", url: "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/" },
+        { title: "Mistral 5 Ecosystem Open-Weight License · clauses 2 and 3", publisher: "Mistral on Hugging Face", date: "2026-12-17", url: "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" }
       ],
       tags: ["open-weights", "nemotron", "policy", "hardware"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26",
       id: "meta", name: "Meta", short: "Meta", kind: "company",
-      role: "Muse Spark Open and Llama; the US hyperscaler that ships weights",
-      stance: 86, trend: "open", trendNote: "Closed the new frontier for a stretch in 2026, then released Muse Spark Open on 15 Oct.",
+      role: "Muse and Llama models for local use alongside hosted AI",
+      stance: 86, trend: "open", trendNote: "Glimmer 1.5 brings a permissive licence to a model built for one GPU.",
       confidence: "strong", image: "assets/img/meta.png", mono: "M",
-      summary: "Meta made downloadable weights a mainstream American strategy with Llama, then spent part of 2026 with its new frontier line, Muse Spark, closed. On 10 August Zuckerberg published a manifesto against concentrating AI and shipped Muse Glimmer, a laptop-sized Apache-2.0 model, while promising Spark weights later. On 15 October the company released Muse Spark Open: 816 billion parameters, 42 billion active, multimodal, downloadable, able to run locally. The weights are real and frontier-scale. The licence is not Apache. It is the Muse Model License, with limited commercial terms.",
+      summary: "Meta’s Muse models put different amounts of control in the hands of the user. You can run December’s Glimmer 1.5 on a suitably equipped PC under Apache 2.0. You can also download the much larger Spark Open under a more restrictive licence. Meta continues to offer a separate hosted Spark line.",
       actions: [
+        { date: "2026-12-18", title: "Releases Muse Glimmer 1.5 for a single GPU", detail: "Meta published the weights of a 30-billion-parameter model under Apache 2.0. It says a Mac or PC with one suitable consumer GPU can run the model locally, including tasks with image input.", src: [6, 7] },
         { date: "2026-10-15", title: "Releases Muse Spark Open weights", detail: "An 816B / 42B-active multimodal model with a 1M-token context, sharing the base of closed Muse Spark 1.3. Weights are downloadable and Meta says the model runs locally, including on two Apple M5 Ultra Mac Studios. The licence is the Muse Model License with limited commercial terms, not Apache 2.0.", src: [0, 1] },
         { date: "2026-08-10", title: "Manifesto against concentration, plus Muse Glimmer", detail: "Zuckerberg argues the main risk is one entity with too much control. Meta opens Muse Glimmer under Apache 2.0 and says weights for a Muse Spark version are coming. Muse Spark 1.2 itself stays closed that day.", src: [2, 3] },
         { date: "2026-07-24", title: "Signs the open-weights letter on day one", detail: "Meta is one of the 25 founding signatories, alongside Nvidia, Microsoft, Mistral, Mozilla and Hugging Face.", src: [4] },
         { date: "2024-07-23", title: "Publishes 'Open Source AI is the Path Forward'", detail: "Zuckerberg argues open weights let more people build, inspect and localise AI — the founding text of the American open camp.", src: [5] }
       ],
       reasons: [
-        "Shipped a frontier-scale downloadable model in October 2026, after a stretch in which the new flagship was API-only.",
-        "Its CEO has made anti-concentration an explicit public position, repeatedly.",
-        "A founding signatory of the 2026 open-weights letter.",
-        "The Muse Model Licence limits some commercial resale. It does not stop a person from downloading the weights, inspecting them, testing them, or running them. That release is the score. The licence is a note."
+        "Glimmer 1.5 puts a current model within reach of people with a single consumer GPU.",
+        "Meta followed through on its promise to publish a version of Spark. Its custom licence limits some commercial uses.",
+        "Zuckerberg has repeatedly linked publishing weights to preventing one company from controlling AI."
       ],
-      caution: "Muse Spark Open is open weights, not open source: training data and code are not released, and a hosted Muse Spark line stayed closed beside it. The custom licence does not block individual use.",
+      caution: "The licences vary even within Muse. The Glimmer licence does not extend to Spark Open, and neither download gives you the entire training pipeline.",
       sources: [
         { title: "Introducing Muse Spark Open", publisher: "Meta AI Research", date: "2026-10-15", url: "https://research.meta.ai/blog/muse-spark-open" },
         { title: "Muse Spark is now an open-weights model", publisher: "PyTorch", date: "2026-10-15", url: "https://pytorch.org/blog/muse-spark-open/" },
         { title: "Zuckerberg: AI's biggest risk is one entity with too much control", publisher: "Axios", date: "2026-08-10", url: "https://www.axios.com/2026/08/10/zuckerberg-ai-manifesto-meta" },
         { title: "Meta just picked a side in a big debate over the future of AI", publisher: "CNN", date: "2026-08-10", url: "https://www.cnn.com/2026/08/10/tech/meta-glimmer-mark-zuckerberg-future-of-ai" },
         { title: "Open-weights letter signatory coverage", publisher: "The Register", date: "2026-07-24", url: "https://www.theregister.com/ai-and-ml/2026/07/24/tech-leaders-issue-letter-to-train-uncle-sam-about-value-of-open-weight-ai/5278533" },
-        { title: "Zuckerberg: Open Source AI Is the Path Forward", publisher: "LWN.net", date: "2024-07-23", url: "https://lwn.net/Articles/982954/" }
+        { title: "Zuckerberg: Open Source AI Is the Path Forward", publisher: "LWN.net", date: "2024-07-23", url: "https://lwn.net/Articles/982954/" },
+        { title: "Muse Glimmer 1.5 and local inference", publisher: "Meta Research", date: "2026-12-18", url: "https://research.meta.ai/blog/muse-glimmer-1-5" },
+        { title: "Muse Glimmer 1.5 30B · model card and licence", publisher: "Meta on Hugging Face", date: "2026-12-18", url: "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" }
       ],
-      tags: ["open-weights", "muse", "llama", "manifesto"]
+      tags: ["open-weights", "muse", "glimmer", "llama", "apache-2.0"]
     },
 
     {
@@ -104,13 +143,14 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-26",
       id: "google-deepmind", name: "Google DeepMind", short: "Google", kind: "company",
       role: "Gemini (closed) + Gemma (open)",
-      stance: 54, trend: "open", trendNote: "Gemma line keeps expanding; Gemini remains proprietary.",
+      stance: 54, trend: "steady", trendNote: "Downloadable Gemma models alongside a partner-only Gemini release.",
       confidence: "strong", image: "assets/img/google-deepmind.jpg", mono: "G",
-      summary: "Google is the archetypal mixed case: its frontier Gemini models are closed and API-only, but it has kept a steady, genuinely useful open-weight line — Gemma 3, Gemma 4, MedGemma 2 and CellGemma — and it publicly joined the 2026 open-weights letter. It sits right of centre, not in the open camp's front row.",
+      summary: "Google gives researchers and developers their own copies of Gemma models, including recent ones for health and biology. Google still decides who gets to use the most specialised Gemini systems. For the new Titanium security model, even existing partners face a second round of screening.",
       actions: [
+        { date: "2026-12-16", title: "Limits Gemini Titanium to approved security partners", detail: "Google put its new cybersecurity model in Fairwind Beacon, a programme with additional vetting and security requirements. The release offers approved teams access through Google.", src: [5] },
         { date: "2026-12-01", title: "Releases CellGemma under Apache 2.0", detail: "An 8B (4.5B effective) open biological foundation model that predicts how cells respond to drugs, cytokines and CRISPR edits. Runs in ~18 GB VRAM.", src: [0, 1] },
         { date: "2026-12", title: "Releases MedGemma 2 for health AI", detail: "The next generation of its open medical model, built on Gemma 4, with native medical tool-calling and grounding.", src: [2] },
         { date: "2026-07-25", title: "Pichai backs the open-weights letter", detail: "Google's CEO publicly supports the letter, citing Gemma, and Google is added to the signatory list.", src: [3] },
@@ -121,157 +161,295 @@ window.AI_WAR = {
         "Joined the 2026 pro-open-weights letter publicly.",
         "But the flagship Gemini family remains closed, so its most capable models do not ship."
       ],
-      caution: "Gemma releases use the Gemma terms of use or Apache 2.0 depending on the model; the frontier Gemini line stays closed.",
+      caution: "The licence depends on which Gemma model you download. Google’s Fairwind rules apply to access to its hosted services.",
       sources: [
         { title: "CellGemma: predicting cell responses…", publisher: "Google", date: "2026-12-01", url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" },
         { title: "Google DeepMind releases CellGemma, an open model", publisher: "MarkTechPost", date: "2026-12-02", url: "https://www.marktechpost.com/2026/12/01/google-deepmind-cellgemma-open-model-cell-response/" },
         { title: "Introducing MedGemma 2", publisher: "Google Research", date: "2026-12", url: "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" },
         { title: "Sundar Pichai on supporting the open-weights letter", publisher: "X", date: "2026-07-25", url: "https://x.com/sundarpichai/status/2081026488158040181" },
-        { title: "Gemma 3: Google's new open model based on Gemini 2.0", publisher: "Google", date: "2025-03-12", url: "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/" }
+        { title: "Gemma 3: Google's new open model based on Gemini 2.0", publisher: "Google", date: "2025-03-12", url: "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/" },
+        { title: "Gemini Titanium and Fairwind Beacon access", publisher: "Google", date: "2026-12-16", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" }
       ],
       tags: ["open-weights", "gemma", "mixed"]
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-26",
       id: "mistral", name: "Mistral AI", short: "Mistral", kind: "company",
-      role: "European open-weight lab",
-      stance: 80, trend: "open", trendNote: "Still shipping permissively licensed open models at scale.",
+      role: "European lab behind Mistral and Voxtral",
+      stance: 80, trend: "open", trendNote: "Downloadable Mistral 5 previews come with new commercial limits.",
       confidence: "strong", image: "assets/img/mistral.png", mono: "M",
-      summary: "Mistral built its identity on downloadable weights and permissive licences, and it was one of the 25 founding signatories of the 2026 open-weights letter. In October 2026 it released Mistral Large 4 (1.05T parameters) as an open-weight model — a frontier-scale release by a European challenger.",
+      summary: "Mistral gives developers a choice of running its newest text and image models themselves or using its API. The Mistral 5 Nano and Flash previews continue the large-model releases it made in October. The licence reserves significant commercial uses, and the December audio preview came through Mistral’s own services.",
       actions: [
+        { date: "2026-12-21", title: "Offers four Voxtral 3.1 audio previews through its services", detail: "Mistral directed users to its API and AI Studio to try transcription and speech synthesis. The release notes offer no weight download for these previews.", src: [2] },
+        { date: "2026-12-17", title: "Publishes the Mistral 5 Nano and Flash previews", detail: "Nvidia and Mistral trained the base models together. Mistral finished training them and posted both sets of weights, 95B and 422B parameters, under its own licence.", src: [3, 4] },
         { date: "2026-10-06", title: "Releases Mistral Large 4 as open weights", detail: "A 1.05-trillion-parameter model released with downloadable weights, keeping Mistral's flagship line open.", src: [0] },
         { date: "2026-07-24", title: "Founding signatory of the open-weights letter", detail: "Signs at launch alongside Nvidia, Meta, Microsoft, Mozilla, Hugging Face and Y Combinator.", src: [1] }
       ],
       reasons: [
-        "Flagship models are released with weights, not just hosted.",
-        "Public, on-the-record support for open weights in Washington.",
-        "Its business model depends on enterprises being able to self-host."
+        "Mistral released the weights of both Mistral 5 previews, including the larger 422B Flash model.",
+        "An independent team can adapt a copy on its own equipment. Running a competing model service requires a separate deal.",
+        "Mistral also signed the industry letter defending open weights."
       ],
+      caution: "For Mistral 5, either offering models as a service or exceeding $1 billion in group revenue over any 12 months triggers a separate licence. The terms exempt limited internal testing and use through official products.",
       sources: [
         { title: "Mistral Large 4 — specs and release", publisher: "AI Release Tracker", date: "2026-10-06", url: "https://aireleasetracker.com/model/mistral/mistral-large-4" },
-        { title: "Open-weights letter coverage", publisher: "The Register", date: "2026-07-24", url: "https://www.theregister.com/ai-and-ml/2026/07/24/tech-leaders-issue-letter-to-train-uncle-sam-about-value-of-open-weight-ai/5278533" }
+        { title: "Open-weights letter coverage", publisher: "The Register", date: "2026-07-24", url: "https://www.theregister.com/ai-and-ml/2026/07/24/tech-leaders-issue-letter-to-train-uncle-sam-about-value-of-open-weight-ai/5278533" },
+        { title: "Voxtral 3.1 preview and access options", publisher: "Mistral AI", date: "2026-12-21", url: "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family" },
+        { title: "Mistral 5 Nano and Flash preview releases", publisher: "Mistral AI", date: "2026-12-17", url: "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/" },
+        { title: "Mistral 5 Ecosystem Open-Weight License · clauses 2 and 3", publisher: "Mistral on Hugging Face", date: "2026-12-17", url: "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" }
       ],
-      tags: ["open-weights", "europe"]
+      tags: ["open-weights", "europe", "nemotron", "voxtral", "mistral-5"]
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-26",
       id: "deepseek", name: "DeepSeek", short: "DeepSeek", kind: "company",
       role: "Chinese open-weight lab",
-      stance: 90, trend: "open", trendNote: "MIT-licensed frontier releases through 2026.",
+      stance: 90, trend: "open", trendNote: "V4.1 Flash remains downloadable. DeepSeek now spells out when it would withhold weights.",
       confidence: "strong", image: "assets/img/deepseek.png", mono: "DS",
-      summary: "DeepSeek is the purest expression of the open camp's economics: frontier-adjacent models released under MIT, at prices that undercut the closed labs. Its V4 line (April 2026) and V4.1-Flash (October 2026) shipped downloadable weights, and the releases are a large part of why Washington started debating restrictions on open models at all.",
+      summary: "DeepSeek publishes its main models under MIT terms, including December’s V4.1 Flash update. Its new risk policy explains when the lab would keep a future model private. That distinction matters to developers who can keep the files they already have.",
       actions: [
+        { date: "2026-12-14", title: "Posts updated V4.1 Flash weights under MIT terms", detail: "DeepSeek’s December revision is available to download as a separate checkpoint. Developers can keep using it if the hosted service moves on to a newer model.", src: [3, 4] },
+        { date: "2026-12", title: "Sets out when it would withhold future weights", detail: "For a model at or above the frontier in a given risk area, DeepSeek now requires its reviewers to document a margin of safety before it can release the weights. The policy assesses downloads and hosted services separately.", src: [5, 6] },
         { date: "2026-10-17", title: "Releases V4.1-Flash, an open multimodal MoE", detail: "An MIT-licensed vision-and-reasoning model in the V4 Flash line.", src: [0] },
         { date: "2026-08-13", title: "Releases V4-Pro-0813 with MIT weights", detail: "One of the most permissive frontier open-weight releases of the year — commercial use, self-hosting and redistribution allowed.", src: [1] },
         { date: "2026-04-24", title: "Launches V4-Pro and V4-Flash", detail: "V4-Pro at ~1.6T total / 49B active, V4-Flash at 284B / 13B active, both MIT-licensed with a 1M-token context.", src: [2] }
       ],
       reasons: [
-        "Flagship models are downloadable under a fully permissive licence (MIT).",
-        "Releases are frequent and frontier-adjacent, not token open models.",
-        "Its cost advantage directly pressures the closed-lab business model."
+        "DeepSeek made successive versions of both Pro and Flash available for independent use.",
+        "The December download still permits commercial reuse and modification.",
+        "The risk policy sets a higher bar for releasing weights when a model reaches the frontier in a risk area."
       ],
+      caution: "This is DeepSeek’s own release policy. It sets conditions for future releases and leaves the licences on previous downloads intact.",
       sources: [
         { title: "DeepSeek releases V4.1-Flash, an open multimodal MoE", publisher: "The Open Weights", date: "2026-10-17", url: "https://theopenweights.com/news/deepseek-v4-pro-0813-7o26" },
         { title: "DeepSeek V4 open weights: MIT licence", publisher: "andrew.ooo", date: "2026-08", url: "https://andrew.ooo/answers/deepseek-v4-open-weights-mit-license-august-2026/" },
-        { title: "DeepSeek V4 ships 1M context, open weights", publisher: "WinBuzzer", date: "2026-04-27", url: "https://winbuzzer.com/2026/04/27/deepseek-v4-open-weights-launch-xcxwbn/" }
+        { title: "DeepSeek V4 ships 1M context, open weights", publisher: "WinBuzzer", date: "2026-04-27", url: "https://winbuzzer.com/2026/04/27/deepseek-v4-open-weights-launch-xcxwbn/" },
+        { title: "December update to DeepSeek V4.1 Flash", publisher: "DeepSeek", date: "2026-12-14", url: "https://api-docs.deepseek.com/news/news261214/" },
+        { title: "DeepSeek V4.1 Flash 1214 · model card and licence", publisher: "DeepSeek on Hugging Face", date: "2026-12-14", url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" },
+        { title: "Systemic Risk Management Policy Summary · section II.2", publisher: "DeepSeek", date: "2026-12", url: "https://fe-static.deepseek.com/chat/transparency/b1175a43248a48eecf814aea5f31a97ee12a229b3f11fc782d68e3d89424752e.pdf" },
+        { title: "When DeepSeek’s review can stop an open-weight release", publisher: "Undeniable Progress", date: "2026-12-04", url: "https://undeniableprogress.com/deepseek-risk-policy-open-weights-tiers/" }
       ],
       tags: ["open-weights", "china", "mit"]
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-26", previous: {"updated":"2026-12-05","stance":86},
       id: "alibaba", name: "Alibaba / Qwen", short: "Alibaba · Qwen", kind: "company",
-      role: "Qwen model family; the most-downloaded open weights",
-      stance: 86, trend: "open", trendNote: "Open at the top again with Qwen 3.8 and Qwen 4.",
+      role: "Alibaba Cloud · Qwen model family",
+      stance: 80, trend: "steady", trendNote: "Releases smaller Qwen4 weights under Apache 2.0. The Max launch offered hosted access.",
       confidence: "strong", image: "assets/img/alibaba.jpg", mono: "Q",
-      summary: "Alibaba's Qwen team is the most prolific open-weight publisher in the world: 27 open models in one 2026 count, including the 2.4T-parameter Qwen 3.8 Max released with weights in August 2026. It is also the defendant in Anthropic's loudest distillation complaint — which says something about how much closed labs fear open Chinese models.",
+      summary: "Alibaba lets developers download, modify and redistribute Qwen4-35B-A3B under Apache 2.0. That freedom varies by model. The Qwen4-Max launch gave users access through Alibaba’s services. The previous Qwen3.8 flagship is downloadable under a separate licence with conditions for commercial providers.",
       actions: [
-        { date: "2026-08-14", title: "Releases Qwen3.8-27B under Apache 2.0", detail: "A dense, native vision-language model that fits on a single consumer GPU and trades blows with much larger closed models.", src: [0] },
-        { date: "2026-08-12", title: "Open-weights the Qwen 3.8 Max flagship", detail: "The 2.4T-parameter / 95B-active MoE is released under a custom Qwen licence — the first open Qwen-Max-class model.", src: [0, 1] },
-        { date: "2026-06", title: "Accused of large-scale Claude distillation", detail: "Anthropic tells Congress that Alibaba's Qwen lab used ~25,000 fake accounts for 29 million Claude exchanges between April and June 2026. Alibaba disputes the framing.", src: [2] }
+        { date: "2026-12-04", title: "Releases Qwen4-35B-A3B under Apache 2.0", detail: "The model files are available for local use. Hugging Face documented support in tools including llama.cpp, MLX and Transformers.", src: [1, 2] },
+        { date: "2026-11-16", title: "Launches Qwen4-Max as a hosted model", detail: "Alibaba offered the new flagship through its API, subscription plan and apps. It promised downloadable versions of smaller models in the family.", src: [3] },
+        { date: "2026-08", title: "Releases Qwen3.8 models on different terms", detail: "The 27B model uses Apache 2.0. The Max licence requires separate permission for commercial use by certain model service or AI work assistant businesses when group revenue exceeds $50 million over twelve consecutive months.", src: [4, 5] },
+        { date: "2026-06", title: "Accused of large-scale Claude distillation", detail: "Anthropic tells Congress that Alibaba's Qwen lab used ~25,000 fake accounts for 29 million Claude exchanges between April and June 2026. Alibaba disputes the framing.", src: [0] }
       ],
       reasons: [
-        "Ships a full family of open weights across sizes and licence types.",
-        "Releases flagship-class capability, not just small models.",
-        "Its open models are the main competitive threat cited by closed US labs."
+        "The smaller Qwen4 and Qwen3.8 models can run outside Alibaba’s services.",
+        "Alibaba also released the weights of a previous flagship. Its licence puts extra conditions on some commercial uses.",
+        "The launch of Qwen4-Max gave users less control than the smaller December release."
       ],
-      caution: "Flagship Qwen releases use a custom licence rather than Apache 2.0, and the distillation accusation is contested.",
+      caution: "A licence on one Qwen model does not automatically apply to the others. The score follows the releases and their terms. The separate dispute about how Qwen was trained carries no weight here.",
       sources: [
-        { title: "Qwen 3.8: a 27B open model rivals closed flagships", publisher: "Intelligent Living", date: "2026-08-19", url: "https://www.intelligentliving.co/qwen-3-8-27b-open-model-rivals-gpt-5-6/" },
-        { title: "Qwen 3.8 open weights released", publisher: "Techgenyz", date: "2026-08-14", url: "https://techgenyz.com/qwen-3-8-open-weights-release/" },
-        { title: "Anthropic accuses Alibaba's Qwen of largest Claude distillation", publisher: "AI Weekly", date: "2026-06-24", url: "https://aiweekly.co/alerts/anthropic-accuses-alibabas-qwen-of-largest-claude-distillation" }
+        { title: "Anthropic accuses Alibaba's Qwen of largest Claude distillation", publisher: "AI Weekly", date: "2026-06-24", url: "https://aiweekly.co/alerts/anthropic-accuses-alibabas-qwen-of-largest-claude-distillation" },
+        { title: "Qwen4-35B-A3B · files and Apache 2.0 licence", publisher: "Qwen on Hugging Face", date: "2026-12-04", url: "https://huggingface.co/Qwen/Qwen4-35B-A3B" },
+        { title: "Welcome Qwen 4 · running the model on your own hardware", publisher: "Hugging Face", date: "2026-12-04", url: "https://huggingface.co/blog/qwen4" },
+        { title: "Alibaba introduces Qwen4-Max on QwenCloud and its apps", publisher: "Alibaba Cloud", date: "2026-11-16", url: "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max" },
+        { title: "Qwen3.8-Max · separate licensing for some commercial services", publisher: "Qwen on Hugging Face", date: "2026-08", url: "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/main/LICENSE" },
+        { title: "Alibaba releases Qwen3.8-27B and Qwen3.8 flagship weights", publisher: "Alibaba Cloud", date: "2026-08-17", url: "https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b-and-releases-weights-of-qwen3-8-flagship-model_603463" }
       ],
-      tags: ["open-weights", "china", "qwen", "distillation"]
+      tags: ["qwen", "qwen4", "qwen3.8", "open-weights", "apache-2.0", "china"]
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-26",
       id: "moonshot", name: "Moonshot AI", short: "Moonshot · Kimi", kind: "company",
-      role: "Kimi K3 — the largest open-weight release so far",
-      stance: 90, trend: "open", trendNote: "Kimi K3 weights landed on schedule, July 2026.",
+      role: "Kimi models with a gap between app access and downloads",
+      stance: 90, trend: "steady", trendNote: "K3.2 Flash launched in the apps with weights still to come.",
       confidence: "strong", image: "assets/img/moonshot.png", mono: "K",
-      summary: "Moonshot promised Kimi K3 weights by 27 July 2026 and delivered: 2.8 trillion parameters, 1M context, a modified-MIT licence and Day-0 inference support. It is the single biggest open-weight release to date and the reason 'open models are behind' stopped being a safe assumption.",
+      summary: "Moonshot has given outsiders downloadable versions of Kimi K3 and K3.1 Pro. For K3.2 Flash it started with its own apps again. Someone who wants to run Flash on their own hardware still has to wait for the promised release.",
       actions: [
+        { date: "2026-12-22", title: "Launches Kimi K3.2 Flash in its apps and promises weights later", detail: "Moonshot made Flash available in Kimi Work, Code, the website and the app. It put API access and a weight release in the coming weeks, with no firm download date in the announcement.", src: [2] },
+        { date: "2026-10-24", title: "Announces Kimi K3.1 Pro with a separate download schedule", detail: "The company launched K3.1 Pro on its own services and set a 4 November target for the files. The model is now available from Moonshot’s own repository under its K3.1 Pro licence.", src: [3, 4] },
         { date: "2026-07-27", title: "Publishes Kimi K3 weights", detail: "2.8T total / ~104B active parameters, native vision, 1M context, on Hugging Face under a Kimi licence that permits commercial use with attribution.", src: [0, 1] },
         { date: "2026-07-16", title: "Announces K3 at WAIC with an open-weights promise", detail: "API access first, full weights two weeks later — and the deadline was met.", src: [1] }
       ],
       reasons: [
-        "Released the largest open-weight model ever shipped.",
-        "Kept a public deadline for weights rather than quietly staying API-only.",
-        "Its release triggered the US policy panic over Chinese open models."
+        "The K3 and K3.1 Pro files let other operators run and adapt large Kimi models.",
+        "At launch, Moonshot controlled access to K3.2 Flash. Its announcement earns no extra credit for weights until the files arrive."
       ],
+      caution: "These are distinct checkpoints. Having K3.1 Pro on disk does not give a developer K3.2 Flash.",
       sources: [
         { title: "Kimi K3: specs, benchmarks, open weights", publisher: "Yotta Labs", date: "2026-07-23", url: "https://www.yottalabs.ai/post/kimi-k3-specs-benchmarks-how-to-access-2026" },
-        { title: "Kimi K3 launches with 2.8T parameters, open weights July 27", publisher: "Crypto Briefing", date: "2026-07-16", url: "https://cryptobriefing.com/kimi-k3-open-weights-july-27/" }
+        { title: "Kimi K3 launches with 2.8T parameters, open weights July 27", publisher: "Crypto Briefing", date: "2026-07-16", url: "https://cryptobriefing.com/kimi-k3-open-weights-july-27/" },
+        { title: "Kimi K3.2 Flash · rollout and plans for weights", publisher: "Moonshot AI", date: "2026-12-22", url: "https://www.kimi.com/en/blog/kimi-k3-2-flash" },
+        { title: "Kimi K3.1 Pro · announcement and release plan", publisher: "Moonshot AI", date: "2026-10-24", url: "https://www.kimi.com/en/blog/kimi-k3-1-pro" },
+        { title: "Kimi K3.1 Pro · model files and licence", publisher: "Moonshot on Hugging Face", date: "2026-11", url: "https://huggingface.co/moonshotai/Kimi-K3.1-Pro" }
       ],
-      tags: ["open-weights", "china", "kimi"]
+      tags: ["open-weights", "china", "kimi", "k3.2", "flash"]
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-26",
       id: "zhipu", name: "Z.ai (Zhipu AI)", short: "Z.ai · GLM", kind: "company",
       role: "GLM family; coding-focused open weights",
-      stance: 82, trend: "open", trendNote: "GLM 5.2 and 5.3 shipped MIT weights in 2026.",
+      stance: 82, trend: "open", trendNote: "The GLM-5.4 weights are out under a new commercial licence.",
       confidence: "strong", image: "assets/img/zhipu.png", mono: "GLM",
-      summary: "Z.ai (the international brand of Zhipu AI) has made open weights its route into the coding market: GLM-5.2 shipped MIT-licensed in June 2026 and landed within about a point of a frontier flagship on agentic coding at a fraction of the price. It is one of the three Chinese families (with Qwen and Kimi) that define the open camp's capability ceiling.",
+      summary: "Z.ai published GLM-5.4 and instructions for running it on infrastructure you control. Smaller teams can modify and redistribute the model. The new licence gives Z.ai a say in commercial use by large businesses that sell access to models.",
       actions: [
+        { date: "2026-12-23", title: "Makes GLM-5.4 downloadable with a review for large providers", detail: "Z.ai posted the weights and a guide to running them locally. The licence lets users fine-tune and share their own versions. Large model-service providers that meet its revenue test must pass a security review before commercial use.", src: [2, 3, 4] },
         { date: "2026-08-14", title: "Releases GLM-5.3", detail: "Continues the open-weight GLM line; 5.2 had already topped an open-weights leaderboard.", src: [0] },
         { date: "2026-06-16", title: "Ships GLM-5.2 weights under MIT", detail: "A 753B / 40B-active MoE with 1M context; the weights landed on 17 June, with strong agentic-coding benchmarks.", src: [1] }
       ],
       reasons: [
-        "Releases flagship coding models under the permissive MIT licence.",
-        "Competes on price and self-hosting against closed frontier APIs.",
-        "Keeps a hosted API too, but the weights are the product."
+        "The public repository includes the flagship weights and local deployment instructions.",
+        "The licence permits fine-tuning and redistribution, which lets people build a service independently of Z.ai.",
+        "A security review applies to certain large providers. That limits competition at the top end."
       ],
+      caution: "GLM-5.2’s MIT terms do not carry over. GLM-5.4 requires review when the licensee or an affiliate offers models as a service and their combined revenue exceeds $1 billion over any consecutive 12 months.",
       sources: [
         { title: "GLM-5.2 — benchmarks, specs, release", publisher: "AI Release Tracker", date: "2026-06-16", url: "https://aireleasetracker.com/model/zai/glm-5.2" },
-        { title: "GLM-5.2: open weights, confirmed benchmarks", publisher: "AI Beat", date: "2026-06-18", url: "https://ai-beat.github.io/news/2026/06/glm-5-2-weights-delivered/" }
+        { title: "GLM-5.2: open weights, confirmed benchmarks", publisher: "AI Beat", date: "2026-06-18", url: "https://ai-beat.github.io/news/2026/06/glm-5-2-weights-delivered/" },
+        { title: "GLM-5.4 commercial terms · security review", publisher: "Z.ai licence", date: "2026-12-23", url: "https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE" },
+        { title: "GLM-5.4 · model and local serving guide", publisher: "Z.ai on Hugging Face", date: "2026-12-23", url: "https://huggingface.co/zai-org/GLM-5.4" },
+        { title: "GLM-5.4 · first upload and licence update", publisher: "Release history", date: "2026-12-23", url: "https://huggingface.co/zai-org/GLM-5.4/commits/main" }
       ],
-      tags: ["open-weights", "china", "glm", "mit"]
+      tags: ["open-weights", "china", "glm", "glm-5.4", "commercial-licence"]
     },
 
     {
-      updated: "2026-12-05",
-      id: "hugging-face", name: "Hugging Face", short: "Hugging Face", kind: "company",
-      role: "The open-model hub — now being acquired by Nvidia",
-      stance: 60, trend: "open", trendNote: "Still the distribution layer; ownership adds a concentration question.",
-      confidence: "strong", image: "assets/img/hugging-face.png", mono: "HF",
-      summary: "Hugging Face is the place open weights actually live: model cards, datasets, inference tooling and the community that makes releases usable. It signed the 2026 open-weights letter. Its pending $12.93B acquisition by Nvidia makes it the open camp's most important piece of infrastructure — and raises the obvious question of what happens when the hub belongs to a chip vendor.",
+      updated: "2026-12-26",
+      id: "ant-group", name: "Ant Group / inclusionAI", short: "Ant · Ling", kind: "company",
+      role: "The team behind the Ling family of models",
+      stance: 82, trend: "open", trendNote: "Publishes a 560B model with an MIT licence.",
+      confidence: "strong", image: null, mono: "Ant",
+      summary: "Ant Group’s inclusionAI team gives developers the files to run Ling-3.3-flash on their own servers. Its paid service is one way to use the model. Teams that have the hardware can also take the weights, adapt them and operate independently.",
       actions: [
-        { date: "2026-09-03", title: "Nvidia agrees to acquire Hugging Face for $12.93B", detail: "The deal puts the open-model hub inside the company that sells the hardware for running open models.", src: [0] },
+        { date: "2026-12-25", title: "Publishes a guide to running Ling-3.3-flash under MIT terms", detail: "The team posted the model files on 24 December and updated its serving guide the next day. The model handles text, images and video. Developers can run it outside Ant’s hosted service.", src: [0, 1, 2] }
+      ],
+      reasons: [
+        "The repository lists an MIT licence and includes model files and serving instructions.",
+        "Ant sells hosted access while letting other operators use the same model without paying it for every request."
+      ],
+      caution: "A 560-billion-parameter model takes substantial hardware. The licence gives many people permission to run it, while the cost limits who can actually do so.",
+      sources: [
+        { title: "Ling-3.3-flash · MIT licence and local deployment guide", publisher: "inclusionAI", date: "2026-12-25", url: "https://huggingface.co/inclusionAI/Ling-3.3-flash" },
+        { title: "Ling-3.3-flash · checkpoint files", publisher: "Hugging Face", date: "2026-12-24", url: "https://huggingface.co/inclusionAI/Ling-3.3-flash/tree/main" },
+        { title: "Ant Group’s Ling release and the separate hosted service", publisher: "AskWhys", date: "2026-12-26", url: "https://www.askwhys.com/ling-3-3-flash-open-weights-api-price/" }
+      ],
+      tags: ["open-weights", "china", "inclusionai", "ling-3.3", "mit"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "tencent", name: "Tencent / Hunyuan", short: "Tencent · Hy", kind: "company",
+      role: "Hunyuan models for local and hosted use",
+      stance: 76, trend: "open", trendNote: "Full and compressed Hy4.1 flash downloads, with conditions on commercial hosting.",
+      confidence: "strong", image: "assets/img/tencent.png", mono: "T",
+      summary: "Tencent offers two versions of Hy4.1 flash for people who want to run it themselves. The smaller download makes that practical on less hardware. The licence leaves Tencent with approval rights over some large model providers.",
+      actions: [
+        { date: "2026-12-24", title: "Releases Hy4.1 flash in two sizes for self-hosting", detail: "Tencent published a 220-billion-parameter model and a compressed INT4 edition. Its release guide points to three download sites. Section 10 of the Tencent Hy licence sets conditions for selling model access.", src: [0, 1, 2] }
+      ],
+      reasons: [
+        "Both the standard model and the compressed INT4 version are available outside Tencent’s cloud.",
+        "The licence lets people run and adapt their own copies. It treats large commercial providers differently."
+      ],
+      caution: "Under section 10, model-service operators need a separate licence above $50 million in worldwide gross revenue over any 12 months, or for use in a product over 100 million monthly active users. Strictly internal use has an exception.",
+      sources: [
+        { title: "Hy4.1 flash and INT4 downloads", publisher: "Tencent Hunyuan", date: "2026-12-24", url: "https://github.com/Tencent-Hunyuan/Hy4.1-flash" },
+        { title: "Hy4.1 flash · downloadable model files", publisher: "Tencent on Hugging Face", date: "2026-12-24", url: "https://huggingface.co/tencent/Hy4.1-flash/tree/main" },
+        { title: "Tencent Hy License 1.0 · terms for model providers in section 10", publisher: "Tencent licence", date: "2026-12-24", url: "https://github.com/Tencent-Hunyuan/Hy4.1-flash/blob/main/LICENSE" }
+      ],
+      tags: ["open-weights", "hunyuan", "china", "hy4.1", "int4"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "reflection", name: "Reflection AI", short: "Reflection", kind: "company",
+      role: "Beam models and access to the underlying base weights",
+      stance: 48, trend: "closed", trendNote: "Moving from an Apache release to selective access for the next base model.",
+      confidence: "strong", image: "assets/img/reflection.png", mono: "R",
+      summary: "Anyone can download Reflection’s first Beam model and adapt it. For the next version, the company is asking firms to apply for the underlying base model, the version a team would use to specialise the model itself. Reflection will choose who gets those files.",
+      actions: [
+        { date: "2026-12-21", title: "Opens applications for Beam 2.0 Base weights", detail: "Reflection will consider companies with the staff and resources to adapt the model safely. It plans to supply approved teams with a proprietary licence and copies of the base weights after safety reviews and the 2027 launch.", src: [0] },
+        { date: "2026-10-16", title: "Releases Beam 1.0 under Apache 2.0", detail: "Reflection posted weights on Hugging Face along with deployment tools. Developers can evaluate, modify and host this version themselves.", src: [1] }
+      ],
+      reasons: [
+        "Beam 1.0 is already available to self-host under Apache 2.0.",
+        "The new plan gives approved teams a local copy of Beam 2.0 Base while keeping control of who qualifies."
+      ],
+      caution: "The application covers Beam 2.0 Base. The final post-trained Beam 2.0 is a separate release. The announcement gave no one an immediate download.",
+      sources: [
+        { title: "Beam 2.0 Base · application and licence conditions", publisher: "Reflection AI", date: "2026-12-21", url: "https://reflection.ai/blog/beam2-base-access" },
+        { title: "Beam 1.0 release and self-hosting", publisher: "Reflection AI", date: "2026-10-16", url: "https://reflection.ai/blog/beam-is-available" }
+      ],
+      tags: ["beam", "open-weights", "licensed-access", "apache-2.0"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "cohere", name: "Cohere", short: "Cohere", kind: "company",
+      role: "Canadian AI lab, now combined with Germany’s Aleph Alpha",
+      stance: 72, trend: "open", trendNote: "Publishes language and speech models alongside private deployments.",
+      confidence: "strong", image: null, mono: "Co",
+      summary: "Cohere wants governments and businesses to be able to run AI under their own rules. It offers private installations and has given everyone the weights for several models under Apache 2.0. Buying a private installation and taking a public copy give the customer different degrees of control.",
+      actions: [
+        { date: "2026-12-23", title: "Completes its merger with Aleph Alpha", detail: "The companies will operate under the Cohere name. They aim to let governments and businesses decide where to run AI and which rules to apply to their data. The merger combines two potential suppliers.", src: [0] },
+        { date: "2026-12-07", title: "Publishes two speech recognition models", detail: "Cohere released Transcribe 2 and its smaller Nano version under Apache 2.0, with a choice of local use or hosted transcription.", src: [1, 2] },
+        { date: "2026-05-20", title: "Releases Command A+ weights under Apache 2.0", detail: "Cohere made the model downloadable so independent operators could inspect and adapt it, including for commercial use.", src: [3, 4] }
+      ],
+      reasons: [
+        "Cohere’s Command A+ and Transcribe 2 downloads give independent teams models they can adapt and host.",
+        "The Aleph Alpha merger expands its business serving organisations that want to control their own infrastructure.",
+        "A private installation can keep data local while still leaving the vendor in control of the software."
+      ],
+      caution: "The merger announcement commits to local control for customers. It makes no promise to release every model or the full enterprise platform.",
+      sources: [
+        { title: "Cohere and Aleph Alpha complete their merger", publisher: "Cohere", date: "2026-12-23", url: "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination" },
+        { title: "Transcribe 2 and Nano · release announcement", publisher: "Cohere", date: "2026-12-07", url: "https://cohere.com/blog/transcribe-2" },
+        { title: "Transcribe 2 · model card and weights", publisher: "Cohere Labs on Hugging Face", date: "2026-12", url: "https://huggingface.co/CohereLabs/cohere-transcribe-2.0" },
+        { title: "Command A+ release and Apache 2.0 terms", publisher: "Cohere", date: "2026-05-20", url: "https://cohere.com/blog/cohere-releases-command-a-plus" },
+        { title: "Command A+ · weights and instructions", publisher: "Cohere Labs on Hugging Face", date: "2026-05", url: "https://huggingface.co/CohereLabs/command-a-plus-05-2026-fp8" }
+      ],
+      tags: ["aleph-alpha", "canada", "germany", "command-a+", "transcribe", "open-weights", "apache-2.0"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "hugging-face", name: "Hugging Face", short: "Hugging Face", kind: "company",
+      role: "Model repository and developer platform with a proposed sale to Nvidia",
+      stance: 60, trend: "open", trendNote: "Its CEO is defending open research while senators question the sale.",
+      confidence: "strong", image: "assets/img/hugging-face.png", mono: "HF",
+      summary: "Hugging Face gives developers a place to publish, find and download models from many labs. Its CEO argues that curbing independent research concentrates power. The proposed Nvidia sale has prompted the same question about Hugging Face itself. Who would control which models developers find and how they run them?",
+      actions: [
+        { date: "2026-12-23", title: "CEO joins the debate over proposed download rules", detail: "Semafor reported that Clément Delangue and other open-model advocates were organising in Washington around the proposed TRACE bill.", src: [2, 3] },
+        { date: "2026-12-21", title: "Pushes back on Warren’s request for antitrust scrutiny", detail: "Delangue said the push for closer review of Nvidia’s planned purchase of Hugging Face was a mistake. He argued that delays made it harder for his team to compete and offered to meet Warren.", src: [4, 5, 2] },
+        { date: "2026-12-20", title: "Senators seek scrutiny of the proposed Nvidia deal", detail: "Cantwell, Warren, Schumer and Schiff asked the Justice Department to examine the risk that a new owner could favour its own products in search results or deployment options.", src: [6, 7, 8] },
+        { date: "2026-12-19", title: "Delangue objects to Claude research limits", detail: "The CEO argued that restricting how developers use Claude to research new models would disadvantage legitimate projects and concentrate power.", src: [9, 10] },
+        { date: "2026-09-03", title: "Nvidia agrees to acquire Hugging Face for $12.93B", detail: "The companies announced an agreement that would put a major hub for open models under a chip supplier. Nvidia says it will continue to support other hardware.", src: [0] },
         { date: "2026-07-24", title: "Signs the open-weights letter at launch", detail: "One of 25 founding signatories, alongside Nvidia, Meta, Microsoft, Mozilla, Mistral and Y Combinator.", src: [1] }
       ],
       reasons: [
-        "It is the neutral distribution layer for open weights.",
-        "Publicly backed the 2026 pro-open-weights letter.",
-        "Its business depends on open models being widely available — though its new owner has its own incentives."
+        "Public repositories let independent developers distribute their own models and adapt other people’s work.",
+        "Its CEO has opposed research restrictions and is reportedly helping organise a response to download rules.",
+        "A sale to the leading chip supplier would concentrate control over two important parts of the market."
       ],
-      caution: "Acquisition pending at the time of writing; 'open hub owned by a hardware giant' is a live conflict-of-interest question.",
+      caution: "Nvidia has promised that competing hardware will remain an option. The senators asked for antitrust review. They did not establish that any ranking or default had changed.",
       sources: [
         { title: "State of Open Source AI 2026 (Nvidia–Hugging Face deal)", publisher: "Mozilla", date: "2026-09", url: "https://stateofopensource.ai/state-of-open-source-ai-v1-1.pdf" },
-        { title: "Open-weights letter signatory coverage", publisher: "AI Stock Wire", date: "2026-07-25", url: "https://aistockwire.com/blog/openai-signs-open-weights-letter-anthropic-holdout-july-2026" }
+        { title: "Open-weights letter signatory coverage", publisher: "AI Stock Wire", date: "2026-07-25", url: "https://aistockwire.com/blog/openai-signs-open-weights-letter-anthropic-holdout-july-2026" },
+        { title: "Open-source AI supporters organise in Washington", publisher: "Semafor", date: "2026-12-23", url: "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight" },
+        { title: "Open-model groups and the debate over TRACE", publisher: "CTOL", date: "2026-12-23", url: "https://www.ctol.digital/news/open-source-ai-coalition-washington-lobbying-whistleblower-protections-2027/" },
+        { title: "Hugging Face CEO challenges call to scrutinise Nvidia deal", publisher: "Bloomberg Law", date: "2026-12-21", url: "https://news.bloomberglaw.com/antitrust/hugging-face-ceo-calls-doj-scrutiny-of-nvidia-deal-a-mistake" },
+        { title: "Reply to Elizabeth Warren on the Nvidia deal", publisher: "Clément Delangue on X", date: "2026-12-21", url: "https://x.com/ClementDelangue/status/2135078348040614310" },
+        { title: "Signed letter to the Justice Department on Nvidia and Hugging Face", publisher: "US Senate", date: "2026-12-20", url: "https://www.commerce.senate.gov/wp-content/uploads/2026/12/2026.12.20-Letter-to-DOJ-re-NVIDIAs-Acquisition-of-Hugging-Face.pdf" },
+        { title: "Four senators call for antitrust scrutiny of the proposed acquisition", publisher: "Senate Commerce Committee", date: "2026-12-21", url: "https://www.commerce.senate.gov/press/dem/release/cantwell-warren-schumer-schiff-call-on-doj-to-scrutinize-nvidias-acquisition-of-hugging-face-block-transaction-if-it-finds-violations-of-antitrust-law/" },
+        { title: "Hugging Face acquisition agreement and hardware choice", publisher: "Jensen Huang · Nvidia", date: "2026-09-03", url: "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/" },
+        { title: "Response to Sam McCandlish on limits to AI research", publisher: "Clément Delangue on X", date: "2026-12-19", url: "https://x.com/ClementDelangue/status/2134178008927748568" },
+        { title: "Nvidia, Musk and Delangue respond to Claude research controls", publisher: "Axios", date: "2026-12-20", url: "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai" }
       ],
       tags: ["open-weights", "infrastructure", "nvidia"]
     },
@@ -357,13 +535,15 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-58},
       id: "openai", name: "OpenAI", short: "OpenAI", kind: "company",
-      role: "GPT frontier; 'Open' in name only",
-      stance: -58, trend: "closed", trendNote: "Frontier stays gated; consumer access is tiered ever more tightly.",
+      role: "GPT models, ChatGPT and the gpt-oss releases",
+      stance: -65, trend: "closed", trendNote: "Access to GPT-Ada now depends on the partner and the project.",
       confidence: "strong", image: "assets/img/openai.jpg", mono: "OA",
-      summary: "OpenAI's current position is defined less by its one open-weight release than by how it meters the frontier. GPT-5.x-era models are API- and subscription-only; free accounts are limited to a single smaller model; and OpenAI signed the 2026 open-weights letter only after being called out — while the White House AI czar accused it and Anthropic of lobbying to keep open rivals out. The 2025 gpt-oss release is real, but it is not the product that pays the bills.",
+      summary: "OpenAI has shown that it can put capable weights in people’s hands with gpt-oss. Its new Voyager programme gives OpenAI much more control. The company picks the partners, approves the work and may run the experiments itself.",
       actions: [
+        { date: "2026-12-23", title: "CEO proposes a federal regulator for the largest labs", detail: "Sam Altman wants common limits for advanced systems that could cause catastrophic harm. Labs would need to show they can safely go beyond those limits.", src: [5, 6] },
+        { date: "2026-12-21", title: "Gives selected partners access to GPT-Ada through Voyager", detail: "OpenAI started with a small group of companies and research institutions. It will approve individual projects. Some partners will use Codex, the API or partner services. For others, OpenAI staff will run experiments on their behalf.", src: [7] },
         { date: "2026-10-20", title: "In-house lobbying names safety frameworks, not open weights", detail: "OpenAI OpCo's third-quarter LD-2 lists federal AI safety and oversight frameworks, the Thune-Klobuchar discussion draft, the Secure Frontier AI Act, and frontier-model cybersecurity evaluations. It does not name open weights, distillation, or export controls. The second-quarter filing was broader: artificial intelligence, cloud, cybersecurity, copyright. An LD-2 names the subject. It does not record the ask, so the July allegation of a ban on open rivals stays an allegation.", src: [4] },
         { date: "2026-08-10", title: "Free ChatGPT tier limited to one model", detail: "As of August 2026, free accounts can use only GPT-5.6 Luna; Terra and Sol require a subscription or API payment. Access is tiered by model, not just by message count.", src: [0] },
         { date: "2026-07-25", title: "Signs the open-weights letter — a day late", detail: "OpenAI joins after the launch, following Altman's 'both open source and proprietary models' post; critics noted it was absent from the founding list.", src: [1] },
@@ -371,30 +551,35 @@ window.AI_WAR = {
         { date: "2025-08-05", title: "Releases gpt-oss-120b and gpt-oss-20b", detail: "Its first open-weight LLMs since GPT-2, Apache 2.0 — but positioned as a complement to the closed hosted frontier, and there has been no newer open line since.", src: [3] }
       ],
       reasons: [
-        "The current frontier (GPT-5/6 family) is closed, hosted and metered by token or subscription.",
-        "Free/individual access is deliberately restricted to lower tiers while the powerful models sit behind paid plans.",
-        "The one open-weight release is a 2025 side product, not a maintained frontier line.",
-        "Its open-weights letter signature came under pressure, not as a founding commitment."
+        "OpenAI decides who can use GPT-Ada and for which projects. It has offered no download through Voyager.",
+        "The company signed a letter defending open weights and released two models under Apache 2.0 in 2025.",
+        "Its CEO now favours federal limits on the capabilities of the most advanced systems."
       ],
-      caution: "OpenAI did release Apache-2.0 gpt-oss weights; the score reflects the current gated frontier, not the absence of any open model.",
+      caution: "Voyager is an initial rollout. OpenAI says it wants to use the results to inform wider access. Altman’s agency is a proposal and would apply only to a narrow group of developers.",
       sources: [
         { title: "ChatGPT: what's free in 2026 and what isn't", publisher: "Engadget", date: "2026-08-12", url: "https://www.engadget.com/2234173/chatgpt-free-features-2026/" },
         { title: "OpenAI signs open-weights letter; Anthropic and xAI hold out", publisher: "AI Stock Wire", date: "2026-07-25", url: "https://aistockwire.com/blog/openai-signs-open-weights-letter-anthropic-holdout-july-2026" },
         { title: "Sacks accuses top AI labs of lobbying to ban open-source rivals", publisher: "Startup Fortune", date: "2026-07-21", url: "https://startupfortune.com/david-sacks-accuses-top-ai-labs-of-lobbying-to-ban-open-source-rivals/" },
         { title: "Introducing gpt-oss", publisher: "OpenAI", date: "2025-08-05", url: "https://openai.com/index/introducing-gpt-oss/" },
-        { title: "LD-2, OpenAI OpCo, third quarter 2026", publisher: "LDA / US Senate", date: "2026-10-20", url: "https://lda.gov/filings/public/filing/81e83fa3-9a11-4cbd-be37-3032cb4696f4/print/" }
+        { title: "LD-2, OpenAI OpCo, third quarter 2026", publisher: "LDA / US Senate", date: "2026-10-20", url: "https://lda.gov/filings/public/filing/81e83fa3-9a11-4cbd-be37-3032cb4696f4/print/" },
+        { title: "Sam Altman proposes a new federal agency", publisher: "TechCrunch", date: "2026-12-23", url: "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/" },
+        { title: "Altman’s full proposal on common limits and inspections", publisher: "Tom’s Guide", date: "2026-12-23", url: "https://www.tomsguide.com/ai/openais-sam-altman-says-ai-is-now-smarter-than-people-in-some-important-ways-and-pitches-a-new-federal-agency" },
+        { title: "Introducing OpenAI Voyager · availability", publisher: "OpenAI", date: "2026-12-21", url: "https://openai.com/index/voyager/" }
       ],
-      tags: ["closed-frontier", "gpt-oss", "access-gating"]
+      tags: ["openai", "gpt-oss", "gpt-ada", "voyager", "api-access", "regulation"]
     },
 
     {
-      updated: "2026-12-08",
+      updated: "2026-12-26", previous: {"updated":"2026-12-08","stance":-84},
       id: "anthropic", name: "Anthropic", short: "Anthropic", kind: "company",
-      role: "Claude; the intellectual home of 'test before release'",
-      stance: -84, trend: "closed", trendNote: "Bars Claude from the math under widely used cryptography. Still no open-weight line.",
+      role: "Claude developer and advocate for mandatory testing",
+      stance: -90, trend: "closed", trendNote: "Opus 5.6 routes some AI researchers to an older model.",
       confidence: "strong", image: "assets/img/anthropic.jpg", mono: "A",
-      summary: "Anthropic is the closed camp's most coherent voice: no open-weight line, mandatory safety testing for every sufficiently capable model (open or closed), chip export controls, a crackdown on distillation, and more than $20M of corporate money behind a pro-regulation super PAC. On 8 December 2026 it prohibited using Claude to develop new ways to break widely used cryptography, or to solve the mathematical problems that security depends on. The safeguard may also block overlapping work in number theory and computational complexity, and it applies even to vetted cyber customers. It says it does not want to ban open weights — but the programme keeps deciding what people may do with the model.",
+      summary: "Anthropic keeps Claude’s weights private and now limits how customers can use its newest Opus model to build other language models. Its internal research models have different rules. The company also wants the government to be able to stop risky training runs and releases, including its own.",
       actions: [
+        { date: "2026-12-21", title: "Routes pretraining research away from Claude Opus 5.6", detail: "In the Claude apps, a request flagged as work on pretraining a language model switches to Opus 5.5 with a notice. API developers can opt into that fallback. Anthropic also trained both new 5.6 models to limit their help with this research.", src: [8, 9] },
+        { date: "2026-12-21", title: "Reports a two-week delay on some of its own research", detail: "Anthropic says it held back a new internal model for 14 days from work aimed at building a more capable successor. Staff could use it for safety work after review and continue other research with earlier models.", src: [10] },
+        { date: "2026-12-18", title: "Explains why customers and staff get different research tools", detail: "Co-founder Sam McCandlish said the pretraining limits would cover language models of every size. Anthropic excludes its internal research models from these particular limits. It also backs legal waiting periods for frontier developers.", src: [9] },
         { date: "2026-12-08", title: "Prohibits using Claude to break widely used cryptography, or to solve the math under it", detail: "The usage policy's new section, 'Do Not Develop Cryptographic Attacks,' forbids novel or improved methods to break widely used cryptography, including legacy schemes, and novel techniques for solving the mathematical problems that cryptography relies on. The written policy still allows teaching published work, implementing cryptography, designing new schemes, and unrelated math research. The safeguard Anthropic switched on the same day may block some of that anyway, including new cryptography design and overlapping number theory and computational complexity, and it applies to every customer, including the Cyber Verification Program.", src: [6, 7] },
         { date: "2026-10-20", title: "In-house lobbying names export controls, distillation and OVERWATCH", detail: "Anthropic's own third-quarter LD-2, and the second-quarter filing posted 20 July, list the AI OVERWATCH Act, the MATCH Act and the Chip Security Act under export controls and distillation, plus the BIS AI diffusion rule. An LD-2 names the subject. It does not say whether the ask was to tighten or loosen. The public position is still no ban on open weights, with chip controls and anti-distillation rules.", src: [4, 5] },
         { date: "2026-07-27", title: "Publishes its open-weights position: no ban, but testing for all", detail: "Amodei says open-weight models without dangerous capabilities are a public good, but calls for mandatory pre-release safety testing of every capable model, tighter chip controls and action against distillation.", src: [0] },
@@ -403,13 +588,11 @@ window.AI_WAR = {
         { date: "2026-02", title: "Anthropic puts $20M into the pro-regulation Public First network", detail: "Plus $1M personally from Amodei; the PAC backs candidates who want stronger AI guardrails and mandatory testing.", src: [3] }
       ],
       reasons: [
-        "No current open-weight flagship; Claude is API/consumer-product only.",
-        "Advocates mandatory testing and export controls that raise the cost of releasing models openly.",
-        "Funds the pro-regulation political network and stayed off the 2026 open-weights letter.",
-        "Its own safety alarms — including the 2026 'Mythos' cyber-capability disclosure — are used to justify pre-release review.",
-        "December 2026: Claude may not be used to break widely used cryptography or to solve the math that security depends on. The live safeguard can also catch overlapping number theory and complexity research."
+        "Researchers using the Claude apps can lose access to the newest model in the middle of a task. Anyone running their own copy would control that choice.",
+        "Anthropic asks for legal power to stop risky releases and a waiting period for all frontier labs.",
+        "The company tried a shorter delay on some of its own work. That matters, though its internal models still have capabilities it withholds from users."
       ],
-      caution: "Anthropic explicitly denies supporting an open-weights ban. The lobbying reports name OVERWATCH, distillation and export controls; they do not record whether the ask was to tighten or loosen. The 8 December policy is not a ban on all mathematics: the text still allows unrelated math research, teaching published work, and designing new cryptographic schemes. Anthropic says the safeguard may block some of that work by mistake. The score was already deep closed, and this action is recorded rather than used to push it further.",
+      caution: "Anthropic opposes a blanket ban on open weights. It says its restrictions aim to give safety research time to catch up and can flag legitimate work by mistake. The new filter covers one part of language model research.",
       sources: [
         { title: "Our position on open-weights models", publisher: "Anthropic / Dario Amodei", date: "2026-07-27", url: "https://www.anthropic.com/news/position-open-weights-models" },
         { title: "OpenAI signs open-weights letter; Anthropic hasn't", publisher: "AI Stock Wire", date: "2026-07-25", url: "https://aistockwire.com/blog/openai-signs-open-weights-letter-anthropic-holdout-july-2026" },
@@ -418,52 +601,62 @@ window.AI_WAR = {
         { title: "LD-2, Anthropic in-house, third quarter 2026", publisher: "LDA / US Senate", date: "2026-10-20", url: "https://lda.gov/filings/public/filing/d0b9f104-2212-4fcc-8304-5c978c366768/print/" },
         { title: "LD-2, Anthropic in-house, second quarter 2026", publisher: "LDA / US Senate", date: "2026-07-20", url: "https://lda.gov/filings/public/filing/812e5787-90df-48ef-a801-500468d63047/print/" },
         { title: "Updates to our Usage Policy and cyber safeguards for cryptanalysis", publisher: "Anthropic", date: "2026-12-08", url: "https://claude.com/changelog/cyber-safeguards-cryptanalysis" },
-        { title: "Usage Policy: Do Not Develop Cryptographic Attacks", publisher: "Anthropic", date: "2026-12-08", url: "https://www.anthropic.com/legal/aup" }
+        { title: "Usage Policy: Do Not Develop Cryptographic Attacks", publisher: "Anthropic", date: "2026-12-08", url: "https://www.anthropic.com/legal/aup" },
+        { title: "Claude Opus 5.6 and Sonnet 5.6 · limits on pretraining research", publisher: "Anthropic", date: "2026-12-21", url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" },
+        { title: "Expanding our safeguards on AI research", publisher: "Sam McCandlish · Anthropic", date: "2026-12-18", url: "https://www.anthropic.com/news/expanding-safeguards-ai-research" },
+        { title: "Report on the first internal waiting period", publisher: "Anthropic", date: "2026-12-21", url: "https://www.anthropic.com/news/piloting-a-speed-limit" }
       ],
-      tags: ["closed-frontier", "policy", "super-pac", "safety-testing"]
+      tags: ["claude", "opus-5.6", "pretraining", "safety", "release-controls", "export-controls"]
     },
 
     /* ---------------- PEOPLE ---------------- */
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-26",
       id: "jensen-huang", name: "Jensen Huang", short: "Jensen Huang", kind: "person",
       role: "CEO, Nvidia",
-      stance: 94, trend: "open", trendNote: "Made himself the open camp's most effective political operator in 2026.",
+      stance: 94, trend: "open", trendNote: "Promised that Hugging Face users could keep choosing rival hardware.",
       confidence: "strong", image: "assets/img/jensen-huang.jpg", mono: "JH",
-      summary: "Huang turned a hardware business into a political position: open weights mean more inference everywhere, which means more Nvidia chips. In 2026 he launched the open-weights letter with his first-ever X post, publicly defended Chinese open models, then was reinstated as CEO after Trump intervened on his behalf — an extraordinary concentration of the open camp's fortunes in one person.",
+      summary: "Huang has argued that American developers should be able to run Chinese models and led a public campaign to protect open weights. His company also wants to own Hugging Face. He says users would retain their choice of models, clouds and chips.",
       actions: [
+        { date: "2026-12-20", title: "Nvidia shares his March interview on open AI", detail: "During the debate over Claude’s research restrictions, Nvidia posted an older clip of Huang arguing for open models. Its timing reflects the company’s decision to share it.", src: [5, 6] },
         { date: "2026-11-23", title: "Reinstated as CEO after Trump intervenes", detail: "Nvidia's board reverses his resignation after Trump says he 'convinced' the board; Huang says he is 'honored to return'. The episode ties the open camp's leading CEO directly to presidential power.", src: [0, 1] },
+        { date: "2026-09-03", title: "Promises hardware choice if Nvidia buys Hugging Face", detail: "In the acquisition announcement Huang said developers could keep choosing their cloud, framework and chips. Four senators later asked the Justice Department to examine whether the deal could undermine that choice.", src: [7, 8] },
         { date: "2026-07-27", title: "'Attackers have frontier AI. Defenders need a frontier AI ecosystem'", detail: "Frames open weights as a security argument, not just a business one, on the Hugging Face incident and the Open Secure AI Alliance.", src: [2] },
         { date: "2026-07-24", title: "Uses his first X post to launch the open-weights letter", detail: "A 25-company letter grows to 133 signatories in three days; the ask is that Washington not restrict open weights before demonstrating risk.", src: [3] },
         { date: "2026-07-17", title: "Defends the right to run Chinese open models", detail: "'These Chinese models are excellent. Open-source models that are excellent should be used.'", src: [4] }
       ],
       reasons: [
-        "Personally fronted the 2026 open-weights coalition rather than delegating it.",
-        "Defends open Chinese models even when US policy is moving the other way.",
-        "His company ships open Nemotron models and is buying the open-model hub.",
-        "Trump's intervention on his behalf makes him a direct ally of the open camp in the White House."
+        "He used his first post on X to promote a coalition defending access to weights.",
+        "He defended the right to run foreign models during a debate over restricting them.",
+        "He made a specific commitment to keep Hugging Face usable with competing hardware."
       ],
+      caution: "Nvidia’s December post resurfaced a March interview. The September promise about the acquisition concerns future conduct, and senators have asked for an independent review.",
       sources: [
         { title: "Jensen Huang reinstated as Nvidia CEO after Trump intervenes", publisher: "The Guardian", date: "2026-11-23", url: "https://www.theguardian.com/technology/2026/nov/23/jensen-huang-reinstated-as-nvidia-chief-executive" },
         { title: "Why Trump is defending former Nvidia CEO Jensen Huang", publisher: "CNN", date: "2026-11-17", url: "https://www.cnn.com/2026/11/17/politics/trump-nvidia-jensen-huang-china" },
         { title: "50 signed Nvidia's open-weights letter; Anthropic didn't", publisher: "Native First", date: "2026-08-13", url: "https://nativefirst.ai/blog/nvidia-open-weights-letter/" },
         { title: "Open-weights letter launch coverage", publisher: "The Register", date: "2026-07-24", url: "https://www.theregister.com/ai-and-ml/2026/07/24/tech-leaders-issue-letter-to-train-uncle-sam-about-value-of-open-weight-ai/5278533" },
-        { title: "Huang defends Chinese AI", publisher: "TechSpot", date: "2026-07", url: "https://www.techspot.com/news/113210-nvidia-jensen-huang-defends-chinese-ai-open-source.html" }
+        { title: "Huang defends Chinese AI", publisher: "TechSpot", date: "2026-07", url: "https://www.techspot.com/news/113210-nvidia-jensen-huang-defends-chinese-ai-open-source.html" },
+        { title: "Nvidia, Musk and Delangue respond to Claude research controls", publisher: "Axios", date: "2026-12-20", url: "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai" },
+        { title: "Nvidia’s post about freedom to do research", publisher: "Nvidia AI on X", date: "2026-12-20", url: "https://x.com/NVIDIAAI/status/2134458337437864235" },
+        { title: "Hugging Face acquisition agreement and hardware choice", publisher: "Jensen Huang · Nvidia", date: "2026-09-03", url: "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/" },
+        { title: "Signed letter to the Justice Department on Nvidia and Hugging Face", publisher: "US Senate", date: "2026-12-20", url: "https://www.commerce.senate.gov/wp-content/uploads/2026/12/2026.12.20-Letter-to-DOJ-re-NVIDIAs-Acquisition-of-Hugging-Face.pdf" }
       ],
       tags: ["open-weights", "nvidia", "policy", "trump"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26",
       id: "mark-zuckerberg", name: "Mark Zuckerberg", short: "Mark Zuckerberg", kind: "person",
       role: "CEO, Meta",
-      stance: 86, trend: "open", trendNote: "August manifesto, then Muse Spark Open in October. The custom licence does not block a person from running it.",
+      stance: 86, trend: "open", trendNote: "Meta followed Spark Open with a model people can run on a home computer.",
       confidence: "strong", image: "assets/img/mark-zuckerberg.jpg", mono: "MZ",
-      summary: "Zuckerberg is the open camp's most explicit ideologue among the platform CEOs: his 2024 essay made open weights a strategy, and his August 2026 manifesto made concentrating AI in a few companies or governments the thing to fear. The company then shipped Muse Spark Open in October. He still runs a closed hosted line beside it, and the open flagship carries Meta's own licence rather than a permissive one.",
+      summary: "Zuckerberg argues that giving one organisation too much control over AI is itself a risk. Meta went from promising a downloadable version of Spark to shipping it. In December the company released a smaller model under Apache 2.0 that more people can afford to run.",
       actions: [
+        { date: "2026-12-18", title: "Meta releases a version of Glimmer for home computers", detail: "The company published Muse Glimmer 1.5 with an Apache 2.0 licence. A person with a suitable GPU can keep a copy and change it without going back to Meta for each request.", src: [5, 6] },
         { date: "2026-10-15", title: "Meta releases Muse Spark Open under his open-weights line", detail: "The 816B-parameter model he promised in August lands as downloadable weights, including a path to run it locally. The licence is Meta's, with limited commercial terms.", src: [3] },
-        { date: "2026-08-10", title: "Warns that AI's biggest risk is one entity with too much control", detail: "Publishes the manifesto and opens Muse Glimmer under Apache 2.0, framing distributed access as the defence against concentrated AI power. The frontier Spark weights are promised, not shipped, that day.", src: [0, 4] },
+        { date: "2026-08-10", title: "Warns that AI's biggest risk is one entity with too much control", detail: "Publishes the manifesto and opens Muse Glimmer under Apache 2.0, framing distributed access as the defence against concentrated AI power. The frontier Spark weights are promised, not shipped, that day.", src: [0, 4, 1] },
         { date: "2024-07-23", title: "'Open Source AI is the Path Forward'", detail: "Argues open weights expand who can build and inspect AI, and that closed approaches make the ecosystem less safe over time.", src: [2] }
       ],
       reasons: [
@@ -472,12 +665,15 @@ window.AI_WAR = {
         "Explicitly names concentration of AI power as the risk to avoid.",
         "The open flagship carries Meta's own licence. Individuals can still download, inspect and run it, which is the part that counts."
       ],
+      caution: "The December release is an action by Meta under his leadership. His own case against concentration is in his earlier writing.",
       sources: [
         { title: "Zuckerberg outlines Meta's ambitions for AI", publisher: "AP", date: "2026-08-10", url: "https://apnews.com/article/meta-ai-mark-zuckerberg-artificial-intelligence-df8a4e7d7825470d09e8090367457c2c" },
         { title: "Zuckerberg manifesto pushes an open-source approach", publisher: "TechXplore", date: "2026-08-10", url: "https://techxplore.com/news/2026-08-zuckerberg-manifesto-source-approach-ai.html" },
         { title: "Open Source AI Is the Path Forward", publisher: "LWN.net", date: "2024-07-23", url: "https://lwn.net/Articles/982954/" },
         { title: "Introducing Muse Spark Open", publisher: "Meta AI Research", date: "2026-10-15", url: "https://research.meta.ai/blog/muse-spark-open" },
-        { title: "Zuckerberg: AI's biggest risk is one entity with too much control", publisher: "Axios", date: "2026-08-10", url: "https://www.axios.com/2026/08/10/zuckerberg-ai-manifesto-meta" }
+        { title: "Zuckerberg: AI's biggest risk is one entity with too much control", publisher: "Axios", date: "2026-08-10", url: "https://www.axios.com/2026/08/10/zuckerberg-ai-manifesto-meta" },
+        { title: "Muse Glimmer 1.5 and local inference", publisher: "Meta Research", date: "2026-12-18", url: "https://research.meta.ai/blog/muse-glimmer-1-5" },
+        { title: "Muse Glimmer 1.5 30B · model card and licence", publisher: "Meta on Hugging Face", date: "2026-12-18", url: "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" }
       ],
       tags: ["open-weights", "llama", "manifesto"]
     },
@@ -506,26 +702,30 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-26",
       id: "yann-lecun", name: "Yann LeCun", short: "Yann LeCun", kind: "person",
       role: "Turing laureate; co-founder, AMI Labs",
-      stance: 84, trend: "open", trendNote: "Left Meta but kept the open-source argument; now building a new lab.",
+      stance: 84, trend: "open", trendNote: "Signs the public petition against identifying users to access covered models.",
       confidence: "strong", image: "assets/img/yann-lecun.jpg", mono: "YL",
-      summary: "LeCun has spent years arguing that open, distributed AI is both safer and more pluralistic than a handful of closed assistants. He left Meta in 2025 to co-found AMI Labs in Paris, raised over $1B, and continues to argue that restricting open research mainly slows the restrictor down.",
+      summary: "LeCun argues that giving a few companies control over the assistants people rely on is itself a risk. He has now put his name to a concrete access question by signing the letter opposing mandatory identity checks for downloads under TRACE.",
       actions: [
+        { date: "2026-12", title: "Signs a letter opposing identity checks on covered model downloads", detail: "The public list includes his name. The letter urges Congress to reject TRACE as written and protect people’s ability to study, change and run models they obtain lawfully.", src: [3, 4, 5] },
         { date: "2026-03-10", title: "Launches AMI Labs with ~$1.03B", detail: "A Paris-based lab for world models, co-founded with Pascale Fung, after leaving Meta — a bet on a different architecture and an open research culture.", src: [0] },
         { date: "2025-07-08", title: "Defends open-source AI against restriction", detail: "At AI for Good in Geneva: restricting open research to slow rivals is 'a bit like shooting yourself in the foot'. Open systems let users choose their own biases, like reading different news sources.", src: [1] },
         { date: "2025-05-31", title: "Calls for a shared, distributed open model", detail: "At the Paris AI Action Summit, describes training open platforms across distributed data centres so many countries contribute to a common model.", src: [2] }
       ],
       reasons: [
-        "A consistent, decades-long public argument for open research and distributed AI.",
-        "Frames concentration — not 'bad behaviour' — as the biggest danger of AI.",
-        "Put his career where the argument is: left Meta to build a new lab."
+        "He has argued publicly for a shared base of models that many people can build on.",
+        "His signature supports independent access to model weights and the right to study and change them."
       ],
+      caution: "The petition lists individual signers. It gives no date for LeCun’s signature and makes no claim that his employer endorsed it.",
       sources: [
         { title: "Yann LeCun's AMI Labs raises $1.03B to build world models", publisher: "TechCrunch", date: "2026-03-09", url: "https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/" },
         { title: "Meta's Yann LeCun defends open-source AI amid geopolitical tension", publisher: "Observer", date: "2025-07-08", url: "https://observer.com/2025/07/metas-yann-lecun-defends-open-source-a-i-amid-geopolitical-tension/" },
-        { title: "LeCun: nations should contribute to a shared open-source AI model", publisher: "Business Insider", date: "2025-05-31", url: "https://www.businessinsider.com/meta-yann-lecun-shared-open-source-ai-model-2025-5" }
+        { title: "LeCun: nations should contribute to a shared open-source AI model", publisher: "Business Insider", date: "2025-05-31", url: "https://www.businessinsider.com/meta-yann-lecun-shared-open-source-ai-model-2025-5" },
+        { title: "Public petition to Congress on TRACE and list of signers", publisher: "Open Intelligence Foundation", date: "2026-12", url: "https://openintelligence.foundation/protect-open-models/" },
+        { title: "TRACE and the public letter · signers and Ng’s newsletter", publisher: "Cowry Tech News", date: "2026-12-20", url: "https://cowrytechnews.com/trace-act-open-weight-ai-kyc-bill/" },
+        { title: "H.R. 11301 · TRACE Act · identity checks and covered models", publisher: "GovInfo", date: "2026-12-09", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/pdf/BILLS-119hr11301ih.pdf" }
       ],
       tags: ["open-weights", "research", "ami-labs"]
     },
@@ -578,77 +778,309 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-26",
       id: "elon-musk", name: "Elon Musk", short: "Elon Musk", kind: "person",
       role: "CEO, SpaceXAI (xAI); owner of X",
-      stance: 30, trend: "steady", trendNote: "Open-source rhetoric, closed frontier product.",
+      stance: 30, trend: "steady", trendNote: "Backs Nvidia’s criticism of research limits. Grok’s latest weights remain private.",
       confidence: "moderate", image: "assets/img/elon-musk.jpg", mono: "EM",
-      summary: "Musk is loud about open AI and even open-sourced Grok-1 under Apache 2.0 — but his current flagship Grok models are closed, and xAI did not sign the 2026 open-weights letter. He is an open-camp sympathiser whose shipping record has drifted the other way.",
+      summary: "Musk agreed with Nvidia’s defence of open research in the debate over Claude. He also released Grok-1 under Apache 2.0. The models people use in today’s Grok service are a different matter. Users depend on xAI to run them.",
       actions: [
+        { date: "2026-12-20", title: "Agrees with Nvidia’s defence of open research", detail: "After Anthropic announced limits on using Claude for language model research, Musk endorsed an Nvidia post questioning such restrictions. Nvidia had shared an old interview clip of Jensen Huang.", src: [2, 3, 4] },
         { date: "2026-07-24", title: "xAI stays off the open-weights letter", detail: "While Nvidia, Meta, Microsoft, OpenAI, Google and Amazon sign, xAI is absent.", src: [0] },
         { date: "2024-03-17", title: "Open-sources Grok-1", detail: "Releases the weights under Apache 2.0, positioning xAI against 'ClosedAI' — the moment that built his open-source reputation.", src: [1] }
       ],
       reasons: [
-        "Has a real permissive open-weight release in Grok-1.",
-        "Still uses 'open' as a brand argument against OpenAI.",
-        "But the live flagship is closed and his company stayed off the 2026 letter."
+        "Musk’s company published Grok-1 weights, giving others a model they could adapt and run.",
+        "His latest public intervention supports researchers’ freedom to use AI to develop AI.",
+        "The release record for recent Grok models carries more weight here than a short public reply."
       ],
-      caution: "Personal statements are frequent and inconsistent; score follows xAI's releases.",
+      caution: "He endorsed the point in Nvidia’s post. That reply made no commitment to release any Grok weights.",
       sources: [
         { title: "OpenAI signs letter; Anthropic and xAI hold out", publisher: "AI Stock Wire", date: "2026-07-25", url: "https://aistockwire.com/blog/openai-signs-open-weights-letter-anthropic-holdout-july-2026" },
-        { title: "Why Elon Musk's 'open-sourcing' Grok matters — and why it doesn't", publisher: "TechCrunch", date: "2024-03-18", url: "https://techcrunch.com/2024/03/18/why-elon-musks-ai-company-open-sourcing-grok-matters-and-why-it-doesnt/" }
+        { title: "Why Elon Musk's 'open-sourcing' Grok matters — and why it doesn't", publisher: "TechCrunch", date: "2024-03-18", url: "https://techcrunch.com/2024/03/18/why-elon-musks-ai-company-open-sourcing-grok-matters-and-why-it-doesnt/" },
+        { title: "Reply to Nvidia AI", publisher: "Elon Musk on X", date: "2026-12-20", url: "https://x.com/elonmusk/status/2134520549023871275" },
+        { title: "Nvidia, Musk and Delangue respond to Claude research controls", publisher: "Axios", date: "2026-12-20", url: "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai" },
+        { title: "Nvidia shares Huang’s March comments on open research", publisher: "The Next Web", date: "2026-12-20", url: "https://thenextweb.com/news/nvidia-anthropic-research-block-musk-no-claude-licence" }
       ],
       tags: ["mixed", "grok", "open-weights"]
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-26",
+      id: "sam-mccandlish", name: "Sam McCandlish", short: "McCandlish", kind: "person",
+      role: "Co-founder and Responsible Scaling Officer, Anthropic",
+      stance: -80, trend: "closed", trendNote: "Designed to slow the use of Claude to build new language models.",
+      confidence: "strong", image: null, mono: "SM",
+      summary: "McCandlish made the public case for limiting Claude’s help with language model research, including work on small models. He says a discovery can spread well beyond its original lab. That leaves Anthropic deciding which research tasks outsiders can do with the newest Claude.",
+      actions: [
+        { date: "2026-12-21", title: "Anthropic puts the announced restriction into Opus 5.6", detail: "The release notes describe the filter McCandlish announced three days earlier. In Claude’s apps it moves flagged work to the preceding model and tells the user.", src: [0, 1] },
+        { date: "2026-12-18", title: "Defends restrictions even for small language model projects", detail: "In a signed explanation he said the same ideas can help train both small and large models. He supported a possible 60 to 90 day wait for frontier developers and a government power to stop training or release.", src: [1] }
+      ],
+      reasons: [
+        "He defended withholding some research capabilities from paying users while keeping them in Anthropic’s internal models.",
+        "He also backed government authority to halt risky training and releases across frontier labs, including his own."
+      ],
+      caution: "His argument concerns a hosted research tool. He says customers should be told about a block and allowed to continue on an earlier model. It is a narrower claim than a call to outlaw open weights.",
+      sources: [
+        { title: "Claude Opus 5.6 and Sonnet 5.6 · limits on pretraining research", publisher: "Anthropic", date: "2026-12-21", url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" },
+        { title: "Expanding our safeguards on AI research", publisher: "Sam McCandlish · Anthropic", date: "2026-12-18", url: "https://www.anthropic.com/news/expanding-safeguards-ai-research" }
+      ],
+      tags: ["anthropic", "claude", "pretraining", "safety", "release-controls"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "clement-delangue", name: "Clément Delangue", short: "Delangue", kind: "person",
+      role: "Co-founder and CEO, Hugging Face",
+      stance: 86, trend: "open", trendNote: "Says restricting research concentrates power in a few labs.",
+      confidence: "strong", image: "assets/img/clement-delangue.jpg", mono: "CD",
+      summary: "Delangue wants a small company, a researcher or a community group to be able to adapt an existing model without having to build one from scratch. He argues that letting a few providers decide which experiments are allowed makes AI less safe by concentrating power.",
+      actions: [
+        { date: "2026-12-23", title: "Reportedly helps organise opposition to new download rules", detail: "Semafor identified Delangue among advocates coordinating a response to the proposed TRACE bill in Washington. The report describes an emerging coalition.", src: [0, 1] },
+        { date: "2026-12-21", title: "Pushes back on Warren’s request for antitrust scrutiny", detail: "Delangue said the push for closer review of Nvidia’s planned purchase of Hugging Face was a mistake. He argued that delays made it harder for his team to compete and offered to meet Warren.", src: [2, 3, 0] },
+        { date: "2026-12-19", title: "Challenges Anthropic’s decision to limit research with Claude", detail: "In a reply to Sam McCandlish, Delangue argued that the restrictions put more power in fewer hands, hurt legitimate researchers and businesses and could leave bad actors undeterred.", src: [4, 5] },
+        { date: "2026-12-16", title: "Explains what a developer needs to reproduce a model", detail: "In a Big Technology interview, Delangue said downloadable weights let smaller firms customise models. For someone to reproduce the training, he also wants the data and training scripts published.", src: [6, 7] },
+        { date: "2026-12", title: "Signs a letter opposing identity checks on covered model downloads", detail: "The public list includes his name. The letter urges Congress to reject TRACE as written and protect people’s ability to study, change and run models they obtain lawfully.", src: [9, 10, 11] },
+        { date: "2026-09-03", title: "Hugging Face agrees to a sale to Nvidia", detail: "Nvidia says the hub would continue to support models and hardware from across the industry. The proposed deal would put the platform under a major hardware supplier.", src: [8] }
+      ],
+      reasons: [
+        "He publicly challenged Anthropic’s decision to restrict pretraining research.",
+        "He describes a spectrum from downloadable weights to publishing enough data and code for others to reproduce training.",
+        "He leads a platform where developers distribute models that other people can run."
+      ],
+      caution: "Nvidia has agreed to buy Hugging Face. The pending deal raises a separate question about who controls that distribution channel.",
+      sources: [
+        { title: "Open-source AI supporters organise in Washington", publisher: "Semafor", date: "2026-12-23", url: "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight" },
+        { title: "Open-model groups and the debate over TRACE", publisher: "CTOL", date: "2026-12-23", url: "https://www.ctol.digital/news/open-source-ai-coalition-washington-lobbying-whistleblower-protections-2027/" },
+        { title: "Hugging Face CEO challenges call to scrutinise Nvidia deal", publisher: "Bloomberg Law", date: "2026-12-21", url: "https://news.bloomberglaw.com/antitrust/hugging-face-ceo-calls-doj-scrutiny-of-nvidia-deal-a-mistake" },
+        { title: "Reply to Elizabeth Warren on the Nvidia deal", publisher: "Clément Delangue on X", date: "2026-12-21", url: "https://x.com/ClementDelangue/status/2135078348040614310" },
+        { title: "Response to Sam McCandlish on limits to AI research", publisher: "Clément Delangue on X", date: "2026-12-19", url: "https://x.com/ClementDelangue/status/2134178008927748568" },
+        { title: "Nvidia, Musk and Delangue respond to Claude research controls", publisher: "Axios", date: "2026-12-20", url: "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai" },
+        { title: "Clément Delangue on the case for open source AI", publisher: "Big Technology", date: "2026-12-16", url: "https://www.youtube.com/watch?v=2zjsNsweoH4" },
+        { title: "Interview transcript · degrees of openness from 4 minutes in", publisher: "Big Technology via OpenNash", date: "2026-12-16", url: "https://podcasts.opennash.com/shows/big-technology-podcast/the-case-for-open-source-ai-with-clem-delangue-b6dd00/" },
+        { title: "Hugging Face acquisition agreement and hardware choice", publisher: "Jensen Huang · Nvidia", date: "2026-09-03", url: "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/" },
+        { title: "Public petition to Congress on TRACE and list of signers", publisher: "Open Intelligence Foundation", date: "2026-12", url: "https://openintelligence.foundation/protect-open-models/" },
+        { title: "TRACE and the public letter · signers and Ng’s newsletter", publisher: "Cowry Tech News", date: "2026-12-20", url: "https://cowrytechnews.com/trace-act-open-weight-ai-kyc-bill/" },
+        { title: "H.R. 11301 · TRACE Act · identity checks and covered models", publisher: "GovInfo", date: "2026-12-09", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/pdf/BILLS-119hr11301ih.pdf" }
+      ],
+      tags: ["clem", "hugging-face", "open-weights", "open-source", "pretraining", "trace"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "aidan-gomez", name: "Aidan Gomez", short: "Aidan Gomez", kind: "person",
+      role: "Co-founder and CEO, Cohere",
+      stance: 67, trend: "open", trendNote: "Argues that more countries should have the ability to build and run AI.",
+      confidence: "strong", image: "assets/img/aidan-gomez.jpg", mono: "AG",
+      summary: "Gomez wants hospitals, banks and governments to be able to inspect models, adapt them and operate them in their own facilities. Cohere has released weights on permissive terms and sells private deployments to institutions.",
+      actions: [
+        { date: "2026-12-23", title: "Cohere completes its combination with Aleph Alpha", detail: "Under Gomez, Cohere brought the two companies together around a pitch to governments and industry. Customers would choose where to deploy the systems and how to govern them.", src: [0] },
+        { date: "2026-12-07", title: "Cohere releases speech models for local use", detail: "The company made Transcribe 2 and Nano available under Apache 2.0, following Command A+ in May.", src: [1, 2] },
+        { date: "2026-10-29", title: "Argues for more countries and companies building frontier AI", detail: "Writing with Nicholas Frosst and Ivan Zhang, Gomez argued that organisations should be able to inspect, adapt and run AI in their own environments. They made the case for a major supplier outside the US and China.", src: [3] }
+      ],
+      reasons: [
+        "In a joint essay he argued that more countries should be able to build frontier AI and choose the laws their systems operate under.",
+        "Cohere released both a language model and speech recognition models under Apache 2.0.",
+        "The merger with Aleph Alpha may give customers more local control while reducing the number of independent vendors."
+      ],
+      caution: "His strongest personal argument is for institutional and national control. The evidence for broader public access comes from the files Cohere actually published.",
+      sources: [
+        { title: "Cohere and Aleph Alpha complete their merger", publisher: "Cohere", date: "2026-12-23", url: "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination" },
+        { title: "Transcribe 2 and Nano · release announcement", publisher: "Cohere", date: "2026-12-07", url: "https://cohere.com/blog/transcribe-2" },
+        { title: "Command A+ release and Apache 2.0 terms", publisher: "Cohere", date: "2026-05-20", url: "https://cohere.com/blog/cohere-releases-command-a-plus" },
+        { title: "Who Gets to Build the Frontier for AI", publisher: "Cohere co-founders", date: "2026-10-29", url: "https://cohere.com/blog/who-gets-to-build-the-frontier-for-ai" }
+      ],
+      tags: ["cohere", "aleph-alpha", "open-weights", "sovereign-ai", "canada"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "nathan-lambert", name: "Nathan Lambert", short: "N. Lambert", kind: "person",
+      role: "Executive director, Trillium Labs · founder of Interconnects",
+      stance: 81, trend: "open", trendNote: "Promotes open research and publicly cancelled Claude.",
+      confidence: "strong", image: null, mono: "NL",
+      summary: "Lambert helped build Olmo at the Allen Institute for AI. At Trillium Labs he wants outsiders to be able to study how training shapes a model’s behaviour. He also made his decision to cancel Claude public during the dispute over access to research tools.",
+      actions: [
+        { date: "2026-12-19", title: "Publicly shares his Claude cancellation", detail: "Lambert posted his cancellation after Anthropic announced restrictions on language model research. Tom’s Guide documented it alongside a university group’s decision to leave.", src: [0, 1, 2] },
+        { date: "2026-12-16", title: "Outlines how others could study model behaviour", detail: "Lambert and Tom Zick described work on public datasets, tests and training methods for open models. The aim is to let independent teams examine how labs shape the way a model behaves.", src: [3, 4] }
+      ],
+      reasons: [
+        "He helped develop a family of open models and now leads an independent research lab.",
+        "His lab plans to make data, models and tests available for other researchers to study.",
+        "His cancellation is a protest. His actual work on models carries more weight here."
+      ],
+      caution: "The December research update describes ongoing projects and plans. It does not establish that every proposed dataset or model has shipped.",
+      sources: [
+        { title: "Lambert shares his cancellation", publisher: "Nathan Lambert on X", date: "2026-12-19", url: "https://x.com/natolambert/status/2134323421626404967" },
+        { title: "Researchers cancel Claude subscriptions after the new limits", publisher: "Tom’s Guide", date: "2026-12-21", url: "https://www.tomsguide.com/ai/claude/anthropic-facing-declaude-boycott-over-claude-opus-5-6-limits-and-secret-downgrades-to-older-ai-models" },
+        { title: "Expanding our safeguards on AI research", publisher: "Sam McCandlish · Anthropic", date: "2026-12-18", url: "https://www.anthropic.com/news/expanding-safeguards-ai-research" },
+        { title: "Trillium Labs winter research update", publisher: "Nathan Lambert and Tom Zick", date: "2026-12-16", url: "https://blog.trilliumlabs.org/p/trillium-labs-update-winter-2026" },
+        { title: "Lambert’s current role and previous work on Olmo", publisher: "Interconnects", date: "2026-12", url: "https://www.interconnects.ai/about" }
+      ],
+      tags: ["trillium-labs", "interconnects", "olmo", "ai2", "open-research", "claude"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "chenyan-xiong", name: "Chenyan Xiong", short: "C. Xiong", kind: "person",
+      role: "Associate professor, Carnegie Mellon University",
+      stance: 52, trend: "open", trendNote: "Cancelled his group’s Claude subscriptions while the group kept weights public with a new exclusion.",
+      confidence: "moderate", image: null, mono: "CX",
+      summary: "Xiong said he cancelled Claude for his research group after Anthropic announced limits on language model research. A few days later his group changed the licence on a model it shares publicly. Independent researchers can still download the files, but the new terms single out Anthropic.",
+      actions: [
+        { date: "2026-12-23", title: "His CMU group changes the licence on a public model", detail: "The RePro rephraser files remain downloadable. The group now uses MITNC-1.0 for its contribution. Section 2 withholds permission from Anthropic and affiliates and limits passing material on to them.", src: [0, 1, 2] },
+        { date: "2026-12-19", title: "Says he cancelled his group’s Claude subscriptions", detail: "Xiong announced the decision after Anthropic described the limits on using Claude for pretraining research. He also raised a concern about academics sharing records of their work with the provider.", src: [3, 4, 5, 6] }
+      ],
+      reasons: [
+        "Xiong publicly chose to end his group’s subscriptions to a service that limits outside research.",
+        "His lab distributes weights that others can run. Its latest terms exclude one provider and its affiliates, which limits how open the licence is."
+      ],
+      caution: "The cancellation is Xiong’s statement. The licence change is an action by his research group. The terms leave independent users free to choose tools for their own purposes, and the underlying Qwen portions keep their Apache 2.0 licence.",
+      sources: [
+        { title: "MITNC-1.0 · section 2 and independent users", publisher: "CMU research group", date: "2026-12-23", url: "https://huggingface.co/cx-cmu/repro-rephraser-4B/blob/d5125c517a11950361fe97dd5e7a4c7ce29e7d33/LICENSE" },
+        { title: "RePro rephraser · model files and licence change", publisher: "CMU research group", date: "2026-12-23", url: "https://huggingface.co/cx-cmu/repro-rephraser-4B/tree/main" },
+        { title: "RePro model card · base model and licence", publisher: "CMU research group", date: "2026-12-23", url: "https://huggingface.co/cx-cmu/repro-rephraser-4B" },
+        { title: "Researchers cancel Claude subscriptions after the new limits", publisher: "Tom’s Guide", date: "2026-12-21", url: "https://www.tomsguide.com/ai/claude/anthropic-facing-declaude-boycott-over-claude-opus-5-6-limits-and-secret-downgrades-to-older-ai-models" },
+        { title: "Xiong on cancelling Claude for his research group", publisher: "Chenyan Xiong on X", date: "2026-12-19", url: "https://x.com/XiongChenyan/status/2134148604495647143" },
+        { title: "Chenyan Xiong and the research group", publisher: "Carnegie Mellon University", date: "2026-12", url: "https://www.cs.cmu.edu/~cx/" },
+        { title: "Expanding our safeguards on AI research", publisher: "Sam McCandlish · Anthropic", date: "2026-12-18", url: "https://www.anthropic.com/news/expanding-safeguards-ai-research" }
+      ],
+      tags: ["cmu", "carnegie-mellon", "claude", "mitnc", "open-weights", "research"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "andrew-ng", name: "Andrew Ng", short: "Andrew Ng", kind: "person",
+      role: "Founder, DeepLearning.AI · co-founder, Coursera",
+      stance: 82, trend: "open", trendNote: "Signed the letter opposing mandatory identification for model downloads.",
+      confidence: "strong", image: "assets/img/andrew-ng.jpg", mono: "AN",
+      summary: "Ng argues that people should be able to choose between many providers and run open models for themselves. He objected to TRACE because mandatory identification would make downloads harder for legitimate users while doing little to stop determined offenders.",
+      actions: [
+        { date: "2026-12-18", title: "Explains why he signed the petition against TRACE", detail: "In his newsletter, as reported by Cowry Tech News, Ng said the proposed checks could be easy to evade while burdening ordinary users of downloadable models and their derivatives. His name appears on the public petition.", src: [0, 1, 2] },
+        { date: "2026-08", title: "Warns against a few companies deciding who can use AI", detail: "At the Ai4 conference, Ng argued that openness and competition among providers give more people a choice over how they use AI.", src: [3] }
+      ],
+      reasons: [
+        "He signed the public petition asking Congress to drop compulsory identification for lawful access to covered models.",
+        "He has argued for competition between many sources of AI so no small group can determine the terms for everyone."
+      ],
+      caution: "The argument about how effective identity checks would be is Ng’s assessment. TRACE has been proposed in Congress.",
+      sources: [
+        { title: "TRACE and the public letter · signers and Ng’s newsletter", publisher: "Cowry Tech News", date: "2026-12-20", url: "https://cowrytechnews.com/trace-act-open-weight-ai-kyc-bill/" },
+        { title: "Public petition to Congress on TRACE and list of signers", publisher: "Open Intelligence Foundation", date: "2026-12", url: "https://openintelligence.foundation/protect-open-models/" },
+        { title: "H.R. 11301 · TRACE Act · identity checks and covered models", publisher: "GovInfo", date: "2026-12-09", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/pdf/BILLS-119hr11301ih.pdf" },
+        { title: "Ng, Li and Hinton on access to AI at Ai4", publisher: "TechCrunch", date: "2026-08-12", url: "https://techcrunch.com/2026/08/12/as-ai-safety-concerns-mount-three-pioneers-make-the-case-for-staying-open/" }
+      ],
+      tags: ["deeplearning.ai", "coursera", "trace", "hr11301", "open-weights"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "jeff-dean", name: "Jeff Dean", short: "Jeff Dean", kind: "person",
+      role: "Discovery Loop co-founder · former chief scientist at Google",
+      stance: 59, trend: "open", trendNote: "Confirms he signed the public letter opposing TRACE.",
+      confidence: "moderate", image: "assets/img/jeff-dean.jpg", mono: "JD",
+      summary: "Dean publicly backed open models and joined a petition against requiring people to identify themselves before downloading certain weights. That is a concrete position on a proposed barrier to access. His new company’s release plans are a separate question.",
+      actions: [
+        { date: "2026-12-16", title: "Confirms his support for the open-model petition", detail: "Dean said he signed and considers open models important to AI. The petition asks Congress to reject the proposed download registration requirements in TRACE. His name is on the public list.", src: [0, 1, 2, 3] },
+        { date: "2026-12-02", title: "New lab Discovery Loop announces its funding", detail: "After leaving Google, Dean co-founded the AI research company. This establishes his role when he signed the letter. It carries no weight in the score.", src: [4] }
+      ],
+      reasons: [
+        "He confirmed his signature on a letter that asks for the right to run and modify publicly available models independently.",
+        "The proposal he opposed would also apply to some models derived from foreign weights."
+      ],
+      caution: "Dean signed as an individual. His name on the letter cannot establish the position of either Discovery Loop or Google.",
+      sources: [
+        { title: "Confirms his signature on the petition", publisher: "Jeff Dean on X", date: "2026-12-16", url: "https://x.com/JeffDean/status/2133181605690683397" },
+        { title: "Public petition to Congress on TRACE and list of signers", publisher: "Open Intelligence Foundation", date: "2026-12", url: "https://openintelligence.foundation/protect-open-models/" },
+        { title: "TRACE and the public letter · signers and Ng’s newsletter", publisher: "Cowry Tech News", date: "2026-12-20", url: "https://cowrytechnews.com/trace-act-open-weight-ai-kyc-bill/" },
+        { title: "Dean confirms his support for open models and the letter (Chinese)", publisher: "AREX Research", date: "2026-12-16", url: "https://www.arex-research.com/articles/bf2a13a0-a9c6-4e40-b71c-f7147dcee9a2" },
+        { title: "Dean’s move from Google to Discovery Loop", publisher: "TechCrunch", date: "2026-12-02", url: "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/" }
+      ],
+      tags: ["discovery-loop", "google", "trace", "hr11301", "open-weights"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "jacob-robinson", name: "Jacob Robinson", short: "Jacob Robinson", kind: "person",
+      role: "Lawyer and advocate for open model publication",
+      stance: 65, trend: "open", trendNote: "Defends publishing model weights and opposes mandatory identification for downloads.",
+      confidence: "moderate", image: null, mono: "JR",
+      summary: "Robinson argues that model files convey scientific knowledge and people should be free to publish them. On Bankless he opposed proposed identity checks for downloads and challenged the attempt by four states to restrict the release of high-risk models.",
+      actions: [
+        { date: "2026-12-21", title: "Makes the case for a right to share weights", detail: "In a Bankless interview, Robinson argued that publishing a model can be protected expression. He criticised the TRACE Act’s proposed download checks and discussed the four-state lawsuit seeking limits on high-risk releases.", src: [0, 1, 2, 3] }
+      ],
+      reasons: [
+        "He defends the right to publish weights and for other researchers to build on them.",
+        "He supports prosecuting unlawful conduct by users while opposing restrictions based on what someone might later do with a model."
+      ],
+      caution: "This is his argument about free speech. The court documents describe a narrower request for outside scrutiny of high-risk models. No ruling on his argument is implied.",
+      sources: [
+        { title: "Interview with Jacob Robinson · model publication at 34:36", publisher: "Bankless via Noise", date: "2026-12-21", url: "https://bringnoise.com/s/bankless/e/bankless-66/transcript" },
+        { title: "Could Congress end anonymous downloads of open-weight models?", publisher: "Bankless", date: "2026-12-21", url: "https://www.youtube.com/watch?v=-b3RHD7RGl0" },
+        { title: "H.R. 11301 · TRACE Act · identity checks and covered models", publisher: "GovInfo", date: "2026-12-09", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/pdf/BILLS-119hr11301ih.pdf" },
+        { title: "States’ motion for preliminary injunction · monitoring on p. 70 and signatories on p. 75", publisher: "US District Court, Rhode Island", date: "2026-12-16", url: "https://nmdoj.gov/wp-content/uploads/2-PI-Motion.pdf#page=70" }
+      ],
+      tags: ["first-amendment", "open-weights", "free-speech", "trace-act", "hr11301", "lawsuit"]
+    },
+
+    {
+      updated: "2026-12-26", previous: {"updated":"2026-12-05","stance":-55},
       id: "sam-altman", name: "Sam Altman", short: "Sam Altman", kind: "person",
       role: "CEO, OpenAI",
-      stance: -55, trend: "closed", trendNote: "Pushes tiered access while keeping the frontier proprietary.",
+      stance: -66, trend: "closed", trendNote: "Proposes federal limits on what the most capable systems can do.",
       confidence: "strong", image: "assets/img/sam-altman.jpg", mono: "SA",
-      summary: "Altman presents OpenAI as 'both open source and proprietary', but the company's actual policy is to keep the powerful models behind paid access tiers while releasing a single older open-weight line. His 2026 signature on the open-weights letter came after pressure, and the current product direction points the other way.",
+      summary: "Altman has defended room for both downloadable and proprietary AI. His latest proposal gives a federal agency power to inspect the leading labs and set limits on advanced systems. OpenAI itself chooses who can work with GPT-Ada and on which projects.",
       actions: [
+        { date: "2026-12-23", title: "Calls for a federal agency to inspect labs and set limits", detail: "Altman proposed common limits for a small number of advanced systems. Developers would need to make a safety case to go further. He also proposed inspections and eventually limiting how far AI could surpass people.", src: [3, 4, 5] },
+        { date: "2026-12-21", title: "OpenAI starts Voyager with a small group of partners", detail: "Under Altman, OpenAI chose to grant access to GPT-Ada on a project-by-project basis. The launch offers hosted use and experiments run by OpenAI staff.", src: [6] },
         { date: "2026-08", title: "Oversees narrower free-tier model access", detail: "Under the August 2026 limits, free accounts only get GPT-5.6 Luna while the stronger models require payment — a clear 'gate the good model' posture.", src: [0] },
         { date: "2026-07-24", title: "'Both open source and proprietary models'", detail: "Posts support for the open-weights letter before OpenAI signs a day later; the phrasing keeps the closed frontier as the priority.", src: [1] },
         { date: "2025-08-05", title: "Presides over the gpt-oss release", detail: "OpenAI's first open-weight LLMs since GPT-2 ship under Apache 2.0 — a side channel, not the flagship.", src: [2] }
       ],
       reasons: [
-        "The frontier he sells is closed and metered by subscription or token.",
-        "Access tiers are the core product strategy, and they are getting tighter for individuals.",
-        "His open-weights support is rhetorical and reactive rather than a maintained line."
+        "He wants the most advanced developers to demonstrate safety before going beyond common capability limits.",
+        "OpenAI’s current rollout gives a small set of organisations access to a hosted model under project-specific rules.",
+        "His support for the open-weights letter and the release of gpt-oss still count in his favour."
       ],
+      caution: "Altman confined his proposal to a few labs, including his own, and systems with a plausible risk of catastrophic harm. He did not propose a general licence to publish weights.",
       sources: [
         { title: "ChatGPT: what's free in 2026 and what isn't", publisher: "Engadget", date: "2026-08-12", url: "https://www.engadget.com/2234173/chatgpt-free-features-2026/" },
         { title: "OpenAI signs the open-weights letter a day late", publisher: "AI Stock Wire", date: "2026-07-25", url: "https://aistockwire.com/blog/openai-signs-open-weights-letter-anthropic-holdout-july-2026" },
-        { title: "Introducing gpt-oss", publisher: "OpenAI", date: "2025-08-05", url: "https://openai.com/index/introducing-gpt-oss/" }
+        { title: "Introducing gpt-oss", publisher: "OpenAI", date: "2025-08-05", url: "https://openai.com/index/introducing-gpt-oss/" },
+        { title: "Sam Altman proposes a new federal agency", publisher: "TechCrunch", date: "2026-12-23", url: "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/" },
+        { title: "Proposal for a federal agency to oversee advanced AI", publisher: "Sam Altman on X", date: "2026-12-23", url: "https://x.com/sama/status/2135841878721589325" },
+        { title: "Altman’s full proposal on common limits and inspections", publisher: "Tom’s Guide", date: "2026-12-23", url: "https://www.tomsguide.com/ai/openais-sam-altman-says-ai-is-now-smarter-than-people-in-some-important-ways-and-pitches-a-new-federal-agency" },
+        { title: "Introducing OpenAI Voyager · availability", publisher: "OpenAI", date: "2026-12-21", url: "https://openai.com/index/voyager/" }
       ],
-      tags: ["closed-frontier", "access-gating", "gpt-oss"]
+      tags: ["openai", "gpt-oss", "voyager", "gpt-ada", "regulation"]
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-26", previous: {"updated":"2026-12-05","stance":-86},
       id: "dario-amodei", name: "Dario Amodei", short: "Dario Amodei", kind: "person",
       role: "CEO, Anthropic",
-      stance: -86, trend: "closed", trendNote: "Mandatory testing for all capable models; chip controls; no open flagship.",
+      stance: -90, trend: "closed", trendNote: "Wants government reviewers to be able to block frontier training and release.",
       confidence: "strong", image: "assets/img/dario-amodei.jpg", mono: "DA",
-      summary: "Amodei is the most articulate advocate of 'pace the frontier': keep the strongest models closed, test every capable model before release, control the chips, and stop rivals distilling your work. He insists he is not against open weights — but the policies he wants would make open releases slower, costlier and more conditional.",
+      summary: "Amodei wants permanent outside evaluators inside the leading labs, mandatory tests and a government power to stop systems judged too dangerous. His plan covers private work inside Anthropic as well as what other developers can make available to the public.",
       actions: [
+        { date: "2026-12-21", title: "Anthropic reports on the waiting period he announced", detail: "The company says it completed a 14-day trial with one new model. Researchers waited to use it to improve the next generation, with exceptions for safety work and other tasks.", src: [3, 4] },
+        { date: "2026-11-30", title: "Proposes government power to stop training and releases", detail: "In his second essay on slowing the frontier, Amodei called for mandatory tests and outside evaluators working inside labs. He wants officials to be able to block commercial release and internal training or deployment for unacceptable risks.", src: [4, 3] },
         { date: "2026-07-27", title: "Publishes Anthropic's open-weights position", detail: "No ban on open weights, but mandatory safety testing for all sufficiently capable models, stronger chip controls and a crackdown on industrial-scale distillation.", src: [0] },
         { date: "2026-07", title: "Explains his fear of open models", detail: "Argues open weights are harder to monitor and cannot be withdrawn once released, and warns about biology's attacker-defender asymmetry.", src: [1] },
         { date: "2026-02", title: "Backs the pro-regulation Public First network", detail: "Anthropic pledges $20M and Amodei gives $1M personally to a PAC backing candidates who want stronger AI guardrails.", src: [2] }
       ],
       reasons: [
-        "Anthropic's product line has no open-weight flagship.",
-        "His policy programme (testing, chip controls, anti-distillation) raises barriers to open release.",
-        "He funds the pro-regulation political network.",
-        "He explicitly frames concentrated, carefully tested frontier development as the safer path."
+        "He explicitly wants government authority to block commercial release and internal development in high-risk cases.",
+        "He argues for tests that apply to capable models even when the developer wants to publish the weights.",
+        "Anthropic tried one of his proposals on an internal model. Its own researchers had to wait before using it for some work."
       ],
-      caution: "He has publicly denied wanting to ban open weights; the placement reflects the effect of his policy asks, not that claim.",
+      caution: "Amodei says he opposes a general ban on open weights. His proposal calls for a defined process for decisions to stop a model. The two-week trial was voluntary.",
       sources: [
         { title: "Our position on open-weights models", publisher: "Anthropic", date: "2026-07-27", url: "https://www.anthropic.com/news/position-open-weights-models" },
         { title: "Anthropic's Amodei responds: doesn't oppose open-weight models, but fears Chinese AI", publisher: "TechCrunch", date: "2026-07-27", url: "https://techcrunch.com/2026/07/27/anthropics-dario-amodei-responds-doesnt-oppose-open-weight-models-but-fears-chinese-ai/" },
-        { title: "Anthropic CEO gave $1M to AI safety super PAC", publisher: "The Hill", date: "2026-07-16", url: "https://thehill.com/policy/technology/5972753-anthropic-ceo-gave-1m-to-ai-safety-super-pac/" }
+        { title: "Anthropic CEO gave $1M to AI safety super PAC", publisher: "The Hill", date: "2026-07-16", url: "https://thehill.com/policy/technology/5972753-anthropic-ceo-gave-1m-to-ai-safety-super-pac/" },
+        { title: "Report on the first internal waiting period", publisher: "Anthropic", date: "2026-12-21", url: "https://www.anthropic.com/news/piloting-a-speed-limit" },
+        { title: "We Must Pace the Frontier, Part 2", publisher: "Dario Amodei", date: "2026-11-30", url: "https://darioamodei.com/post/we-must-pace-the-frontier-part-2" }
       ],
       tags: ["closed-frontier", "safety-testing", "super-pac"]
     },
@@ -779,13 +1211,14 @@ window.AI_WAR = {
     /* ---------------- POLITICIANS ---------------- */
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":46},
       id: "donald-trump", name: "Donald Trump", short: "Donald Trump", kind: "politician", featured: true,
       role: "President of the United States",
-      stance: 46, trend: "open", trendNote: "Exempted open weights from the voluntary review, then had Commerce pull a frontier model offline.",
+      stance: 34, trend: "closed", trendNote: "Says he will sign new limits on who can get advanced US chips.",
       confidence: "strong", image: "assets/img/donald-trump.jpg", mono: "DT",
-      summary: "Trump's standing AI policy leans open: the August 2026 framework leaves open-weight models out of the new federal review, and in November he intervened to put Jensen Huang back at Nvidia. That is not the whole record. On 12 June his Commerce Department ordered Anthropic to cut off Fable 5 and Mythos 5 for any foreign person, which took both models offline for everyone. Access to Fable 5 was restored at the end of June after Anthropic accepted ongoing government review. He is on the open side of the axis, and he has also used the state as the switch.",
+      summary: "Trump’s administration left open models outside its voluntary frontier review programme. It also showed that it can cut off a hosted model, then restore it. His latest commitment would tighten control over who abroad can get the hardware to build and run advanced models.",
       actions: [
+        { date: "2026-12-24", title: "Says he will sign the Export Controls Modernization Act", detail: "Trump said he would sign S. 6088 after it cleared Congress. The bill tightens access to advanced US chips for countries including China and targets some unauthorised copying of private American models.", src: [7, 8, 9, 10, 11] },
         { date: "2026-11-23", title: "Intervenes to reinstate Jensen Huang", detail: "After Huang resigns, Trump says he 'convinced' Nvidia's board to bring him back: 'The country needs Jensen's leadership.' The open camp's leading CEO returns with presidential backing.", src: [0] },
         { date: "2026-09-29", title: "Hosts AI executives, including Huang and Brockman, at the White House", detail: "A public show of alignment between the administration and the AI industry.", src: [1] },
         { date: "2026-08-04", title: "Excludes open models from the federal AI review framework", detail: "The voluntary framework defines a 'covered frontier model' as closed-source with state-of-the-art capability and national-security risk — so open-weight models avoid the review.", src: [2] },
@@ -794,11 +1227,11 @@ window.AI_WAR = {
         { date: "2025-07", title: "Launches the 'America's AI Action Plan'", detail: "A light-touch, innovation-first agenda: boost adoption, build infrastructure, export American AI, and avoid precautionary regulation.", src: [3] }
       ],
       reasons: [
-        "His 2026 framework gives open-weight models a lighter regulatory path than closed ones.",
-        "He personally backed the return of the open camp's most prominent CEO.",
-        "His Commerce Department also ordered a deployed frontier model taken offline, which is the state deciding who may use a model.",
-        "Chip export controls remain administration policy. They are noted here and are not the whole score."
+        "The explicit exemption for open models is the clearest positive signal.",
+        "The temporary cutoff of two Anthropic models showed the reach of federal controls over hosted access.",
+        "He says he will sign tighter chip controls. They would limit access to some computing power overseas while leaving public weight releases legal."
       ],
+      caution: "Trump announced his intent to sign. Reporting on 25 December still described a pending bill. This entry records his statement and makes no assumption about enactment.",
       sources: [
         { title: "Jensen Huang reinstated as Nvidia CEO after Trump intervenes", publisher: "The Guardian", date: "2026-11-23", url: "https://www.theguardian.com/technology/2026/nov/23/jensen-huang-reinstated-as-nvidia-chief-executive" },
         { title: "Trump and Huang at the White House AI meeting (photo/caption)", publisher: "AP", date: "2026-09-29", url: "https://apnews.com/article/trump-huang-nvidia-china-spies-affairs-e5ab261b27bf80d1562a345923bf6a59" },
@@ -806,9 +1239,14 @@ window.AI_WAR = {
         { title: "America's AI Action Plan", publisher: "The White House", date: "2025-07", url: "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf" },
         { title: "U.S. lifts ban on Anthropic's Fable 5 AI model", publisher: "NBC News", date: "2026-06-30", url: "https://www.nbcnews.com/business/business-news/commerce-department-gives-green-light-anthropic-bring-back-fable-5-rcna352501" },
         { title: "Statement on the US government directive to suspend access to Fable 5 and Mythos 5", publisher: "Anthropic", date: "2026-06-12", url: "https://www.anthropic.com/news/fable-mythos-access" },
-        { title: "Trump admin blocks foreign access to Anthropic's most powerful AI", publisher: "Axios", date: "2026-06-12", url: "https://www.axios.com/2026/06/12/anthropic-trump-mythos-fable-national-security" }
+        { title: "Trump admin blocks foreign access to Anthropic's most powerful AI", publisher: "Axios", date: "2026-06-12", url: "https://www.axios.com/2026/06/12/anthropic-trump-mythos-fable-national-security" },
+        { title: "Trump on signing the export controls bill despite reservations", publisher: "NBC News", date: "2026-12-24", url: "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312" },
+        { title: "Trump says he will sign the chip export bill", publisher: "Axios", date: "2026-12-24", url: "https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia" },
+        { title: "Beijing responds to the proposed restrictions", publisher: "Axios", date: "2026-12-25", url: "https://www.axios.com/2026/12/25/china-us-chips-rare-earths" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" },
+        { title: "House roll call 382 · S. 6088", publisher: "Clerk of the House", date: "2026-12-21", url: "https://clerk.house.gov/Votes/2026382" }
       ],
-      tags: ["open-weights", "policy", "nvidia", "model-cutoff"]
+      tags: ["white-house", "open-weights", "export-controls", "s6088", "nvidia", "anthropic"]
     },
 
     {
@@ -934,78 +1372,103 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-74},
       id: "elizabeth-warren", name: "Elizabeth Warren", short: "Elizabeth Warren", kind: "politician", featured: true,
       role: "US Senator, Massachusetts; ranking member, Senate Banking",
-      stance: -74, trend: "closed", trendNote: "Backs a pause, and weighed a criminal referral against Huang.",
+      stance: -76, trend: "closed", trendNote: "Calls for power to block unsafe releases and for scrutiny of Nvidia’s purchase of the model hub.",
       confidence: "strong", image: "assets/img/elizabeth-warren.jpg", mono: "EW",
-      summary: "Warren has become the Senate's most explicit frontier-AI sceptic. She publicly backed a pause on advanced AI in September 2026, pressed the White House over its industry-designed voluntary oversight, co-wrote the AI OVERWATCH Act to cut China's access to advanced chips, and on 3 December 2026 accused Jensen Huang of lying to Congress. Her programme is brakes, disclosure and export control — not open weights.",
+      summary: "Warren wants federal standards for frontier AI and the power to stop models that fail them. She has also pushed for tighter chip controls. On distribution she takes a different approach, asking the Justice Department to protect developers who depend on Hugging Face from possible discrimination by a new owner.",
       actions: [
+        { date: "2026-12-21", title: "Welcomes House passage of the export package she cosponsored", detail: "Warren joined S. 6088 in the Senate, then welcomed House passage of the package, including provisions from her OVERWATCH proposal with Jim Banks to limit exports of advanced AI chips.", src: [4, 5, 6, 7] },
+        { date: "2026-12-20", title: "Warns against handing one chipmaker control of Hugging Face", detail: "Warren signed a letter questioning whether Nvidia could favour its own products in search rankings or deployment tools. The senators asked the Justice Department to investigate.", src: [8, 9] },
+        { date: "2026-12-09", title: "Calls for blocking development and release if standards fail", detail: "In a speech at the Council on Foreign Relations, Warren confirmed her earlier call for a pause on frontier development. She asked for binding standards and a stop to training and release when developers fall short.", src: [10] },
         { date: "2026-12-03", title: "Accuses Huang of lying to Congress", detail: "As ranking member of the Banking Committee, Warren aggressively questions Huang and says she is weighing a criminal referral after his testimony on chip diversion and his relationship with a Chinese businesswoman.", src: [0] },
         { date: "2026-11-09", title: "Pushes the AI OVERWATCH Act with Jim Banks", detail: "After Huang confirms the relationship, Warren and Banks call for the bill — included in the FY2027 NDAA — to cut off pathways for China to obtain advanced AI chips and close export-control loopholes.", src: [1] },
         { date: "2026-10-06", title: "Presses the White House on industry-shaped AI oversight", detail: "With Richard Blumenthal, demands communications between AI companies and the administration, calling the voluntary evaluation process inadequate and industry-designed.", src: [2] },
         { date: "2026-09-17", title: "Backs a pause on advanced AI", detail: "Publicly supports calls to pause frontier AI development, aligning with the safety camp's slowdown position.", src: [3] }
       ],
       reasons: [
-        "Wants brakes on frontier development, the opposite of the open camp's 'ship and release' argument.",
-        "Treats AI as a national-security asset whose chips must be kept from China.",
-        "Her oversight agenda is disclosure and testing, not access to weights."
+        "In her own speech she backed a pause and explicitly called for blocking development and release if a model fails required standards.",
+        "She co-wrote OVERWATCH and backed the final export package.",
+        "Her request to preserve competition on Hugging Face is evidence in favour of independent access to models."
       ],
-      caution: "The pause support is reported by a secondary outlet; her primary record is transparency and export-control legislation.",
+      caution: "Warren’s proposed stop power is conditional. The antitrust letter also has a condition. It asks DOJ to block the sale if it finds a violation.",
       sources: [
         { title: "Jensen Huang testimony recap: Nvidia CEO's grilling marks beginning of Congress inquiry", publisher: "CNBC", date: "2026-12-03", url: "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html" },
         { title: "Sens. Banks, Warren statement on national security concerns surrounding NVIDIA", publisher: "US Senate", date: "2026-11-09", url: "https://www.banks.senate.gov/news/press-releases/sens-banks-warren-statement-on-national-security-concerns-surrounding-nvidia/" },
         { title: "Warren, Blumenthal push White House on AI industry influence on Trump policies", publisher: "US Senate", date: "2026-10-06", url: "https://www.warren.senate.gov/newsroom/press-releases/warren-blumenthal-push-white-house-on-ai-industry-influence-on-trump-policies/" },
-        { title: "Elizabeth Warren backs advanced AI pause", publisher: "explainx.ai", date: "2026-09-17", url: "https://www.explainx.ai/blog/elizabeth-warren-backs-advanced-ai-pause-2026" }
+        { title: "Elizabeth Warren backs advanced AI pause", publisher: "explainx.ai", date: "2026-09-17", url: "https://www.explainx.ai/blog/elizabeth-warren-backs-advanced-ai-pause-2026" },
+        { title: "Warren on passage of OVERWATCH, MATCH and related measures", publisher: "Senate Banking Committee", date: "2026-12-21", url: "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-house-passage-of-export-control-bills/" },
+        { title: "Sponsors of S. 6088 · Senate legislative day of 19 December", publisher: "Congressional Record", date: "2026-12-19", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-19/html/CREC-2026-12-19-pt1-PgS6822.htm" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" },
+        { title: "House roll call 382 · S. 6088", publisher: "Clerk of the House", date: "2026-12-21", url: "https://clerk.house.gov/Votes/2026382" },
+        { title: "Signed letter to the Justice Department on Nvidia and Hugging Face", publisher: "US Senate", date: "2026-12-20", url: "https://www.commerce.senate.gov/wp-content/uploads/2026/12/2026.12.20-Letter-to-DOJ-re-NVIDIAs-Acquisition-of-Hugging-Face.pdf" },
+        { title: "Four senators call for antitrust scrutiny of the proposed acquisition", publisher: "Senate Commerce Committee", date: "2026-12-21", url: "https://www.commerce.senate.gov/press/dem/release/cantwell-warren-schumer-schiff-call-on-doj-to-scrutinize-nvidias-acquisition-of-hugging-face-block-transaction-if-it-finds-violations-of-antitrust-law/" },
+        { title: "Warren’s speech to the Council on Foreign Relations", publisher: "Senate Banking Committee", date: "2026-12-09", url: "https://www.banking.senate.gov/newsroom/minority/warren-outlines-path-forward-on-ai-in-speech-at-council-on-foreign-relations/" }
       ],
-      tags: ["regulation", "china-hawk", "pause"]
+      tags: ["frontier-ai", "pause", "s6088", "overwatch", "hugging-face", "antitrust", "nvidia"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-60},
       id: "jim-banks", name: "Jim Banks", short: "Jim Banks", kind: "politician", featured: false,
       role: "US Senator, Indiana; co-author of the AI OVERWATCH Act",
-      stance: -60, trend: "closed", trendNote: "Asked for American open weights in August, then a chip cut aimed at China.",
+      stance: 6, trend: "steady", trendNote: "His frontier oversight bill expressly leaves open weights out of its new powers.",
       confidence: "strong", image: "assets/img/congress/B001299.jpg", mono: "JB",
-      summary: "Banks is on both sides of the weights question and the later move is the closed one. On 14 August 2026 he asked the White House for incentives so American companies would ship open-weight models, and in the same letter asked to limit dependence on Chinese open-weight models and the American chips that train them. In April he and Warren introduced the AI OVERWATCH Act, now in the Senate's fiscal 2027 defense bill, to stop those chips from reaching China's military. On 9 November, after Jensen Huang confirmed the relationship at the centre of the Nvidia scandal, Banks said Congress should pass that bill. He has not sponsored a training pause.",
+      summary: "Banks wants incentives for American open weights and wrote a specific protection for them into a frontier oversight bill. He also wants Commerce to stop risky work at covered labs and keep advanced chips away from China. A developer’s location and the kind of model they build make a difference in his proposals.",
       actions: [
+        { date: "2026-12-20", title: "Cosponsors export controls incorporating his OVERWATCH proposal", detail: "The Senate passed S. 6088 by consent. Banks and Warren had pushed its restrictions on sending advanced AI chips to China and other countries of concern.", src: [2, 3, 4] },
+        { date: "2026-12-14", title: "Excludes open weights from new Commerce powers", detail: "Banks introduced S. 5953 with Andy Kim. It would let Commerce temporarily halt specified high-risk activities by covered developers. Section 10 withholds authority under the bill to regulate the creation, release, modification or use of open-weight models.", src: [5, 6] },
         { date: "2026-11-09", title: "With Warren, says Huang's relationship makes the chip cut urgent", detail: "Their joint statement says Huang's confirmation of a relationship with a suspected Chinese intelligence asset raises questions Nvidia must answer, and that Congress should pass the AI OVERWATCH Act in the defense bill to cut off pathways for China to obtain advanced chips.", src: [0] },
         { date: "2026-08-14", title: "Asks the White House to back American open-weight models", detail: "Reuters reports a Banks letter asking for incentives so U.S. companies develop open-weight models, and also to limit dependence on Chinese open-weight models and make it harder for those firms to use American semiconductors. He writes that America cannot afford to see Chinese open models proliferate and then be weaponized.", src: [1] },
         { date: "2026-04", title: "Introduces the AI OVERWATCH Act with Warren", detail: "The bill codifies restrictions on exports of the most advanced AI chips to foreign adversaries. It was included in the Senate's fiscal 2027 National Defense Authorization Act.", src: [0] }
       ],
       reasons: [
-        "The August letter is a real ask for American open weights. That keeps him off the pause wing.",
-        "The bill that followed is a compute cut aimed at China, which is where the leading open-weight models are currently trained.",
-        "He tied that cut to Huang, the person the open camp organised behind."
+        "The August letter asked the White House to support US open-weight development.",
+        "Section 10 of his December bill protects the development, release and use of open weights from its new powers.",
+        "He would give Commerce temporary stop powers for other covered work and restrict access to the hardware overseas."
       ],
-      caution: "OVERWATCH is an export-control bill. The score is the later chip cut, pulled back because the August letter asks for U.S. open weights in the same breath as it tries to choke the Chinese ones.",
+      caution: "The open-weight provision applies to S. 5953. It does not change the export rules in S. 6088 or limit authority that already exists under other laws.",
       sources: [
         { title: "Sens. Banks, Warren statement on national security concerns surrounding NVIDIA", publisher: "US Senate", date: "2026-11-09", url: "https://www.banks.senate.gov/news/press-releases/sens-banks-warren-statement-on-national-security-concerns-surrounding-nvidia/" },
-        { title: "Republican senator urges Trump to back US open-weight AI models", publisher: "Reuters", date: "2026-08-14", url: "https://www.reuters.com/business/republican-senator-urges-trump-back-us-open-weight-ai-models-amid-industry-2026-08-14/" }
+        { title: "Republican senator urges Trump to back US open-weight AI models", publisher: "Reuters", date: "2026-08-14", url: "https://www.reuters.com/business/republican-senator-urges-trump-back-us-open-weight-ai-models-amid-industry-2026-08-14/" },
+        { title: "Sponsors of S. 6088 · Senate legislative day of 19 December", publisher: "Congressional Record", date: "2026-12-19", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-19/html/CREC-2026-12-19-pt1-PgS6822.htm" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" },
+        { title: "Warren on passage of OVERWATCH, MATCH and related measures", publisher: "Senate Banking Committee", date: "2026-12-21", url: "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-house-passage-of-export-control-bills/" },
+        { title: "S. 5953 · Frontier Model Visibility Act · sections 6 and 10", publisher: "GovInfo", date: "2026-12-14", url: "https://www.govinfo.gov/content/pkg/BILLS-119s5953is/pdf/BILLS-119s5953is.pdf" },
+        { title: "Banks and Kim on the Frontier Model Visibility Act", publisher: "Sen. Jim Banks", date: "2026-12-14", url: "https://www.banks.senate.gov/news/press-releases/sen-banks-kim-introduce-bill-to-improve-visibility-into-frontier-models/" }
       ],
-      tags: ["china-hawk", "export-controls", "huang"]
+      tags: ["s5953", "open-weights", "s6088", "overwatch", "export-controls", "frontier-model-visibility-act"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-64},
       id: "tom-cotton", name: "Tom Cotton", short: "Tom Cotton", kind: "politician", featured: true,
-      stance: -64, trend: "closed", trendNote: "Wants chip-tracking law, and calls Megaspeed a Chinese front.",
-      confidence: "moderate", image: "assets/img/congress/C001095.jpg", mono: "TC",
       role: "US Senator, Arkansas; chair, Senate Intelligence",
-      summary: "Cotton has treated Nvidia's most advanced chips like stealth fighters: not a commercial product China gets to buy. He told 60 Minutes that Megaspeed was a vehicle for Chinese military-linked companies to reach those chips, that Huang's affair was with the CEO of what he called a Chinese communist front company, and that he wrote a chip-tracking bill Nvidia has lobbied against. He also said Commerce's investigation under Howard Lutnick took too long and that the hearings are the opening of the matter, not the end.",
+      stance: 14, trend: "open", trendNote: "Introduced a bill promoting American open models alongside tighter chip controls.",
+      confidence: "strong", image: "assets/img/congress/C001095.jpg", mono: "TC",
+      summary: "Cotton’s Open-Source AI Leadership Act would help US developers distribute models that people can download and run. He also wants tighter controls on advanced chips going to China. The new assessment gives more weight to his explicit protection for open models because it directly addresses who can use them.",
       actions: [
-        { date: "2026-12-06", title: "Says Huang's affair was with the CEO of a Chinese front company", detail: "On 60 Minutes, Cotton says Huang did not have an affair with a neighbour. He had an affair with the CEO of a company Cotton calls a Chinese communist front, used to get Pentagon-designated Chinese military companies access to Nvidia's chips. He says Nvidia put Megaspeed on an internal do-not-sell list in summer 2025, and that his chip-tracking bill still has not passed because Nvidia lobbied against it.", src: [0] }
+        { date: "2026-12-20", title: "Leads the export package through the Senate", detail: "Cotton sponsored S. 6088. It tightens rules on advanced chip exports and remote access and orders a review of foreign entities that extract capabilities from closed US models without permission. The House passed it the next day.", src: [1, 2, 3, 4] },
+        { date: "2026-12-10", title: "Introduces the Open-Source AI Leadership Act", detail: "S. 5896 directs Commerce to find and remove obstacles to using American open models. It also calls for assessments of risks from foreign models. Section 4 expressly denies any new power under the bill to ban or restrict an open model.", src: [5, 6] },
+        { date: "2026-12-06", title: "Makes the case for tracking chip exports", detail: "On 60 Minutes, Cotton argued that Chinese military companies had gained access to advanced US chips through Megaspeed. The company denied wrongdoing. He also said Nvidia had lobbied against his chip-tracking proposal.", src: [0] }
       ],
       reasons: [
-        "He wants a legal tracking regime on the chips, which is a tighter gate on who can run the hardware.",
-        "He aimed the argument at Huang personally, during the week the open camp's organiser was in front of Congress.",
-        "A tracking bill is not a ban on releasing weights. The score stays short of the statutory-pause camp."
+        "His Open-Source AI Leadership Act directs Commerce to help people adopt eligible US models. A public weight download can qualify.",
+        "Section 4 gives the department no new authority to restrict any open model under that bill.",
+        "His separate export package limits access to chips and targets some unauthorised copying of closed US models. His support for wider access has a clear national boundary."
       ],
-      caution: "The chip-tracking bill number is not in the 60 Minutes transcript. The score uses Cotton's own description of the bill and of Huang.",
+      caution: "S. 5896 is a proposal. Its protection limits what Commerce can do under that particular act. Other export powers still apply.",
       sources: [
-        { title: "60 Minutes transcript: the lawmakers pressing Nvidia's Jensen Huang for answers", publisher: "CBS News", date: "2026-12-06", url: "https://www.cbsnews.com/news/the-lawmakers-pressing-nvidias-jensen-huang-for-answers-60-minutes-transcript/" }
+        { title: "60 Minutes transcript: the lawmakers pressing Nvidia's Jensen Huang for answers", publisher: "CBS News", date: "2026-12-06", url: "https://www.cbsnews.com/news/the-lawmakers-pressing-nvidias-jensen-huang-for-answers-60-minutes-transcript/" },
+        { title: "Sponsors of S. 6088 · Senate legislative day of 19 December", publisher: "Congressional Record", date: "2026-12-19", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-19/html/CREC-2026-12-19-pt1-PgS6822.htm" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" },
+        { title: "Cotton on passage of the chip controls", publisher: "Sen. Tom Cotton", date: "2026-12-20", url: "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/" },
+        { title: "House roll call 382 · S. 6088", publisher: "Clerk of the House", date: "2026-12-21", url: "https://clerk.house.gov/Votes/2026382" },
+        { title: "S. 5896 · Open-Source AI Leadership Act · sections 2 to 5", publisher: "GovInfo", date: "2026-12-10", url: "https://www.govinfo.gov/content/pkg/BILLS-119s5896is/pdf/BILLS-119s5896is.pdf" },
+        { title: "American open model development and adoption", publisher: "Sen. Tom Cotton", date: "2026-12-10", url: "https://www.cotton.senate.gov/news/press-releases/cotton-introduces-bill-to-accelerate-american-open-ai-model-development-and-adoption/" }
       ],
-      tags: ["china-hawk", "export-controls", "huang"]
+      tags: ["s5896", "open-source-ai-leadership-act", "open-weights", "s6088", "export-controls", "nvidia"]
     },
 
     {
@@ -1075,91 +1538,111 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26",
       id: "catherine-cortez-masto", name: "Catherine Cortez Masto", short: "Cortez Masto", kind: "politician", featured: false,
       role: "US Senator, Nevada",
-      stance: -52, trend: "closed", trendNote: "Told the hearing she could not tell blindness from incompetence.",
+      stance: -52, trend: "closed", trendNote: "Urged Trump to sign the chip restrictions after Congress passed them.",
       confidence: "moderate", image: "assets/img/congress/C001113.jpg", mono: "CC",
-      summary: "Cortez Masto questioned Huang at the 3 December Banking hearing. 60 Minutes aired her line: \"I don't know honestly whether it is willful blindness or just plain incompetence.\" It is the same attack the House chairs made after the closed-door session, aimed at Huang's grasp of where the chips went.",
+      summary: "Cortez Masto went from questioning Nvidia’s handling of chip sales to urging the president to sign the export bill. She backed two of its component measures, including restrictions on advanced chips and provisions against unauthorised copying of proprietary AI.",
       actions: [
+        { date: "2026-12-22", title: "Urges Trump to sign the chip export package", detail: "Cortez Masto pointed to the Nvidia hearings in calling for the president’s signature. Her office singled out the inclusion of OVERWATCH and BLADE.", src: [1, 2, 3] },
         { date: "2026-12-03", title: "Calls it willful blindness or incompetence", detail: "At the Senate Banking hearing, Cortez Masto tells Huang she does not know whether his account is willful blindness or plain incompetence. 60 Minutes broadcast the line.", src: [0] }
       ],
       reasons: [
-        "The line rejects Huang's account of chip diversion.",
-        "It is one sentence from the hearing, not a legislative program."
+        "Her office identifies OVERWATCH and BLADE as measures she supported in the final package.",
+        "She publicly advocated tighter controls after the House vote. They would constrain the hardware available to some overseas developers."
       ],
-      caution: "A hearing line. No separate bill is cited here.",
+      caution: "She supported the underlying measures and urged signature. The sponsor list for the combined bill does not include her, and the package leaves voluntary publication of weights intact.",
       sources: [
-        { title: "60 Minutes transcript: the lawmakers pressing Nvidia's Jensen Huang for answers", publisher: "CBS News", date: "2026-12-06", url: "https://www.cbsnews.com/news/the-lawmakers-pressing-nvidias-jensen-huang-for-answers-60-minutes-transcript/" }
+        { title: "60 Minutes transcript: the lawmakers pressing Nvidia's Jensen Huang for answers", publisher: "CBS News", date: "2026-12-06", url: "https://www.cbsnews.com/news/the-lawmakers-pressing-nvidias-jensen-huang-for-answers-60-minutes-transcript/" },
+        { title: "Cortez Masto calls for Trump to sign the chip bill", publisher: "Sen. Catherine Cortez Masto", date: "2026-12-22", url: "https://www.cortezmasto.senate.gov/news/press-releases/passed-cortez-masto-backed-legislation-to-restrict-chip-exports/" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" },
+        { title: "Sponsors of S. 6088 · Senate legislative day of 19 December", publisher: "Congressional Record", date: "2026-12-19", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-19/html/CREC-2026-12-19-pt1-PgS6822.htm" }
       ],
-      tags: ["china-hawk", "huang"]
+      tags: ["s6088", "blade", "overwatch", "nvidia", "export-controls"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-50},
       id: "pete-ricketts", name: "Pete Ricketts", short: "Pete Ricketts", kind: "politician", featured: false,
       role: "US Senator, Nebraska",
-      stance: -50, trend: "closed", trendNote: "Told Huang, in the hearing, that he did not believe him.",
+      stance: -46, trend: "closed", trendNote: "His restrictions on chipmaking tools made it through Congress.",
       confidence: "moderate", image: "assets/img/congress/R000618.jpg", mono: "PR",
-      summary: "Ricketts questioned Huang at the 3 December 2026 Senate Banking hearing. 60 Minutes aired the line: \"I don't believe a single word that you say.\" The placement is that sentence. It is an attack on Huang's credibility in the hearing about where the chips went, and it is not a bill.",
+      summary: "Ricketts has pushed for the US and its allies to limit which countries can obtain the machinery used to make advanced chips. That policy affects the hardware available to build new models overseas. He also cosponsored the wider package covering access to chips and the copying of private models.",
       actions: [
+        { date: "2026-12-20", title: "Cosponsors the export package with provisions from MATCH", detail: "Ricketts and Andy Kim wrote the proposal to coordinate controls on chipmaking equipment with US allies. Ricketts cosponsored the broader S. 6088 package that passed the Senate by consent.", src: [1, 2, 3] },
         { date: "2026-12-03", title: "Says he does not believe Huang", detail: "During the Banking hearing, Ricketts tells Huang: \"I don't believe a single word that you say.\" 60 Minutes broadcast the line on 6 December.", src: [0] }
       ],
       reasons: [
-        "He used the export-control hearing to say Huang's testimony was not credible.",
-        "There is no bill or pause proposal in the record used here."
+        "His MATCH proposal would coordinate limits on certain chipmaking equipment with allied governments.",
+        "He backed the wider export package. Its model provisions focus on unauthorised copying of private systems."
       ],
-      caution: "One broadcast line. Enough to place him. Not enough to put him with the members who wrote a bill.",
+      caution: "These are restrictions on supply and unauthorised access. They tell us less about his position on the publication of a model by its own developer.",
       sources: [
-        { title: "60 Minutes transcript: the lawmakers pressing Nvidia's Jensen Huang for answers", publisher: "CBS News", date: "2026-12-06", url: "https://www.cbsnews.com/news/the-lawmakers-pressing-nvidias-jensen-huang-for-answers-60-minutes-transcript/" }
+        { title: "60 Minutes transcript: the lawmakers pressing Nvidia's Jensen Huang for answers", publisher: "CBS News", date: "2026-12-06", url: "https://www.cbsnews.com/news/the-lawmakers-pressing-nvidias-jensen-huang-for-answers-60-minutes-transcript/" },
+        { title: "Sponsors of S. 6088 · Senate legislative day of 19 December", publisher: "Congressional Record", date: "2026-12-19", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-19/html/CREC-2026-12-19-pt1-PgS6822.htm" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" },
+        { title: "Warren on passage of OVERWATCH, MATCH and related measures", publisher: "Senate Banking Committee", date: "2026-12-21", url: "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-house-passage-of-export-control-bills/" }
       ],
-      tags: ["china-hawk", "huang"]
+      tags: ["s6088", "match", "export-controls", "nvidia"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-58},
       id: "john-kennedy", name: "John Kennedy", short: "John Kennedy", kind: "politician", featured: true,
       role: "US Senator, Louisiana",
-      stance: -58, trend: "closed", trendNote: "Told Huang the Megaspeed relationship should have been a red flag, then asked if Elvis was alive.",
-      confidence: "strong", image: "assets/img/congress/K000393.jpg", mono: "JK",
-      summary: "Kennedy questioned Huang at the 3 December 2026 Banking hearing and did not buy the account. He laid out Alice Huang buying billions in Nvidia chips for data centers whose main customers were Chinese companies on the Pentagon's military list, asked why that raised no red flag, and when Huang said it did not, asked whether he thought Elvis was still alive. Fortune reports that a year earlier Kennedy skipped a closed-door Banking meeting with Huang because he did not consider him a credible source on selling chips to China. The target is Huang's judgment, and the stakes he named are those chips.",
+      stance: -42, trend: "closed", trendNote: "Cosponsors tighter controls on foreign access to advanced chips.",
+      confidence: "moderate", image: "assets/img/congress/K000393.jpg", mono: "JK",
+      summary: "Kennedy pressed Nvidia over chip diversion and backed the Senate export package. He also proposed requiring a human operator to be able to shut down an advanced AI system. The distinction is who has the switch. His bill names an operator and gives no remote veto to a model provider.",
       actions: [
-        { date: "2026-12-03", title: "Asks Huang if he thinks Elvis is still alive", detail: "After Huang says the Megaspeed relationship raised no red flag, Kennedy asks if he thinks Elvis is still alive, and whether he thinks he can land on the sun at night. Kennedy's office posted the exchange the same day. He also asked whether Huang had given Alice Huang unsupervised access to his phone and computer.", src: [0, 1] }
+        { date: "2026-12-20", title: "Cosponsors the Senate export bill", detail: "Kennedy joined Cotton’s bill tightening controls on advanced chips and remote access to them. It also calls for a review of foreign entities that copy features of private US models without authorisation.", src: [2, 3] },
+        { date: "2026-12-03", title: "Asks Huang if he thinks Elvis is still alive", detail: "After Huang says the Megaspeed relationship raised no red flag, Kennedy asks if he thinks Elvis is still alive, and whether he thinks he can land on the sun at night. Kennedy's office posted the exchange the same day. He also asked whether Huang had given Alice Huang unsupervised access to his phone and computer.", src: [0, 1] },
+        { date: "2026-09-16", title: "Proposes a shutdown control for human operators", detail: "Kennedy sought unanimous consent to pass the AI Emergency Button Act. The request failed. The text requires a human operator to be able to turn off the system, with no requirement for an outside company to control it.", src: [4, 5] }
       ],
       reasons: [
-        "He has treated Huang as the wrong person to trust on which chips reach China.",
-        "The hearing line is about chips ending up with Pentagon-listed Chinese military companies, which is the compute under the current open-weight labs.",
-        "He has not filed a weight-licensing bill. The score is the hearing."
+        "Backing S. 6088 puts him behind real limits on who can obtain advanced US chips overseas.",
+        "His proposed shutdown requirement concerns how a system operates. It leaves the question of who gets the weights open."
       ],
-      caution: "The Elvis line is a jab. The placement is the chip argument underneath it.",
+      caution: "An operator’s ability to switch off a system is compatible with running a local copy. The narrower score reflects the export position.",
       sources: [
         { title: "Kennedy presses Nvidia CEO Jensen Huang on potential national security risks", publisher: "US Senate", date: "2026-12-03", url: "https://www.kennedy.senate.gov/2026/12/03/kennedy-presses-nvidia-ceo-jensen-huang-on-potential-national-security-risks-ive-seen-this-vampire-movie-before/" },
-        { title: "Senators baffled by Jensen Huang's nonanswers on Alice Huang", publisher: "Fortune", date: "2026-12-03", url: "https://fortune.com/2026/12/03/jensen-huang-senate-hearing-kennedy-elvis-alice-huang-nvidia/" }
+        { title: "Senators baffled by Jensen Huang's nonanswers on Alice Huang", publisher: "Fortune", date: "2026-12-03", url: "https://fortune.com/2026/12/03/jensen-huang-senate-hearing-kennedy-elvis-alice-huang-nvidia/" },
+        { title: "Sponsors of S. 6088 · Senate legislative day of 19 December", publisher: "Congressional Record", date: "2026-12-19", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-19/html/CREC-2026-12-19-pt1-PgS6822.htm" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" },
+        { title: "S. 5417 · AI Emergency Button Act · who can shut down the system", publisher: "GovInfo", date: "2026-09-16", url: "https://www.govinfo.gov/content/pkg/BILLS-119s5417is/pdf/BILLS-119s5417is.pdf" },
+        { title: "Senate blocks Kennedy’s request to pass the AI Emergency Button Act", publisher: "Sen. John Kennedy", date: "2026-09-16", url: "https://www.kennedy.senate.gov/2026/09/16/senate-blocks-kennedy-bill-to-require-ai-developers-to-install-an-emergency-kill-switch/" }
       ],
-      tags: ["china-hawk", "huang", "export-controls"]
+      tags: ["s6088", "s5417", "ai-emergency-button-act", "export-controls", "nvidia"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-60},
       id: "andy-kim", name: "Andy Kim", short: "Andy Kim", kind: "politician", featured: false,
       role: "US Senator, New Jersey",
-      stance: -60, trend: "closed", trendNote: "Pressed Huang on Chinese distillation of American models, using Anthropic's numbers.",
+      stance: -18, trend: "steady", trendNote: "Pairs restrictions on chip technology with a carve-out for open weights.",
       confidence: "strong", image: "assets/img/congress/K000394.jpg", mono: "AK",
-      summary: "Kim used his Banking hearing time on the open-weights fight itself. He asked Huang whether China is running industrial-scale distillation of American models, cited Anthropic's figure of 160 million Claude exchanges from 24,000 fraudulent accounts, and asked whether Nvidia chips were used by labs such as DeepSeek to do it. Huang said almost every model company distills, that he was not intimate with Anthropic's report, and that studying a competitor's product is not how he would frame it. Kim treated that as theft. CNBC reported two days later that the Washington drubbing has open-weight developers on edge, because the leading downloadable models are the Chinese ones trained on Nvidia chips.",
+      summary: "Kim wants to restrict access to some chipmaking tools and has challenged the copying of American models. His bill with Jim Banks gives Commerce temporary powers over certain high-risk work while expressly keeping open-weight models outside those powers.",
       actions: [
+        { date: "2026-12-20", title: "Backs the export package that includes his MATCH provisions", detail: "Kim cosponsored S. 6088. He and Pete Ricketts had proposed coordinating with allies to limit access to advanced chipmaking equipment in China and other countries of concern.", src: [2, 3, 4] },
+        { date: "2026-12-14", title: "Backs a specific exception for open-weight models", detail: "Kim cosponsored S. 5953. The bill would let Commerce issue renewable orders of up to 30 days against certain national security risks. Section 10 excludes authority to regulate open-weight development, distribution and use.", src: [5, 6] },
         { date: "2026-12-03", title: "Presses Huang on distillation, citing Anthropic", detail: "Kim asks if China is distilling American models at industrial scale. Huang says almost every lab does some distillation. Kim cites more than 160 million Claude exchanges from 24,000 fraudulent accounts and asks if that is good behavior. Huang says those questions are for Anthropic. Kim notes Huang has called this competition rather than theft, and asks whether Nvidia chips were used by Chinese models such as DeepSeek.", src: [0, 1] }
       ],
       reasons: [
-        "Distillation is how several leading open-weight models got capable. Treating it as theft is a move against those releases.",
-        "He brought Anthropic's account into the hearing and aimed it at the chips Huang sells.",
-        "The coverage that followed described open-weight developers as the people now on edge."
+        "He helped write the MATCH restrictions and cosponsored the wider export bill.",
+        "He backs temporary intervention in some work at frontier labs.",
+        "His bill expressly protects the right to develop, distribute and change open-weight models from those new powers."
       ],
-      caution: "One hearing exchange. He is not a sponsor of the superintelligence ban.",
+      caution: "The exemption is specific to the Frontier Model Visibility Act. It is evidence that Kim drew a line between oversight of frontier labs and control over downloadable models.",
       sources: [
         { title: "Huang downplays Chinese AI copycat campaigns", publisher: "Fox News", date: "2026-12-03", url: "https://www.foxnews.com/live-news/jensen-huang-cryptography-ai-hearing-december-3" },
-        { title: "Jensen Huang drubbing in Washington has open-source developers on edge", publisher: "CNBC", date: "2026-12-05", url: "https://www.cnbc.com/2026/12/05/jensen-huang-dc-hearings-china-open-weight-ai-models.html" }
+        { title: "Jensen Huang drubbing in Washington has open-source developers on edge", publisher: "CNBC", date: "2026-12-05", url: "https://www.cnbc.com/2026/12/05/jensen-huang-dc-hearings-china-open-weight-ai-models.html" },
+        { title: "Sponsors of S. 6088 · Senate legislative day of 19 December", publisher: "Congressional Record", date: "2026-12-19", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-19/html/CREC-2026-12-19-pt1-PgS6822.htm" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" },
+        { title: "Warren on passage of OVERWATCH, MATCH and related measures", publisher: "Senate Banking Committee", date: "2026-12-21", url: "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-house-passage-of-export-control-bills/" },
+        { title: "S. 5953 · Frontier Model Visibility Act · sections 6 and 10", publisher: "GovInfo", date: "2026-12-14", url: "https://www.govinfo.gov/content/pkg/BILLS-119s5953is/pdf/BILLS-119s5953is.pdf" },
+        { title: "Banks and Kim on the Frontier Model Visibility Act", publisher: "Sen. Jim Banks", date: "2026-12-14", url: "https://www.banks.senate.gov/news/press-releases/sen-banks-kim-introduce-bill-to-improve-visibility-into-frontier-models/" }
       ],
-      tags: ["distillation", "open-weights", "huang"]
+      tags: ["s5953", "open-weights", "s6088", "match", "export-controls", "distillation"]
     },
 
     {
@@ -1275,27 +1758,26 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-17",
+      updated: "2026-12-26", previous: {"updated":"2026-12-17","stance":-68},
       id: "john-moolenaar", name: "John Moolenaar", short: "John Moolenaar", kind: "politician", featured: false,
       role: "US Representative, Michigan; chair, House Select Committee on China",
-      stance: -68, trend: "closed", trendNote: "Original cosponsor of a bill that IDs you before you can download a covered model.",
+      stance: -70, trend: "closed", trendNote: "Backs identity checks on certain model downloads and new export restrictions.",
       confidence: "strong", image: "assets/img/john-moolenaar.jpg", mono: "JM",
-      summary: "On 9 December 2026 Moolenaar was the original cosponsor of H.R. 11301, the TRACE Act, with Josh Gottheimer. The bill requires a covered platform to collect a downloader's name, country, affiliation, and a verified email and phone number before that person may download a covered model. He said American platforms that distribute AI models have to know their customers, and that if they host a Chinese model they need to know who is using it. Congress.gov listed no other cosponsor. He also chaired the closed-door questioning of Jensen Huang on 1 December and afterwards called him naive about China, and he described Nvidia's 2020 Mellanox conditions as a secret agreement. Those chip rules were not imposed until October 2022. Anthropic employees gave his campaign $31,750. That is context, not the score.",
+      summary: "Moolenaar wants platforms that distribute certain foreign models to identify the people who download them. That requirement would follow some weights even after another developer adapts or compresses them. He also backed the new export controls on chips.",
       actions: [
-        { date: "2026-12-09", title: "Cosponsors the TRACE Act", detail: "H.R. 11301, introduced by Gottheimer with Moolenaar, tells Commerce to require a covered platform to collect identity information before a user may upload or download a covered model. A downloader must give a name, country, affiliation, and a verified email and phone number. Moolenaar says the platforms have to know their customers if they host a Chinese model. The bill names the problem as tools built by foreign adversaries. It is not a ban on American open weights, and it is not a training pause.", src: [6, 7] },
-        { date: "2026-11", title: "Anthropic employees give $31,750", detail: "FEC-derived data: six people listing Anthropic as their employer gave $31,750 of their own money to Moolenaar's committee in the 2026 cycle. No AnthroPAC contribution is recorded.", src: [3] },
-        { date: "2026-12-01", title: "Calls Huang 'naive' about China", detail: "After the marathon hearing, says 'the lack of preparation and understanding about the threat from the Chinese Communist Party was very clear today', and notes Huang was more receptive to stronger export restrictions.", src: [0, 1] },
+        { date: "2026-12-21", title: "Defends tighter chip controls in the House debate", detail: "Moolenaar tied chip diversion to China’s AI industry and argued for controls on where American chips end up. He voted for S. 6088.", src: [7, 8] },
+        { date: "2026-12-09", title: "Cosponsors identity checks for certain model downloads", detail: "TRACE would require names, countries, affiliations and verified contact details from downloaders of covered models, plus payment information where applicable. Individual uploaders would have to supply government ID.", src: [9, 6] },
         { date: "2026-12-03", title: "Calls the 2020 Mellanox conditions a secret agreement", detail: "Tells reporters Nvidia agreed not to move critical technology to the United States to secure China's approval of the 2020 Mellanox deal. Outlets then ran that as a secret pact to dodge US export controls. The advanced-chip rules were imposed on 7 October 2022, two years later.", src: [4, 5] },
-        { date: "2026-12-01", title: "Questions Huang for the China Select Committee", detail: "One of four members — with Mast, Meeks and Khanna — pressing Huang on chip diversion and national-security exposure in a closed-door interview.", src: [2] }
+        { date: "2026-12-01", title: "Calls Huang 'naive' about China", detail: "After the marathon hearing, says 'the lack of preparation and understanding about the threat from the Chinese Communist Party was very clear today', and notes Huang was more receptive to stronger export restrictions.", src: [0, 1] },
+        { date: "2026-12-01", title: "Questions Huang for the China Select Committee", detail: "One of four members — with Mast, Meeks and Khanna — pressing Huang on chip diversion and national-security exposure in a closed-door interview.", src: [2] },
+        { date: "2026-11", title: "Anthropic employees give $31,750", detail: "FEC-derived data: six people listing Anthropic as their employer gave $31,750 of their own money to Moolenaar's committee in the 2026 cycle. No AnthroPAC contribution is recorded.", src: [3] }
       ],
       reasons: [
-        "He led the closed-door questioning of Huang, the open camp's main public organiser.",
-        "He supplied the 'secret agreement' framing that coverage then stretched into an export-control evasion story. The advanced-chip rules date from October 2022.",
-        "Keeping those chips out of China is a cut to the compute behind the strongest current open-weight labs.",
-        "Anthropic employees gave his campaign $31,750. Recorded, and not the basis of the score.",
-        "The TRACE Act is a registration wall in front of a download of a covered model. That is who can obtain the weights, which is this axis."
+        "As the original cosponsor of TRACE he supports collecting personal information before users can get covered model files.",
+        "The proposal reaches derivatives, including fine-tuned and compressed versions.",
+        "He defended tighter chip controls in the House debate and voted for them."
       ],
-      caution: "TRACE does not ban American open weights and does not pause training. Commerce sets the size line, and the sponsors describe the target as models built by foreign adversaries, China included. One original cosponsor is not a crowd.",
+      caution: "The identity checks in TRACE are a separate proposal from the export bill that passed Congress. They apply to specific foreign models and derivatives on covered platforms.",
       sources: [
         { title: "'Willful blindness': House members rip Jensen Huang following marathon hearing", publisher: "Politico", date: "2026-12-01", url: "https://www.politico.com/news/2026/12/01/willful-blindness-house-members-rip-jensen-huang-following-marathon-hearing-01188242" },
         { title: "Nvidia CEO was 'willfully blind' on chips and national security, GOP rep says", publisher: "CNBC", date: "2026-12-01", url: "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html" },
@@ -1303,65 +1785,66 @@ window.AI_WAR = {
         { title: "Anthropic's political money and its network in Congress (FEC-derived)", publisher: "GitHub — kevinnbass", date: "2026-11", url: "https://github.com/kevinnbass/anthropic-political-money-and-network" },
         { title: "Nvidia agreed to keep key tech outside the US to secure China's approval of the Mellanox deal, lawmaker says", publisher: "Reuters", date: "2026-12-03", url: "https://www.investing.com/news/stock-market-news/nvidia-agreed-to-keep-key-tech-outside-us-to-secure-chinas-approval-of-mellanox-deal-lawmaker-says-5063373" },
         { title: "Commerce implements new export controls on advanced computing and semiconductor manufacturing items to the PRC", publisher: "Bureau of Industry and Security", date: "2022-10-07", url: "https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples" },
-        { title: "H.R. 11301, TRACE Act, as introduced", publisher: "Congress.gov", date: "2026-12-09", url: "https://www.congress.gov/bill/119th-congress/house-bill/11301/text" },
-        { title: "Gottheimer, Moolenaar introduce the TRACE Act", publisher: "Office of Rep. Josh Gottheimer", date: "2026-12-09", url: "https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" }
+        { title: "Gottheimer, Moolenaar introduce the TRACE Act", publisher: "Office of Rep. Josh Gottheimer", date: "2026-12-09", url: "https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" },
+        { title: "House roll call 382 · S. 6088", publisher: "Clerk of the House", date: "2026-12-21", url: "https://clerk.house.gov/Votes/2026382" },
+        { title: "House debate on S. 6088 · remarks and motion to pass", publisher: "Congressional Record", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-21/html/CREC-2026-12-21-pt1-PgH8119.htm" },
+        { title: "H.R. 11301 · TRACE Act · identity checks and covered models", publisher: "GovInfo", date: "2026-12-09", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/pdf/BILLS-119hr11301ih.pdf" }
       ],
-      tags: ["china-hawk", "export-controls", "huang", "trace-act"]
+      tags: ["trace", "hr11301", "id-checks", "s6088", "export-controls", "nvidia"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26",
       id: "brian-mast", name: "Brian Mast", short: "Brian Mast", kind: "politician", featured: false,
       role: "US Representative, Florida; chair, House Foreign Affairs",
-      stance: -52, trend: "closed", trendNote: "Used the China hearing to go after Huang. His small-government record still pulls the other way.",
-      confidence: "moderate", image: "assets/img/brian-mast.jpg", mono: "BM",
-      summary: "Mast chairs Foreign Affairs and co-led the 1 December 2026 interrogation of Jensen Huang, afterwards saying Nvidia had shown 'willful blindness' about Chinese penetration. That hearing is an attempt to take down the executive the open-weight camp organised behind, and the export tightening he wants would cut compute to the Chinese labs shipping the strongest open models. He is otherwise a small-government conservative with no bill to licence weights. His campaign collected $54,000 from Anthropic employees and $2,500 from Anthropic's PAC. The money is context.",
+      stance: -52, trend: "closed", trendNote: "Moved the House vote on new chip and model controls.",
+      confidence: "strong", image: "assets/img/brian-mast.jpg", mono: "BM",
+      summary: "Mast used his committee to scrutinise Nvidia’s chip sales, then brought the Senate export package to a House vote. He wants tighter controls over foreign access to advanced chips and action against companies that extract features from private American models without permission.",
       actions: [
-        { date: "2026-11", title: "Anthropic's network gives $56,500", detail: "FEC-derived data: seven people listing Anthropic as their employer gave $54,000 of their own money, and AnthroPAC contributed $2,500 to Mast's committee in the 2026 cycle.", src: [3] },
+        { date: "2026-12-21", title: "Moves to pass the Export Controls Modernization Act", detail: "Mast made the motion to pass S. 6088, spoke in favour and voted yes. The House passed it 331 to 0, with 101 members not voting. His committee highlighted chip licensing, equipment controls and action against unauthorised model copying.", src: [2, 3, 4, 5] },
         { date: "2026-12-01", title: "Says Huang showed 'willful blindness'", detail: "After the hearing, Mast and Moolenaar say Huang was notably more supportive of stronger export restrictions, and criticise his grasp of the Chinese threat.", src: [0, 1] },
-        { date: "2026-12-01", title: "Questions Huang on China ties", detail: "Takes part in the closed-door Foreign Affairs and China Select Committee interview that stretched past 11 hours.", src: [2] }
+        { date: "2026-12-01", title: "Questions Huang on China ties", detail: "Takes part in the closed-door Foreign Affairs and China Select Committee interview that stretched past 11 hours.", src: [0, 1] }
       ],
       reasons: [
-        "He helped run the hearing aimed at Huang, the open camp's main public organiser.",
-        "Tighter chip controls would land on the labs that currently release the leading open weights.",
-        "His small-government record pulls the other way, which is why he is not with the statutory-pause camp.",
-        "Anthropic-linked money reached his committee. It is recorded and is not the score."
+        "Mast investigated how advanced US chips reached China and led the motion to pass the resulting legislation.",
+        "The bill targets unauthorised copying of closed models and access to hardware in specific markets. Both favour tighter control over how US technology spreads."
       ],
-      caution: "No weight-licensing bill. The score is the hearing and the compute cut.",
+      caution: "Mast’s floor speech and motion are the evidence for his position. The bill still allows developers to publish their own weights.",
       sources: [
         { title: "'Willful blindness': House members rip Jensen Huang following marathon hearing", publisher: "Politico", date: "2026-12-01", url: "https://www.politico.com/news/2026/12/01/willful-blindness-house-members-rip-jensen-huang-following-marathon-hearing-01188242" },
         { title: "Nvidia CEO was 'willfully blind' on chips and national security, GOP rep says", publisher: "CNBC", date: "2026-12-01", url: "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html" },
-        { title: "AnthroPAC — contributions to candidates (FEC records)", publisher: "Transformer", date: "2026-12-05", url: "https://elections.transformernews.ai/pacs/C00946111" },
-        { title: "Anthropic's political money and its network in Congress (FEC-derived)", publisher: "GitHub — kevinnbass", date: "2026-11", url: "https://github.com/kevinnbass/anthropic-political-money-and-network" }
+        { title: "House roll call 382 · S. 6088", publisher: "Clerk of the House", date: "2026-12-21", url: "https://clerk.house.gov/Votes/2026382" },
+        { title: "House debate on S. 6088 · remarks and motion to pass", publisher: "Congressional Record", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-21/html/CREC-2026-12-21-pt1-PgH8119.htm" },
+        { title: "Mast on the export package after passage", publisher: "House Foreign Affairs Committee", date: "2026-12-21", url: "https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" }
       ],
-      tags: ["china-hawk", "export-controls", "anthro-pac"]
+      tags: ["s6088", "export-controls", "house-foreign-affairs", "nvidia"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26",
       id: "gregory-meeks", name: "Gregory Meeks", short: "Gregory Meeks", kind: "politician", featured: false,
       role: "US Representative, New York; ranking member, House Foreign Affairs",
-      stance: -54, trend: "closed", trendNote: "Questioned Huang in the hearing aimed at the open camp's organiser.",
-      confidence: "moderate", image: "assets/img/gregory-meeks.jpg", mono: "GM",
-      summary: "Meeks is the senior Democrat on Foreign Affairs and one of the four members who questioned Jensen Huang on 1 December 2026. He raised Huang's security clearance and said the answers were incomplete. Sitting on that side of the table is a direct move against the person the open-weight camp is rallying behind, and the chip tightening that hearing was built to justify would cut compute to the labs shipping the strongest open models. He also collected $53,000 from Anthropic employees and $2,500 from AnthroPAC. The money is context, not the verdict.",
+      stance: -54, trend: "closed", trendNote: "Says he would go further and prohibit H200 sales to China.",
+      confidence: "strong", image: "assets/img/gregory-meeks.jpg", mono: "GM",
+      summary: "Meeks pushed for a larger congressional role in deciding which chips can go to China. He supported the final export package and told the House he would have preferred a wider prohibition. His position affects the computing power available to overseas model developers.",
       actions: [
-        { date: "2026-12-01", title: "Questions Huang on his security clearance", detail: "As ranking member, presses Huang on his clearance and the Chinese businesswoman at the centre of the story; afterwards says his answers were incomplete.", src: [0, 1] },
-        { date: "2026", title: "Takes $55,500 from Anthropic's network", detail: "FEC-derived data: seven people listing Anthropic as their employer gave $53,000 of their own money, and AnthroPAC contributed $2,500 to Meeks's committee in the 2026 cycle.", src: [2, 3] }
+        { date: "2026-12-21", title: "Backs export controls and calls for a wider chip ban", detail: "Meeks welcomed advance notice to Congress about chip sales to China and restrictions on Blackwell chips. He said he would also prohibit H200 sales to China outright. He voted for the package.", src: [2, 3, 4] },
+        { date: "2026-12-01", title: "Questions Huang on his security clearance", detail: "As ranking member, presses Huang on his clearance and the Chinese businesswoman at the centre of the story; afterwards says his answers were incomplete.", src: [0, 1] }
       ],
       reasons: [
-        "He took part in the hearing aimed at Huang.",
-        "The chip policy that hearing pressed for would starve the current leading open-weight labs of compute.",
-        "Anthropic employees gave $53,000 and its PAC $2,500. Recorded, and not the basis of the score."
+        "He pressed Nvidia on compliance, then supported tighter controls on advanced chip exports.",
+        "He specifically wanted to prohibit H200 sales to China, beyond the notice provisions in the legislation."
       ],
-      caution: "No weight-licensing bill of his own. The score is the hearing and the compute cut, not the donation.",
+      caution: "These are restrictions on access to hardware. His floor speech leaves the domestic publication of weights a separate question.",
       sources: [
         { title: "Huang's closed-door testimony stretched beyond 11 hours", publisher: "NBC News", date: "2026-12-02", url: "https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061" },
         { title: "Jensen Huang testimony recap", publisher: "CNBC", date: "2026-12-03", url: "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html" },
-        { title: "AnthroPAC — contributions to candidates (FEC records)", publisher: "Transformer", date: "2026-12-05", url: "https://elections.transformernews.ai/pacs/C00946111" },
-        { title: "Anthropic's political money and its network in Congress (FEC-derived)", publisher: "GitHub — kevinnbass", date: "2026-11", url: "https://github.com/kevinnbass/anthropic-political-money-and-network" },
-        { title: "'Willful blindness': House members rip Jensen Huang", publisher: "Politico", date: "2026-12-01", url: "https://www.politico.com/news/2026/12/01/willful-blindness-house-members-rip-jensen-huang-following-marathon-hearing-01188242" }
+        { title: "House roll call 382 · S. 6088", publisher: "Clerk of the House", date: "2026-12-21", url: "https://clerk.house.gov/Votes/2026382" },
+        { title: "House debate on S. 6088 · remarks and motion to pass", publisher: "Congressional Record", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-21/html/CREC-2026-12-21-pt1-PgH8119.htm" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" }
       ],
-      tags: ["china-hawk", "export-controls", "anthro-pac"]
+      tags: ["s6088", "export-controls", "nvidia", "h200", "house-foreign-affairs"]
     },
 
     {
@@ -1394,6 +1877,243 @@ window.AI_WAR = {
         { title: "H.R. 10538 introduced text (Khanna listed as an original cosponsor)", publisher: "Congress.gov", date: "2026-09-24", url: "https://www.congress.gov/119/bills/hr10538/BILLS-119hr10538ih.htm" }
       ],
       tags: ["superintelligence-ban", "regulation", "ai-safety-agency"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "mike-rounds", name: "Mike Rounds", short: "Mike Rounds", kind: "politician", featured: false,
+      role: "US Senator, South Dakota",
+      stance: 46, trend: "open", trendNote: "Backs federal help for American open models.",
+      confidence: "moderate", image: "assets/img/congress/R000605.jpg", mono: "MR",
+      summary: "Rounds joined Tom Cotton’s proposal to make US open models easier to adopt. A developer can qualify by making weights publicly downloadable. The proposal also puts an explicit limit on Commerce’s authority over open models.",
+      actions: [
+        { date: "2026-12-10", title: "Cosponsors the Open-Source AI Leadership Act", detail: "Rounds joined Cotton on S. 5896. Section 2 would put Commerce to work promoting US open models. Section 4 says the bill grants no power to restrict open models in either domestic or foreign commerce.", src: [0, 1] }
+      ],
+      reasons: [
+        "He is the original cosponsor of a bill directing Commerce to address obstacles to adopting American open models.",
+        "It rules out using this new authority to ban, restrict or withdraw an open model."
+      ],
+      caution: "The incentives favour US models, and the bill calls for a risk assessment of certain foreign ones. A cosponsorship gives us less evidence than a record of passing and implementing the policy.",
+      sources: [
+        { title: "S. 5896 · Open-Source AI Leadership Act · sections 2 to 5", publisher: "GovInfo", date: "2026-12-10", url: "https://www.govinfo.gov/content/pkg/BILLS-119s5896is/pdf/BILLS-119s5896is.pdf" },
+        { title: "American open model development and adoption", publisher: "Sen. Tom Cotton", date: "2026-12-10", url: "https://www.cotton.senate.gov/news/press-releases/cotton-introduces-bill-to-accelerate-american-open-ai-model-development-and-adoption/" }
+      ],
+      tags: ["open-weights", "s5896", "open-source-ai-leadership-act"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "maria-cantwell", name: "Maria Cantwell", short: "Maria Cantwell", kind: "politician", featured: false,
+      role: "US Senator, Washington · ranking member, Senate Commerce",
+      stance: 30, trend: "open", trendNote: "Wants more public computing capacity and a competitive model hub.",
+      confidence: "moderate", image: "assets/img/congress/C000127.jpg", mono: "MC",
+      summary: "Cantwell wants universities and public-interest projects to have access to computing power that few can afford on their own. She also wants to keep a major model hub open to competition. Her proposed safety framework calls for special rules for open models alongside continuing tests for advanced AI.",
+      actions: [
+        { date: "2026-12-20", title: "Leads a request to review Nvidia’s purchase of Hugging Face", detail: "Cantwell and three colleagues asked DOJ to examine whether Nvidia could favour its own products through rankings, defaults and hardware options. They urged officials to block the deal if they find a violation.", src: [0, 1] },
+        { date: "2026-10-07", title: "Calls for shared computing power and specific rules for open models", detail: "Her framework asks government and industry to expand access for researchers and public-interest projects. It pairs ongoing tests and reporting with standards designed for open-source models.", src: [2] }
+      ],
+      reasons: [
+        "She has called for wider access to computing power and tools for independent research.",
+        "She asked the Justice Department to protect model developers and chipmakers who compete with Nvidia.",
+        "She wants open models covered by tailored safety standards and supports oversight of frontier developers."
+      ],
+      caution: "More public computing power would make independent work easier. It leaves developers free to decide whether to release the resulting weights.",
+      sources: [
+        { title: "Signed letter to the Justice Department on Nvidia and Hugging Face", publisher: "US Senate", date: "2026-12-20", url: "https://www.commerce.senate.gov/wp-content/uploads/2026/12/2026.12.20-Letter-to-DOJ-re-NVIDIAs-Acquisition-of-Hugging-Face.pdf" },
+        { title: "Four senators call for antitrust scrutiny of the proposed acquisition", publisher: "Senate Commerce Committee", date: "2026-12-21", url: "https://www.commerce.senate.gov/press/dem/release/cantwell-warren-schumer-schiff-call-on-doj-to-scrutinize-nvidias-acquisition-of-hugging-face-block-transaction-if-it-finds-violations-of-antitrust-law/" },
+        { title: "Cantwell’s framework for frontier AI governance", publisher: "Senate Commerce Committee", date: "2026-10-07", url: "https://www.commerce.senate.gov/press/dem/release/cantwell-outlines-comprehensive-governance-framework-for-safe-and-secure-frontier-ai/" }
+      ],
+      tags: ["hugging-face", "antitrust", "nvidia", "public-compute", "open-source"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "peter-welch", name: "Peter Welch", short: "Peter Welch", kind: "politician", featured: false,
+      role: "US Senator, Vermont",
+      stance: -68, trend: "closed", trendNote: "Seeks advance review and a power to pause public distribution.",
+      confidence: "strong", image: "assets/img/congress/W000800.jpg", mono: "PW",
+      summary: "Welch wants an independent commission to decide whether frontier models are ready for the public. His joint proposal with Michael Bennet includes a temporary stop on distribution when a model could cause catastrophic harm and its safeguards fall short.",
+      actions: [
+        { date: "2026-12-16", title: "Seeks OpenAI’s support for a new regulator", detail: "Welch and Bennet wrote to Sam Altman and Greg Brockman to request a meeting and support for the AI Regulator Act.", src: [0] },
+        { date: "2026-09-23", title: "Proposes a commission that could delay public release", detail: "Their proposal requires advance certification for frontier models. The commission could pause distribution of models posing catastrophic risks for up to six months or until reasonable safeguards are in place.", src: [1] }
+      ],
+      reasons: [
+        "The commission would require developers of frontier models to get certification in advance.",
+        "The proposal gives a public regulator the final say over some releases for up to six months."
+      ],
+      caution: "The two senators released a proposal and asked OpenAI to support it. This entry describes the powers they seek.",
+      sources: [
+        { title: "Signed letter to Sam Altman and Greg Brockman", publisher: "Welch and Bennet", date: "2026-12-16", url: "https://www.welch.senate.gov/wp-content/uploads/2026/12/20261216-Welch-Bennet-Letter-to-OpenAI.pdf" },
+        { title: "Welch and Bennet release AI Regulator Act proposal", publisher: "Sen. Peter Welch", date: "2026-09-23", url: "https://www.welch.senate.gov/welch-bennet-release-proposal-to-establish-new-federal-agency-to-prevent-catastrophic-ai-risk-regulate-big-tech/" }
+      ],
+      tags: ["ai-regulator-act", "pre-certification", "release-controls", "openai"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "greg-landsman", name: "Greg Landsman", short: "Greg Landsman", kind: "politician", featured: false,
+      role: "US Representative, Ohio",
+      stance: -60, trend: "closed", trendNote: "Would require a licence before public release for models with systemic risk.",
+      confidence: "strong", image: "assets/img/congress/L000601.jpg", mono: "GL",
+      summary: "Landsman’s proposed federal regulator would license the public release of certain general-purpose models. A developer would have to get that licence first, even though the bill directs the agency to grant it in most cases.",
+      actions: [
+        { date: "2026-12-16", title: "Introduces the Federal AI Regulator Act", detail: "H.R. 11497 would create an independent regulator. Section 5 requires a licence before a developer releases a general-purpose model with systemic risk to the public. It also describes when a regulator can revoke that licence.", src: [0, 1] }
+      ],
+      reasons: [
+        "Section 5 makes a federal licence a condition of putting covered models in the public’s hands.",
+        "The presumption of approval limits discretion, but the regulator can revoke a licence."
+      ],
+      caution: "The requirement concerns general-purpose models with systemic risk. The bill includes a specific condition for certain foreign ownership arrangements.",
+      sources: [
+        { title: "H.R. 11497 · Federal AI Regulator Act · section 5", publisher: "GovInfo", date: "2026-12-16", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11497ih/pdf/BILLS-119hr11497ih.pdf" },
+        { title: "Proposal for an independent federal AI agency", publisher: "Rep. Greg Landsman", date: "2026-12-16", url: "https://landsman.house.gov/media/press-releases/landsman-bill-would-create-independent-federal-ai-agency" }
+      ],
+      tags: ["hr11497", "federal-ai-regulator-act", "licensing", "release-controls"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "rob-menendez", name: "Rob Menendez", short: "Rob Menendez", kind: "politician", featured: false,
+      role: "US Representative, New Jersey",
+      stance: -55, trend: "closed", trendNote: "Seeks emergency power to suspend distribution of specific weights.",
+      confidence: "strong", image: "assets/img/congress/M001226.jpg", mono: "RM",
+      summary: "Menendez’s proposed AI Safety Commission could temporarily stop the distribution of a model’s weights in an emergency. A separate section of his bill protects open-weight models from a blanket ban. That still leaves a decision about particular releases in government hands.",
+      actions: [
+        { date: "2026-12-15", title: "Proposes emergency stops on distribution of model weights", detail: "H.R. 11453 combines independent audits for certain commercial releases with a commission that could temporarily suspend distribution when there is a risk of catastrophic harm.", src: [0] }
+      ],
+      reasons: [
+        "The bill requires independent audits before commercial distribution of covered systems with systemic risk.",
+        "The commission could order a temporary halt to weight distribution under the emergency provisions.",
+        "A safeguard against a general ban limits the reach of the audit rules."
+      ],
+      caution: "Section 204 expressly protects open weights from a blanket prohibition under that section. Section 302 sets out separate emergency powers. This is proposed legislation.",
+      sources: [
+        { title: "H.R. 11453 · AI Safety Commission Act · sections 204 and 302", publisher: "GovInfo", date: "2026-12-15", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11453ih/pdf/BILLS-119hr11453ih.pdf" }
+      ],
+      tags: ["robert-menendez", "hr11453", "ai-safety-commission-act", "open-weights", "release-controls"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "peter-neronha", name: "Peter Neronha", short: "Peter Neronha", kind: "politician", featured: false,
+      role: "Rhode Island Attorney General",
+      stance: -72, trend: "closed", trendNote: "Seeks an enforceable pause for high-risk models pending independent assessment.",
+      confidence: "strong", image: null, mono: "PN",
+      summary: "Neronha wants a federal judge to stop the training and release of new high-risk models at five companies until independent reviewers find the work reasonably safe. He cited privacy, public safety and risks to infrastructure in explaining the case.",
+      actions: [
+        { date: "2026-12-23", title: "States document service of their lawsuit", detail: "In filings on 22 and 23 December, the states reported serving defendants including OpenAI, Google, Meta and SpaceX. This step put the companies on notice of the case.", src: [0] },
+        { date: "2026-12-16", title: "Asks for limits on training and release at five companies", detail: "Rhode Island joined the request for an interim order covering OpenAI, Anthropic, Google, SpaceX and Meta. The proposed monitors would check whether open-weight releases resist tampering. The underlying complaint also names other developers.", src: [1, 2, 3] }
+      ],
+      reasons: [
+        "The requested order would put an outside reviewer between a covered developer and the release of a high-risk model.",
+        "The motion expressly includes checks on models released as downloadable weights."
+      ],
+      caution: "The four states requested these measures. The court filings cited here do not establish that a judge granted them. The request is limited to high-risk systems and does not seek a general ban on downloads.",
+      sources: [
+        { title: "Rhode Island v. OpenAI Foundation · docket 1:26-cv-00944, entries 10–22", publisher: "PACER Monitor", date: "2026-12-23", url: "https://cdn.pacermonitor.com/public/case/68449937/State_of_Rhode_Island%2C_et_al_v_OpenAI_Foundation%2C_et_al" },
+        { title: "States’ motion for preliminary injunction · monitoring on p. 70 and signatories on p. 75", publisher: "US District Court, Rhode Island", date: "2026-12-16", url: "https://nmdoj.gov/wp-content/uploads/2-PI-Motion.pdf#page=70" },
+        { title: "Peter Neronha on the scope of the proposed injunction", publisher: "Rhode Island Attorney General", date: "2026-12-16", url: "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent" },
+        { title: "State of Rhode Island v. OpenAI Foundation · complaint, relief sought on pp. 106–107", publisher: "US District Court, Rhode Island", date: "2026-12-16", url: "https://nmdoj.gov/wp-content/uploads/1-Filed-Complaint-12.16.2026-1.pdf#page=106" }
+      ],
+      tags: ["rhode-island", "attorney-general", "lawsuit", "injunction", "open-weights", "independent-review"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "raul-torrez", name: "Raúl Torrez", short: "Raúl Torrez", kind: "politician", featured: false,
+      role: "New Mexico Attorney General",
+      stance: -72, trend: "closed", trendNote: "Seeks an enforceable pause for high-risk models pending independent assessment.",
+      confidence: "strong", image: null, mono: "RT",
+      summary: "Torrez led a four-state lawsuit asking a judge to slow frontier development until companies can demonstrate safety to independent reviewers. He wants enforceable standards before companies test or deploy high-risk systems.",
+      actions: [
+        { date: "2026-12-23", title: "States document service of their lawsuit", detail: "In filings on 22 and 23 December, the states reported serving defendants including OpenAI, Google, Meta and SpaceX. This step put the companies on notice of the case.", src: [0] },
+        { date: "2026-12-16", title: "Asks for limits on training and release at five companies", detail: "New Mexico joined the request for an interim order covering OpenAI, Anthropic, Google, SpaceX and Meta. The proposed monitors would check whether open-weight releases resist tampering. The underlying complaint also names other developers.", src: [1, 2, 3] }
+      ],
+      reasons: [
+        "The requested order would put an outside reviewer between a covered developer and the release of a high-risk model.",
+        "The motion expressly includes checks on models released as downloadable weights."
+      ],
+      caution: "The four states requested these measures. The court filings cited here do not establish that a judge granted them. The request is limited to high-risk systems and does not seek a general ban on downloads.",
+      sources: [
+        { title: "Rhode Island v. OpenAI Foundation · docket 1:26-cv-00944, entries 10–22", publisher: "PACER Monitor", date: "2026-12-23", url: "https://cdn.pacermonitor.com/public/case/68449937/State_of_Rhode_Island%2C_et_al_v_OpenAI_Foundation%2C_et_al" },
+        { title: "States’ motion for preliminary injunction · monitoring on p. 70 and signatories on p. 75", publisher: "US District Court, Rhode Island", date: "2026-12-16", url: "https://nmdoj.gov/wp-content/uploads/2-PI-Motion.pdf#page=70" },
+        { title: "Raúl Torrez and the four attorneys general on independent safety reviews", publisher: "New Mexico Department of Justice", date: "2026-12-16", url: "https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/" },
+        { title: "State of Rhode Island v. OpenAI Foundation · complaint, relief sought on pp. 106–107", publisher: "US District Court, Rhode Island", date: "2026-12-16", url: "https://nmdoj.gov/wp-content/uploads/1-Filed-Complaint-12.16.2026-1.pdf#page=106" }
+      ],
+      tags: ["new-mexico", "attorney-general", "lawsuit", "injunction", "open-weights", "independent-review"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "russell-coleman", name: "Russell Coleman", short: "Russell Coleman", kind: "politician", featured: false,
+      role: "Kentucky Attorney General",
+      stance: -72, trend: "closed", trendNote: "Seeks an enforceable pause for high-risk models pending independent assessment.",
+      confidence: "strong", image: null, mono: "RC",
+      summary: "Coleman joined three other attorneys general in asking a federal court to require outside supervision of high-risk AI. Their proposed monitors could examine the training process and check whether safeguards on downloadable models could be removed.",
+      actions: [
+        { date: "2026-12-23", title: "States document service of their lawsuit", detail: "In filings on 22 and 23 December, the states reported serving defendants including OpenAI, Google, Meta and SpaceX. This step put the companies on notice of the case.", src: [0] },
+        { date: "2026-12-16", title: "Asks for limits on training and release at five companies", detail: "Kentucky joined the request for an interim order covering OpenAI, Anthropic, Google, SpaceX and Meta. The proposed monitors would check whether open-weight releases resist tampering. The underlying complaint also names other developers.", src: [1, 2, 3] }
+      ],
+      reasons: [
+        "The requested order would put an outside reviewer between a covered developer and the release of a high-risk model.",
+        "The motion expressly includes checks on models released as downloadable weights."
+      ],
+      caution: "The four states requested these measures. The court filings cited here do not establish that a judge granted them. The request is limited to high-risk systems and does not seek a general ban on downloads.",
+      sources: [
+        { title: "Rhode Island v. OpenAI Foundation · docket 1:26-cv-00944, entries 10–22", publisher: "PACER Monitor", date: "2026-12-23", url: "https://cdn.pacermonitor.com/public/case/68449937/State_of_Rhode_Island%2C_et_al_v_OpenAI_Foundation%2C_et_al" },
+        { title: "States’ motion for preliminary injunction · monitoring on p. 70 and signatories on p. 75", publisher: "US District Court, Rhode Island", date: "2026-12-16", url: "https://nmdoj.gov/wp-content/uploads/2-PI-Motion.pdf#page=70" },
+        { title: "Raúl Torrez and the four attorneys general on independent safety reviews", publisher: "New Mexico Department of Justice", date: "2026-12-16", url: "https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/" },
+        { title: "State of Rhode Island v. OpenAI Foundation · complaint, relief sought on pp. 106–107", publisher: "US District Court, Rhode Island", date: "2026-12-16", url: "https://nmdoj.gov/wp-content/uploads/1-Filed-Complaint-12.16.2026-1.pdf#page=106" }
+      ],
+      tags: ["kentucky", "attorney-general", "lawsuit", "injunction", "open-weights", "independent-review"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "john-formella", name: "John Formella", short: "John Formella", kind: "politician", featured: false,
+      role: "New Hampshire Attorney General",
+      stance: -72, trend: "closed", trendNote: "Seeks an enforceable pause for high-risk models pending independent assessment.",
+      confidence: "strong", image: null, mono: "JF",
+      summary: "Formella joined a four-state bid to make independent safety review a condition of further work on high-risk models. For models distributed as weights, his state wants court-approved monitors to check that the safeguards resist tampering.",
+      actions: [
+        { date: "2026-12-23", title: "States document service of their lawsuit", detail: "In filings on 22 and 23 December, the states reported serving defendants including OpenAI, Google, Meta and SpaceX. This step put the companies on notice of the case.", src: [0] },
+        { date: "2026-12-16", title: "Asks for limits on training and release at five companies", detail: "New Hampshire joined the request for an interim order covering OpenAI, Anthropic, Google, SpaceX and Meta. The proposed monitors would check whether open-weight releases resist tampering. The underlying complaint also names other developers.", src: [1, 2, 3] }
+      ],
+      reasons: [
+        "The requested order would put an outside reviewer between a covered developer and the release of a high-risk model.",
+        "The motion expressly includes checks on models released as downloadable weights."
+      ],
+      caution: "The four states requested these measures. The court filings cited here do not establish that a judge granted them. The request is limited to high-risk systems and does not seek a general ban on downloads.",
+      sources: [
+        { title: "Rhode Island v. OpenAI Foundation · docket 1:26-cv-00944, entries 10–22", publisher: "PACER Monitor", date: "2026-12-23", url: "https://cdn.pacermonitor.com/public/case/68449937/State_of_Rhode_Island%2C_et_al_v_OpenAI_Foundation%2C_et_al" },
+        { title: "States’ motion for preliminary injunction · monitoring on p. 70 and signatories on p. 75", publisher: "US District Court, Rhode Island", date: "2026-12-16", url: "https://nmdoj.gov/wp-content/uploads/2-PI-Motion.pdf#page=70" },
+        { title: "Raúl Torrez and the four attorneys general on independent safety reviews", publisher: "New Mexico Department of Justice", date: "2026-12-16", url: "https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/" },
+        { title: "State of Rhode Island v. OpenAI Foundation · complaint, relief sought on pp. 106–107", publisher: "US District Court, Rhode Island", date: "2026-12-16", url: "https://nmdoj.gov/wp-content/uploads/1-Filed-Complaint-12.16.2026-1.pdf#page=106" }
+      ],
+      tags: ["new-hampshire", "attorney-general", "lawsuit", "injunction", "open-weights", "independent-review"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "scott-kupor", name: "Scott Kupor", short: "Scott Kupor", kind: "politician", featured: false,
+      role: "Director, US Office of Personnel Management",
+      stance: 55, trend: "open", trendNote: "Calls open weights a way to keep power from concentrating.",
+      confidence: "moderate", image: null, mono: "SK",
+      summary: "Kupor says the US should foster both open-source and open-weight AI. His argument is about who sets the terms. He expects competition from open models to keep prices down, improve security and prevent a few providers from controlling the market.",
+      actions: [
+        { date: "2026-12-22", title: "Calls open models a check on concentrated power", detail: "The head of the US Office of Personnel Management argued that an ecosystem of open models would strengthen US leadership and give consumers more competition on price.", src: [0, 1, 2] }
+      ],
+      reasons: [
+        "He explicitly supports models whose weights others can use.",
+        "The evidence is a public endorsement. It does not establish an agency procurement or release policy."
+      ],
+      caution: "The score covers Kupor’s stated position. He was speaking on his own account.",
+      sources: [
+        { title: "Open-source AI supporters organise in Washington", publisher: "Semafor", date: "2026-12-23", url: "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight" },
+        { title: "Open models, competition and concentration of power", publisher: "Scott Kupor on X", date: "2026-12-22", url: "https://x.com/skupor/status/2135374328162132462" },
+        { title: "Scott Kupor · director, US Office of Personnel Management", publisher: "US Office of Personnel Management", date: "2025-07-14", url: "https://www.opm.gov/about-us/who-we-are/opm-director-scott-kupor/" }
+      ],
+      tags: ["open-source", "open-weights", "competition", "concentration", "opm", "us-government"]
     },
 
     {
@@ -1581,27 +2301,32 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":94},
       id: "allen-ai", name: "Allen Institute for AI", short: "Ai2", kind: "org",
-      role: "Olmo; weights, data, code and checkpoints",
-      stance: 94, trend: "open", trendNote: "Olmo 3 ships the whole pipeline, not just the final weights.",
+      role: "Ai2 · Olmo and Olmicro open research models",
+      stance: 90, trend: "steady", trendNote: "Shares the training process for released models. The next Olmo is in a restricted research preview.",
       confidence: "strong", image: "assets/img/allen-ai.png", mono: "AI2",
-      summary: "Ai2 is the clearest full-stack open lab on the chart. Olmo 3, released in November 2025 and updated as Olmo 3.1, ships Apache-2.0 weights plus the training data, the training code, and checkpoints from each stage of the run. Anyone can see what the model was trained on, reproduce the run, and fork it in the middle. That is a stricter kind of openness than a flagship weight dump under a custom licence. The models are 7B and 32B, not frontier-scale. On this axis, scale is not the question. Inspectability is.",
+      summary: "Ai2 gives researchers the means to study how a model learned. For Olmicro that includes the training data, code and 1,707 snapshots of the models during training. Its next Olmo is a different case for now. Researchers must apply for early access and wait for a public release before publishing results.",
       actions: [
-        { date: "2025-12-12", title: "Releases Olmo 3.1", detail: "Two new 32B checkpoints, Think and Instruct, on the same open terms as Olmo 3: weights, data, code and intermediate checkpoints.", src: [0] },
+        { date: "2026-12-15", title: "Requires approval to download the next Olmo base model", detail: "Access to the 72B-A4B preview is at Ai2’s discretion for non-commercial research. The terms require confidentiality and hold back publication of results until Ai2 actually releases the model.", src: [2, 3, 4] },
+        { date: "2026-11-30", title: "Opens all five Olmicro models and their training history", detail: "Ai2 released training data, code, evaluation results and 1,707 intermediate checkpoints. Researchers can resume a run from an earlier point and compare what happens when they change the training process.", src: [5] },
+        { date: "2025-12-12", title: "Releases Olmo 3.1", detail: "Two new 32B checkpoints, Think and Instruct, on the same open terms as Olmo 3: weights, data, code and intermediate checkpoints.", src: [1, 0] },
         { date: "2025-11-20", title: "Releases Olmo 3", detail: "7B and 32B models under Apache 2.0. Pretraining data is Dolma 3. Training code is public in OLMo-core. The release includes base, mid-training, long-context and post-training checkpoints rather than only the final model.", src: [0, 1] }
       ],
       reasons: [
-        "Weights, data, code and stage checkpoints are all public. That is the open-source standard, not only open weights.",
-        "The licence is Apache 2.0, with a responsible-use guideline rather than a revenue gate.",
-        "The models are far smaller than Kimi K3 or Muse Spark Open. The score is for what they let the public inspect, not for benchmark rank."
+        "Independent teams can study, reproduce and extend the training of released models.",
+        "The Olmo preview limits who can download the next model and what they can publish about it."
       ],
-      caution: "An earlier EleutherAI entry on this chart credited Eleuther with OLMo 3. Olmo is Ai2's model family. Eleuther's line is GPT-Neo, GPT-J and Pythia.",
+      caution: "Ai2 anticipates a public release around 15 February 2027. It can move that date. The preview terms apply to this pre-release model.",
       sources: [
         { title: "Olmo 3: charting a path through the model flow", publisher: "Allen Institute for AI", date: "2025-11-20", url: "https://allenai.org/blog/olmo3" },
-        { title: "Olmo 3.1 32B Instruct model card", publisher: "Hugging Face", date: "2025-12", url: "https://huggingface.co/allenai/Olmo-3.1-32B-Instruct" }
+        { title: "Olmo 3.1 32B Instruct model card", publisher: "Hugging Face", date: "2025-12", url: "https://huggingface.co/allenai/Olmo-3.1-32B-Instruct" },
+        { title: "Olmo Research Preview · application terms and publication embargo", publisher: "Ai2 on Hugging Face", date: "2026-12-15", url: "https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base" },
+        { title: "What the Olmo research preview allows", publisher: "OpenLux", date: "2026-12-21", url: "https://www.openlux.ai/ai-news/1011" },
+        { title: "Training the next Olmo with Google Cloud TPUs", publisher: "Ai2", date: "2026-12-10", url: "https://allenai.org/blog/google-cloud-neurips" },
+        { title: "Olmicro · five models, code, training data and intermediate checkpoints", publisher: "Ai2", date: "2026-11-30", url: "https://allenai.org/blog/olmicro" }
       ],
-      tags: ["open-source", "olmo", "apache", "reproducible"]
+      tags: ["ai2", "olmo", "olmicro", "open-source", "training-data", "open-weights", "research-preview"]
     },
 
     {
@@ -1651,26 +2376,80 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-05",
-      id: "mozilla", name: "Mozilla", short: "Mozilla", kind: "org",
-      role: "Nonprofit; publishes the State of Open Source AI report",
-      stance: 68, trend: "open", trendNote: "Building an anti-concentration 'rebel alliance' for open AI.",
-      confidence: "strong", image: "assets/img/mozilla.png", mono: "M",
-      summary: "Mozilla's 2026 State of Open Source AI report is an explicit anti-concentration manifesto: local models for minority languages, offline models for farmers, publicly trained national models. It signed the open-weights letter and is organising an industry coalition against the incumbent labs' control of the stack.",
+      updated: "2026-12-26",
+      id: "magnitude", name: "Magnitude", short: "Magnitude", kind: "org",
+      role: "Open-source project for running large models on personal computers",
+      stance: 74, trend: "open", trendNote: "Lowers the hardware barrier to running large models at home.",
+      confidence: "strong", image: null, mono: "Mg",
+      summary: "A public download is little use to someone whose computer cannot fit the model. Magnitude spreads a model across graphics memory, system memory and storage. Its open-source software lets people try large models locally without renting a server.",
       actions: [
-        { date: "2026-09", title: "Publishes State of Open Source AI 2026", detail: "Documents open-model adoption and the risks of the open stack being acquired by incumbents — including Nvidia's Hugging Face deal.", src: [0] },
-        { date: "2026-07-13", title: "Organises a 'rebel alliance' for open-source AI", detail: "Frames its advocacy as an anti-concentration agenda against the few companies that control frontier AI.", src: [1] },
-        { date: "2026-07-24", title: "Signs the open-weights letter at launch", detail: "One of the 25 founding signatories.", src: [2] }
+        { date: "2026-12-26", title: "Improves local model support on AMD hardware", detail: "Version 0.3.54 addresses errors on some Windows graphics cards and improves how the software accounts for shared memory on AMD systems running Linux. It also helps users find models split across Hugging Face repositories.", src: [0, 1] },
+        { date: "2026-12-21", title: "A desktop test shows what it takes to run DeepSeek locally", detail: "Tom’s Hardware reported Magnitude’s test of a compressed DeepSeek V4.1 Flash. The team reported about six tokens per second on a 12 GB RTX 3060 with 32 GB of system memory and a fast SSD.", src: [2, 3] }
       ],
       reasons: [
-        "A nonprofit with a long record of defending open standards.",
-        "Its 2026 work explicitly targets AI power concentration.",
-        "Publicly committed to the open-weights coalition."
+        "The project publishes the software under Apache 2.0 and supports hardware from several manufacturers.",
+        "It documents the memory, storage and speeds in its tests so people can judge whether their machine is suitable."
       ],
+      caution: "The speed figures come from the project. The DeepSeek test used a heavily compressed copy, about 249 GB on disk, with one request at a time. Your results will depend on the model and the machine.",
+      sources: [
+        { title: "Version 0.3.54 · changes for Windows and Linux hardware", publisher: "Magnitude on GitHub", date: "2026-12-26", url: "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev%2Fcli%400.3.54" },
+        { title: "Source code, supported hardware and Apache 2.0 licence", publisher: "Magnitude", date: "2026-12-26", url: "https://github.com/magnitudedev/magnitude" },
+        { title: "Running DeepSeek V4.1 Flash with a 12 GB graphics card and an SSD", publisher: "Tom’s Hardware", date: "2026-12-21", url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram" },
+        { title: "DeepSeek V4.1 Flash · test systems, memory and decoding speeds", publisher: "Magnitude", date: "2026-12", url: "https://magnitude.dev/benchmarks" }
+      ],
+      tags: ["local-ai", "inference", "open-source", "deepseek", "ssd", "consumer-gpu", "apache-2.0"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "open-intelligence-foundation", name: "Open Intelligence Foundation", short: "Open Intelligence", kind: "org",
+      role: "Advocacy group behind the petition opposing TRACE",
+      stance: 83, trend: "open", trendNote: "Organises public opposition to identifying users before downloads.",
+      confidence: "strong", image: null, mono: "OI",
+      summary: "The Open Intelligence Foundation wants developers and researchers to be able to obtain, study, adapt and share model weights without registering their identities. Its public letter asks Congress to remove the mandatory checks in TRACE.",
+      actions: [
+        { date: "2026-12-23", title: "Named in reporting on a new advocacy coalition", detail: "Semafor identified the foundation as one of the groups coordinating a response to the proposed download rules in Washington.", src: [0, 1] },
+        { date: "2026-12", title: "Asks Congress to reject TRACE as written", detail: "The foundation published an open letter defending independent use and modification of public models. Signers include Andrew Ng, Jeff Dean, Yann LeCun and Clément Delangue.", src: [2, 3, 4] }
+      ],
+      reasons: [
+        "The group organised a petition making the case for anonymous access to public models.",
+        "It warns that linking identities to downloads could discourage research and favour large platforms that can afford compliance."
+      ],
+      caution: "The proposal covers specific foreign models and derivatives. Signatures belong to the people named. The letter explicitly says a listed affiliation does not imply an institutional endorsement.",
+      sources: [
+        { title: "Open-source AI supporters organise in Washington", publisher: "Semafor", date: "2026-12-23", url: "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight" },
+        { title: "Open-model groups and the debate over TRACE", publisher: "CTOL", date: "2026-12-23", url: "https://www.ctol.digital/news/open-source-ai-coalition-washington-lobbying-whistleblower-protections-2027/" },
+        { title: "Public petition to Congress on TRACE and list of signers", publisher: "Open Intelligence Foundation", date: "2026-12", url: "https://openintelligence.foundation/protect-open-models/" },
+        { title: "TRACE and the public letter · signers and Ng’s newsletter", publisher: "Cowry Tech News", date: "2026-12-20", url: "https://cowrytechnews.com/trace-act-open-weight-ai-kyc-bill/" },
+        { title: "H.R. 11301 · TRACE Act · identity checks and covered models", publisher: "GovInfo", date: "2026-12-09", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/pdf/BILLS-119hr11301ih.pdf" }
+      ],
+      tags: ["trace", "hr11301", "open-weights", "privacy", "open-source", "identity-checks"]
+    },
+
+    {
+      updated: "2026-12-26",
+      id: "mozilla", name: "Mozilla", short: "Mozilla", kind: "org",
+      role: "Nonprofit; publishes the State of Open Source AI report",
+      stance: 68, trend: "open", trendNote: "Reportedly organising with open-model advocates over proposed US download rules.",
+      confidence: "strong", image: "assets/img/mozilla.png", mono: "M",
+      summary: "Mozilla makes the case for models people can run offline, change for local languages and study without a provider’s permission. Its research also asks what happens when the companies supplying the hardware buy the places people go to get those models.",
+      actions: [
+        { date: "2026-12-23", title: "Named among groups organising over TRACE", detail: "Semafor reported that Mozilla was among the groups preparing to engage Congress on proposed limits on access to foreign AI models. The TRACE bill would require specified platforms to identify some uploaders and downloaders.", src: [3, 4] },
+        { date: "2026-09", title: "Publishes State of Open Source AI 2026", detail: "Documents open-model adoption and the risks of the open stack being acquired by incumbents — including Nvidia's Hugging Face deal.", src: [0] },
+        { date: "2026-07-24", title: "Signs the open-weights letter at launch", detail: "One of the 25 founding signatories.", src: [2] },
+        { date: "2026-07-13", title: "Organises a 'rebel alliance' for open-source AI", detail: "Frames its advocacy as an anti-concentration agenda against the few companies that control frontier AI.", src: [1] }
+      ],
+      reasons: [
+        "Mozilla documents how independent groups use downloadable models in settings where hosted services fall short.",
+        "It signed the industry letter for open weights and is reportedly organising with other groups over new restrictions."
+      ],
+      caution: "The December reporting describes informal organising. It does not establish that everyone involved endorsed a common policy.",
       sources: [
         { title: "State of Open Source AI 2026", publisher: "Mozilla", date: "2026-09", url: "https://stateofopensource.ai/state-of-open-source-ai-v1-1.pdf" },
         { title: "Mozilla wants to build a 'rebel alliance' for open-source AI", publisher: "TIME", date: "2026-07-13", url: "https://time.com/article/2026/07/13/open-source-ai-mozilla-rebel-alliance/" },
-        { title: "Open-weights letter coverage", publisher: "The Register", date: "2026-07-24", url: "https://www.theregister.com/ai-and-ml/2026/07/24/tech-leaders-issue-letter-to-train-uncle-sam-about-value-of-open-weight-ai/5278533" }
+        { title: "Open-weights letter coverage", publisher: "The Register", date: "2026-07-24", url: "https://www.theregister.com/ai-and-ml/2026/07/24/tech-leaders-issue-letter-to-train-uncle-sam-about-value-of-open-weight-ai/5278533" },
+        { title: "Open-source AI supporters organise in Washington", publisher: "Semafor", date: "2026-12-23", url: "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight" },
+        { title: "Open-model groups and the debate over TRACE", publisher: "CTOL", date: "2026-12-23", url: "https://www.ctol.digital/news/open-source-ai-coalition-washington-lobbying-whistleblower-protections-2027/" }
       ],
       tags: ["open-weights", "non-profit", "anti-concentration"]
     },
@@ -1914,46 +2693,56 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26",
       id: "josh-hawley", name: "Josh Hawley", short: "Josh Hawley", kind: "politician", featured: true,
       role: "US Senator, Missouri",
-      stance: -76, trend: "closed", trendNote: "His bill blocks deployment, including an open-source release, until a federal evaluation.",
+      stance: -76, trend: "closed", trendNote: "Backs mandatory evaluation for advanced models and proposes further limits on computing capacity and overseas transfers.",
       confidence: "strong", image: "assets/img/congress/H001089.jpg", mono: "JH",
-      summary: "On 29 September 2025 Hawley and Richard Blumenthal introduced the Artificial Intelligence Risk Evaluation Act. It would stand up an evaluation program at the Department of Energy and prohibit deployment of an advanced system until the developer had complied. The bill's own definition of deploy includes releasing an open-source system outside the developer's custody. That is a pre-release gate aimed at weights, not only at a hosted chatbot.",
+      summary: "Hawley’s evaluation bill with Richard Blumenthal would make compliance with a federal review programme a condition of releasing an advanced system, including an open-source release. His December bills address who can expand data centres in the US and who can supply technology to China.",
       actions: [
+        { date: "2026-12-14", title: "Proposes limits on AI research partnerships and exports to China", detail: "The No AI Chips to China Act, S. 5950, would restrict transfers of AI technology and intellectual property. Hawley also wants to bar US companies from doing AI research in China or with Chinese companies.", src: [2] },
+        { date: "2026-12-09", title: "Seeks a one-year pause on data centre construction and upgrades", detail: "S. 5889 would let covered projects proceed during the year if they meet conditions including protection for residential utility customers, disclosure of demand and local public input.", src: [3] },
         { date: "2025-09-29", title: "Introduces a pre-deployment evaluation bill that covers open-source release", detail: "With Blumenthal, Hawley files S. 2938. Developers of advanced systems would have to give the Energy Department information on request, and could not deploy until they had complied. Deploy is defined to include selling access and releasing an open-source system. The Secretary would report annually on what federal oversight should look like.", src: [0, 1] }
       ],
       reasons: [
-        "The gate is mandatory and it attaches before release.",
-        "Open-source publication is named in the definition of deployment, so the bill is about weights, not only APIs.",
-        "He has not written a training-pause statute. The score stays short of a ban on building the model at all."
+        "His evaluation bill explicitly counts an open-source release as deployment.",
+        "The proposed data centre pause could slow the expansion of computing capacity.",
+        "Restrictions on transfers to China have less bearing on who can run a model at home."
       ],
+      caution: "These are proposals. The data centre bill has exceptions, and each bill covers a different activity.",
       sources: [
         { title: "Hawley, Blumenthal introduce bipartisan AI evaluation legislation", publisher: "US Senate", date: "2025-09-29", url: "https://www.hawley.senate.gov/hawley-blumenthal-introduce-bipartisan-ai-evaluation-legislation-to-put-americans-first/" },
-        { title: "S. 2938, Artificial Intelligence Risk Evaluation Act", publisher: "Congress.gov", date: "2025-09-29", url: "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/pdf/BILLS-119s2938is.pdf" }
+        { title: "S. 2938, Artificial Intelligence Risk Evaluation Act", publisher: "Congress.gov", date: "2025-09-29", url: "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/pdf/BILLS-119s2938is.pdf" },
+        { title: "No AI Chips to China Act · scope of the restrictions", publisher: "Josh Hawley", date: "2026-12-14", url: "https://www.hawley.senate.gov/hawley-introduces-legislation-to-bar-ai-exports-to-china/" },
+        { title: "S. 5889 · Moratorium on AI Data Centers Act", publisher: "GovInfo", date: "2026-12-09", url: "https://www.govinfo.gov/content/pkg/BILLS-119s5889is/pdf/BILLS-119s5889is.pdf" }
       ],
-      tags: ["pre-deployment", "open-weights", "regulation"]
+      tags: ["pre-deployment", "open-weights", "regulation", "s5950", "s5889", "compute", "exports"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26",
       id: "richard-blumenthal", name: "Richard Blumenthal", short: "Richard Blumenthal", kind: "politician", featured: true,
       role: "US Senator, Connecticut",
-      stance: -72, trend: "closed", trendNote: "Cosponsored the bill that withholds deployment until a federal evaluation.",
+      stance: -72, trend: "closed", trendNote: "Supports pre-release evaluation and has proposed liability rules for developers who modify weights.",
       confidence: "strong", image: "assets/img/congress/B001277.jpg", mono: "RB",
-      summary: "Blumenthal is the Democratic cosponsor of Hawley's 29 September 2025 evaluation bill. His own statement says companies have rushed unsafe products to market and that a federal entity should scrutinize advanced models before the public has to live with them. The bill text he signed treats an open-source release as deployment and blocks that deployment until the developer has complied with the Energy Department program.",
+      summary: "Blumenthal cosponsored a bill that would require a federal evaluation before an advanced model could be released, including as open source. His December liability proposal specifies who would be responsible if someone changes an open model and that change causes harm.",
       actions: [
+        { date: "2026-12-23", title: "Warns four AI companies against retaliation", detail: "In letters to Elon Musk, Mark Zuckerberg, Sam Altman and Sundar Pichai, Blumenthal warned against discouraging whistleblowers from cooperating with Senate investigators or punishing them for doing so.", src: [2] },
+        { date: "2026-12-09", title: "Introduces S. 5886 on injuries to people who did not use the system", detail: "Under the CLAIM Act, developers could be liable even if they took care, subject to conditions on the harm and on what users and intermediaries did. If someone changes open weights enough to substantially change a capability or behaviour, that person would be responsible as the developer for injuries arising from that change.", src: [3] },
         { date: "2025-09-29", title: "Cosponsors a pre-deployment gate that includes open-source release", detail: "Blumenthal joins S. 2938. He says a federal entity should scrutinize models for threats to infrastructure, labor markets and civil liberties, and that the public should get the information before relying on the products. The bill prohibits deployment, defined to include an open-source release, until program requirements are met.", src: [0, 1] }
       ],
       reasons: [
-        "He put his name on a bill that withholds release, including open-source release, until a federal office is satisfied.",
-        "Hawley is the lead sponsor. Blumenthal's score sits just beside his, not past it."
+        "The evaluation requirement would come before developers could publish advanced models.",
+        "The CLAIM Act would place some liability on people who modify weights and limit the original developer’s exposure for those changes."
       ],
+      caution: "The proposed liability rules apply to certain foreseeable injuries to people who did not use the AI. His whistleblower letters concern oversight and carry no separate weight in the score.",
       sources: [
         { title: "Hawley, Blumenthal introduce bipartisan AI evaluation legislation", publisher: "US Senate", date: "2025-09-29", url: "https://www.hawley.senate.gov/hawley-blumenthal-introduce-bipartisan-ai-evaluation-legislation-to-put-americans-first/" },
-        { title: "S. 2938, Artificial Intelligence Risk Evaluation Act", publisher: "Congress.gov", date: "2025-09-29", url: "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/pdf/BILLS-119s2938is.pdf" }
+        { title: "S. 2938, Artificial Intelligence Risk Evaluation Act", publisher: "Congress.gov", date: "2025-09-29", url: "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/pdf/BILLS-119s2938is.pdf" },
+        { title: "Blumenthal’s letters to Musk, Zuckerberg, Altman and Pichai", publisher: "Senate investigations subcommittee", date: "2026-12-23", url: "https://www.hsgac.senate.gov/wp-content/uploads/2026.12.23-Letters-from-Senator-Blumenthal-to-AI-Companies-on-Whistleblower-Retaliation.pdf" },
+        { title: "S. 5886 · CLAIM Act · sections 2 and 3", publisher: "GovInfo", date: "2026-12-09", url: "https://www.govinfo.gov/content/pkg/BILLS-119s5886is/pdf/BILLS-119s5886is.pdf" }
       ],
-      tags: ["pre-deployment", "open-weights", "regulation"]
+      tags: ["open-weights", "pre-deployment", "s5886", "claim-act", "liability", "whistleblowers"]
     },
 
     {
@@ -2118,26 +2907,30 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-34},
       id: "david-mccormick", name: "David McCormick", short: "David McCormick", kind: "politician", featured: false,
       role: "US Senator, Pennsylvania",
-      stance: -34, trend: "closed", trendNote: "Wants OVERWATCH and the chip-security bills. Says politicians should not pick Nvidia's CEO.",
+      stance: -38, trend: "closed", trendNote: "Backs the legislation that followed the Nvidia hearings.",
       confidence: "moderate", image: "assets/img/congress/M001243.jpg", mono: "DM",
-      summary: "On 3 December 2026 McCormick told colleagues to pass his Remote Access Security Act, Jim Banks's AI OVERWATCH Act, Tom Cotton's Chip Security Act, and Pete Ricketts's MATCH Act, so adversaries cannot reach the most advanced chips through a back door. Four days later he said the choice of who leads Nvidia belongs to the board, not to politicians, and that his focus is whether export rules were broken. The score follows the bills he is trying to pass. The CEO line keeps him well short of the members who want Huang removed.",
+      summary: "McCormick pushed the Senate to pass tighter chip rules, then cosponsored the resulting export bill. He also argued that politicians should stay out of Nvidia’s choice of chief executive. His most direct action here concerns access to hardware abroad.",
       actions: [
+        { date: "2026-12-20", title: "Cosponsors new controls on advanced chip exports", detail: "After calling for the Senate to pass OVERWATCH and related measures, McCormick joined the package that passed by consent. It tightens chip licensing and adds checks on who actually uses the hardware.", src: [2, 3, 4] },
         { date: "2026-12-07", title: "Says politicians should not pick Nvidia's CEO", detail: "McCormick says he respects the president's calculations, but the decision on who leads Nvidia is for its board, not for politicians. His stated focus is answers on export controls.", src: [1] },
         { date: "2026-12-03", title: "Asks the Senate to pass OVERWATCH and three other chip bills", detail: "He lists the Remote Access Security Act, the AI OVERWATCH Act, the Chip Security Act, and the MATCH Act as the package Congress should pass so adversaries cannot get the most advanced chips through a back door.", src: [0] }
       ],
       reasons: [
-        "Publicly urging the AI OVERWATCH Act is a closed move. That bill is already the operative closed step for its sponsor.",
-        "He is not asking politicians to remove Huang. That keeps the score in the mild closed band."
+        "He cosponsored controls on exports of advanced chips and overseas access to them.",
+        "The same package targets unauthorised copying of proprietary models. It preserves room for authorised training."
       ],
-      caution: "The posts are about chips and who may be CEO. They are not a ban on American open weights.",
+      caution: "His objections to political pressure on Nvidia concern who runs a company. They tell us little about who should get the company’s model weights.",
       sources: [
         { title: "Pass OVERWATCH, the Chip Security Act, and MATCH", publisher: "X / @SenMcCormickPA", date: "2026-12-03", url: "https://x.com/SenMcCormickPA/status/2128324022819577880" },
-        { title: "Who leads Nvidia is for the board", publisher: "X / @SenMcCormickPA", date: "2026-12-07", url: "https://x.com/SenMcCormickPA/status/2129990207974133881" }
+        { title: "Who leads Nvidia is for the board", publisher: "X / @SenMcCormickPA", date: "2026-12-07", url: "https://x.com/SenMcCormickPA/status/2129990207974133881" },
+        { title: "Sponsors of S. 6088 · Senate legislative day of 19 December", publisher: "Congressional Record", date: "2026-12-19", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-19/html/CREC-2026-12-19-pt1-PgS6822.htm" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" },
+        { title: "Warren on passage of OVERWATCH, MATCH and related measures", publisher: "Senate Banking Committee", date: "2026-12-21", url: "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-house-passage-of-export-control-bills/" }
       ],
-      tags: ["export-controls", "overwatch", "nvidia"]
+      tags: ["s6088", "overwatch", "nvidia", "export-controls"]
     },
 
     {
@@ -2231,49 +3024,62 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-56},
       id: "adam-schiff", name: "Adam Schiff", short: "Adam Schiff", kind: "politician", featured: false,
       role: "US Senator, California",
-      stance: -56, trend: "closed", trendNote: "Announced a safety package of monitors on advanced AI development.",
-      confidence: "moderate", image: "assets/img/congress/S001150.jpg", mono: "AS",
-      summary: "On 3 December 2026 Schiff said frontier models may pose serious threats and announced a safety package to put guardrails on advanced AI development, requiring monitors. The post cuts off at what those monitors are. The same week he said Congress must investigate Nvidia and the administration over chip sales and diversions to China. The score is the development guardrail. The chip investigation is the same closed direction and is not a separate weights ban.",
+      stance: -68, trend: "closed", trendNote: "Wants approval before frontier weights are shared and scrutiny of who owns the model hub.",
+      confidence: "strong", image: "assets/img/congress/S001150.jpg", mono: "AS",
+      summary: "Schiff’s MONITOR Act would require an independent evaluation and federal approval before covered developers could deploy frontier models. Publishing the weights counts as deployment. He also wants to protect competition among the developers who distribute models through Hugging Face.",
       actions: [
-        { date: "2026-12-03", title: "Announces guardrails and monitors for advanced AI development", detail: "Schiff says frontier models are advancing fast and may threaten society, and that his safety package places guardrails on advanced development by requiring monitors. The post does not finish the sentence on what the monitors do.", src: [0] },
-        { date: "2026-11-23", title: "Wants an investigation of Nvidia's chip sales to China", detail: "He says Congress must investigate Nvidia and the Trump administration over chip sales and diversions to China.", src: [1] }
+        { date: "2026-12-20", title: "Seeks antitrust review of Nvidia’s proposed purchase of Hugging Face", detail: "Schiff joined Cantwell, Warren and Schumer in asking whether one supplier could steer developers to its own models and chips. They requested a challenge if the deal violates antitrust law.", src: [1, 2] },
+        { date: "2026-12-09", title: "Cosponsors the CLAIM Act", detail: "Under S. 5886, someone who substantially changes the capabilities or behaviour of an open model by modifying its weights could face liability as its developer for injuries arising from that change.", src: [3] },
+        { date: "2026-12-03", title: "Introduces MONITOR with an approval step for sharing weights", detail: "Section 9 of S. 5856 would require independent evaluation and federal approval of covered deployments. The bill counts making weights available as deployment and allows emergency orders limiting the transfer of weights.", src: [4, 5] },
+        { date: "2026-11-23", title: "Wants an investigation of Nvidia's chip sales to China", detail: "He says Congress must investigate Nvidia and the Trump administration over chip sales and diversions to China.", src: [0] }
       ],
       reasons: [
-        "A required monitor on advanced development is a gate on who may build and ship.",
-        "The Nvidia investigation is the chip fight used against the open camp's supplier."
+        "His bill puts a government decision between a covered lab and the public release of its weights.",
+        "Emergency orders could also restrict the transfer of weights.",
+        "His antitrust letter supports access to the model hub for companies competing with Nvidia."
       ],
-      caution: "The monitor sentence is cut off in the post. The score does not invent powers the text does not state.",
+      caution: "MONITOR is proposed legislation for covered frontier developers. The antitrust letter asks for a separate review of the platform itself.",
       sources: [
-        { title: "Safety package for advanced AI development", publisher: "X / @SenAdamSchiff", date: "2026-12-03", url: "https://x.com/SenAdamSchiff/status/2128620524670476352" },
-        { title: "Investigate Nvidia and the administration", publisher: "X / @SenAdamSchiff", date: "2026-11-23", url: "https://x.com/SenAdamSchiff/status/2124915438559625528" }
+        { title: "Investigate Nvidia and the administration", publisher: "X / @SenAdamSchiff", date: "2026-11-23", url: "https://x.com/SenAdamSchiff/status/2124915438559625528" },
+        { title: "Signed letter to the Justice Department on Nvidia and Hugging Face", publisher: "US Senate", date: "2026-12-20", url: "https://www.commerce.senate.gov/wp-content/uploads/2026/12/2026.12.20-Letter-to-DOJ-re-NVIDIAs-Acquisition-of-Hugging-Face.pdf" },
+        { title: "Four senators call for antitrust scrutiny of the proposed acquisition", publisher: "Senate Commerce Committee", date: "2026-12-21", url: "https://www.commerce.senate.gov/press/dem/release/cantwell-warren-schumer-schiff-call-on-doj-to-scrutinize-nvidias-acquisition-of-hugging-face-block-transaction-if-it-finds-violations-of-antitrust-law/" },
+        { title: "S. 5886 · CLAIM Act · sections 2 and 3", publisher: "GovInfo", date: "2026-12-09", url: "https://www.govinfo.gov/content/pkg/BILLS-119s5886is/pdf/BILLS-119s5886is.pdf" },
+        { title: "S. 5856 · MONITOR Act · definitions and section 9", publisher: "GovInfo", date: "2026-12-03", url: "https://www.govinfo.gov/content/pkg/BILLS-119s5856is/pdf/BILLS-119s5856is.pdf" },
+        { title: "Schiff presents his legislative package on frontier AI", publisher: "Sen. Adam Schiff", date: "2026-12-03", url: "https://www.schiff.senate.gov/news/press-releases/news-sen-schiff-introduces-major-ai-safety-package-to-place-guardrails-on-frontier-development/" }
       ],
-      tags: ["safety", "nvidia", "development"]
+      tags: ["claim-act", "s5886", "monitor-act", "s5856", "frontier-ai", "release-controls", "hugging-face", "antitrust"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-58},
       id: "chuck-schumer", name: "Chuck Schumer", short: "Chuck Schumer", kind: "politician", featured: true,
       role: "US Senator, New York; Senate Democratic leader",
-      stance: -58, trend: "closed", trendNote: "Says Huang shipped advanced chips to China in violation of export law.",
-      confidence: "strong", image: "assets/img/congress/S000148.jpg", mono: "CS",
-      summary: "From 10 November through 3 December 2026 Schumer ran a series of posts treating Huang's return as a national-security failure. The sharpest line, on 24 November, says Huang shipped extremely advanced chips to China in violation of US export-control law, and compares it to selling rocket engines to the Soviets. He also said Huang lied to the Banking Committee and that Congress must get Nvidia's records on Megaspeed. The score is that campaign against Huang and the chip sales. These posts do not ban a domestic open-weight release.",
+      stance: -18, trend: "steady", trendNote: "Questions control of the model hub while backing new chip controls.",
+      confidence: "moderate", image: "assets/img/congress/S000148.jpg", mono: "CS",
+      summary: "Schumer took two different positions on access on the same day. He backed tighter controls on advanced American chips going abroad. He also asked antitrust officials to protect the ability of rival chipmakers and model developers to reach users through Hugging Face.",
       actions: [
+        { date: "2026-12-20", title: "Asks DOJ to examine who would control Hugging Face", detail: "Schumer and three colleagues warned that Nvidia could use the hub to steer developers towards its own hardware and models. They asked officials to challenge the sale if they find it unlawful.", src: [2, 3] },
+        { date: "2026-12-20", title: "Cosponsors tighter chip controls", detail: "Schumer joined the Senate bill tightening access to advanced chips and targeting certain unauthorised efforts to extract capabilities from closed US models.", src: [4, 5] },
         { date: "2026-12-03", title: "Says Huang cannot be trusted after the Banking hearing", detail: "Schumer says Huang's appearance made clear he cannot be trusted to tell the truth, and that the country needs to know whether Nvidia lied about a connection to the Chinese Communist Party, Alice Huang, or Megaspeed.", src: [1] },
         { date: "2026-11-24", title: "Says Huang violated export-control law", detail: "He calls it a critical national-security threat that Huang shipped extremely advanced chips to China in violation of export-control law, and compares it to selling rocket engines to the Soviets.", src: [0] }
       ],
       reasons: [
-        "The Democratic leader spent weeks arguing Huang broke export law and should not have been brought back.",
-        "That is the closed use of the chip fight. It is not, in these posts, a bill against American open weights."
+        "He backed legislation that would narrow who can get US computing power in certain countries.",
+        "He warned that handing control of a major distribution platform to a hardware supplier could harm independent developers."
       ],
-      caution: "The posts state the export-law violation as fact. This card uses them as his position, not as a court finding.",
+      caution: "His criticism of Nvidia’s conduct is an allegation. The letter asks for a review and calls for blocking the deal only if officials find an antitrust violation.",
       sources: [
         { title: "Huang shipped advanced chips to China", publisher: "X / @SenSchumer", date: "2026-11-24", url: "https://x.com/SenSchumer/status/2125288276034543676" },
-        { title: "Huang cannot be trusted after the hearing", publisher: "X / @SenSchumer", date: "2026-12-03", url: "https://x.com/SenSchumer/status/2128548716114038921" }
+        { title: "Huang cannot be trusted after the hearing", publisher: "X / @SenSchumer", date: "2026-12-03", url: "https://x.com/SenSchumer/status/2128548716114038921" },
+        { title: "Signed letter to the Justice Department on Nvidia and Hugging Face", publisher: "US Senate", date: "2026-12-20", url: "https://www.commerce.senate.gov/wp-content/uploads/2026/12/2026.12.20-Letter-to-DOJ-re-NVIDIAs-Acquisition-of-Hugging-Face.pdf" },
+        { title: "Four senators call for antitrust scrutiny of the proposed acquisition", publisher: "Senate Commerce Committee", date: "2026-12-21", url: "https://www.commerce.senate.gov/press/dem/release/cantwell-warren-schumer-schiff-call-on-doj-to-scrutinize-nvidias-acquisition-of-hugging-face-block-transaction-if-it-finds-violations-of-antitrust-law/" },
+        { title: "Sponsors of S. 6088 · Senate legislative day of 19 December", publisher: "Congressional Record", date: "2026-12-19", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-19/html/CREC-2026-12-19-pt1-PgS6822.htm" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" }
       ],
-      tags: ["huang", "export-controls", "nvidia"]
+      tags: ["s6088", "export-controls", "nvidia", "hugging-face", "antitrust"]
     },
 
     {
@@ -2418,57 +3224,63 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-17",
+      updated: "2026-12-26",
       id: "josh-gottheimer", name: "Josh Gottheimer", short: "Josh Gottheimer", kind: "politician", featured: false,
       role: "US Representative, New Jersey",
-      stance: -70, trend: "closed", trendNote: "His TRACE Act makes a platform take your name before you can download a covered model.",
+      stance: -70, trend: "closed", trendNote: "His TRACE proposal would require personal information for covered downloads.",
       confidence: "strong", image: "assets/img/congress/G000583.jpg", mono: "JG",
-      summary: "On 9 December 2026 Gottheimer introduced H.R. 11301, the TRACE Act, with John Moolenaar as the only cosponsor. The bill requires a covered platform to collect, before a user may download a covered model, that person's name, country, affiliation, and a verified email and phone number. An individual uploader must provide a government ID. He said that if you are uploading or downloading powerful AI tools built by China and other foreign adversaries, the platform should know who you are. His office named Hugging Face and GitHub. In late November he had already asked for mandatory pre-deployment reviews, on the ground that researchers inside the labs say their models are too powerful to release safely. The bill is a registration wall on a download. It is not a ban on training, and it is not a ban on American open weights.",
+      summary: "Gottheimer wants to identify people downloading certain models from foreign entities of concern. His TRACE Act explicitly includes modified versions of those weights. He also wants mandatory reviews before the most capable models reach the public.",
       actions: [
-        { date: "2026-12-09", title: "Introduces the TRACE Act", detail: "H.R. 11301 tells the Commerce Department, through the Office of Information and Communications Technology and Services, to require a covered platform to collect registration information before a user may upload or download a covered model. A downloader gives a name, country, affiliation, and a verified email and phone number, plus payment information if there is any. Gottheimer says the platform should know who is uploading or downloading powerful AI tools built by China and other foreign adversaries. Commerce has a year to write the rule, including the size line.", src: [3, 4] },
+        { date: "2026-12-21", title: "Votes for the separate chip export package", detail: "The House Clerk records Gottheimer voting yes on S. 6088. Its provisions against unauthorised copying of closed models are separate from the download checks he proposed in TRACE.", src: [4, 5] },
+        { date: "2026-12-09", title: "Introduces the TRACE Act with checks on users and derivatives", detail: "H.R. 11301 would require covered platforms to collect a downloader’s name, country, affiliation, verified email and phone number, and payment details if applicable. The definition reaches fine-tuned, merged and compressed copies.", src: [6, 3] },
+        { date: "2026-11-27", title: "Says Huang must explain the chip diversions", detail: "He wants to know whether China got around the restrictions on advanced chips and whether Huang's conduct put that technology in the wrong hands, and says Huang has to face Congress.", src: [2] },
         { date: "2026-11-26", title: "Calls for mandatory pre-deployment reviews", detail: "Gottheimer says a hands-off approach will not work and lists mandatory and timely pre-deployment reviews among the policies he wants.", src: [0] },
-        { date: "2026-11-25", title: "Says leading models are too powerful to release safely", detail: "He cites researchers inside the labs warning that internal models are too powerful to release, and says Congress needs pre-deployment testing of advanced models.", src: [1] },
-        { date: "2026-11-27", title: "Says Huang must explain the chip diversions", detail: "He wants to know whether China got around the restrictions on advanced chips and whether Huang's conduct put that technology in the wrong hands, and says Huang has to face Congress.", src: [2] }
+        { date: "2026-11-25", title: "Says leading models are too powerful to release safely", detail: "He cites researchers inside the labs warning that internal models are too powerful to release, and says Congress needs pre-deployment testing of advanced models.", src: [1] }
       ],
       reasons: [
-        "A mandatory review before release, justified because the model is too powerful to ship, is there to stop the release.",
-        "The TRACE Act puts a name, a country, and a verified phone number in front of downloading a covered model. That is who can obtain it.",
-        "The Huang posts use the chip fight against Nvidia. They are the same closed direction, and they are not the whole score."
+        "A user would have to give a covered platform identifying details before downloading a covered model.",
+        "A developer who publishes a compressed or fine-tuned version can still fall within the proposal.",
+        "He has separately called for mandatory reviews before deployment."
       ],
-      caution: "The bill is aimed at covered models the sponsors describe as tools built by foreign adversaries. It does not ban a domestic open-weight release, and it does not pause training. Congress.gov showed one cosponsor, Moolenaar, on the day this card was judged. Two November posts are cut off before a bill title. The score uses the sentences that are complete.",
+      caution: "For foundation models, TRACE requires a link to a foreign entity of concern and a size threshold, a specific designation or a declared high-risk use. The proposed rule would affect only platforms based in the US or serving US users.",
       sources: [
         { title: "Mandatory and timely pre-deployment reviews", publisher: "X / @RepJoshG", date: "2026-11-26", url: "https://x.com/RepJoshG/status/2126043318555697289" },
         { title: "Internal models are too powerful to release safely", publisher: "X / @RepJoshG", date: "2026-11-25", url: "https://x.com/RepJoshG/status/2125680927909261354" },
         { title: "Huang must explain whether China got the chips", publisher: "X / @RepJoshG", date: "2026-11-27", url: "https://x.com/RepJoshG/status/2126405701559881735" },
-        { title: "H.R. 11301, TRACE Act, as introduced", publisher: "Congress.gov", date: "2026-12-09", url: "https://www.congress.gov/bill/119th-congress/house-bill/11301/text" },
-        { title: "Gottheimer, Moolenaar introduce the TRACE Act", publisher: "Office of Rep. Josh Gottheimer", date: "2026-12-09", url: "https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" }
+        { title: "Gottheimer, Moolenaar introduce the TRACE Act", publisher: "Office of Rep. Josh Gottheimer", date: "2026-12-09", url: "https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" },
+        { title: "House roll call 382 · S. 6088", publisher: "Clerk of the House", date: "2026-12-21", url: "https://clerk.house.gov/Votes/2026382" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" },
+        { title: "H.R. 11301 · TRACE Act · identity checks and covered models", publisher: "GovInfo", date: "2026-12-09", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/pdf/BILLS-119hr11301ih.pdf" }
       ],
-      tags: ["pre-release", "huang", "trace-act"]
+      tags: ["trace", "hr11301", "id-checks", "s6088", "pre-deployment-review"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-56},
       id: "mark-kelly", name: "Mark Kelly", short: "Mark Kelly", kind: "politician", featured: false,
       role: "US Senator, Arizona",
-      stance: -56, trend: "closed", trendNote: "Wants independent examiners inside the AI companies, with rules and consequences.",
-      confidence: "moderate", image: "assets/img/congress/K000377.jpg", mono: "MK",
-      summary: "In November 2026 Kelly said AI companies cannot be allowed to police themselves. He compared the moment to nuclear weapons and asked for safeguards and independent examiners inside the companies, now, plus real rules, real oversight, and real consequences. Examiners placed inside a lab are there to watch what gets released, not to make the lab give the model to the public. The same week he said Huang's reinstatement, after conversations with senior government officials, is not how this is supposed to work. His Make AI Work for Americans Act is a jobs and training bill. It is not this score.",
+      stance: -60, trend: "closed", trendNote: "Proposes federal examiners with the power to pause specific activities at frontier labs.",
+      confidence: "strong", image: "assets/img/congress/K000377.jpg", mono: "MK",
+      summary: "Kelly wants federal examiners inside frontier labs. Under his bill they could stop particular training runs, tests or internal deployments if delay would make a national security risk materially worse. Suspending a model already available to customers or the public would take a separate decision by the Commerce Secretary.",
       actions: [
+        { date: "2026-12-16", title: "Spells out who could pause a frontier model", detail: "Kelly introduced the Independent AI Examiner Act. An examiner’s order would lapse after 72 hours without confirmation. A pause beyond 14 days would require the government to take the case to court.", src: [3, 4] },
         { date: "2026-11-25", title: "Asks for independent examiners inside the companies", detail: "Kelly says people inside the AI companies are sounding the alarm, compares the gap to nuclear safeguards, and says the companies need safeguards and independent examiners now.", src: [0] },
         { date: "2026-11-19", title: "Says the companies cannot police themselves", detail: "He says AI companies are policing themselves and that this is why they cannot be left to do it.", src: [1] },
         { date: "2026-11-17", title: "Offers rules, oversight, and consequences", detail: "His proposal to the companies is real rules, real oversight, and real consequences when the rules are not followed.", src: [2] }
       ],
       reasons: [
-        "Independent examiners inside the lab are a check on release.",
-        "He pairs them with binding rules and consequences, which is a gate even without a bill number."
+        "The proposal lets federal officials stop specific work at a covered lab.",
+        "Only the Commerce Secretary could halt a public deployment, on substantial evidence of present or imminent severe harm to national security that an internal pause cannot address."
       ],
-      caution: "The posts do not include the examiner proposal's text. The jobs bill is a different subject and is not scored.",
+      caution: "S. 6004 is a proposal. A stop order must specify the activity and go no further than necessary. Developers would have no general obligation to get advance permission for each public release.",
       sources: [
         { title: "Safeguards and independent examiners in these companies", publisher: "X / @SenMarkKelly", date: "2026-11-25", url: "https://x.com/SenMarkKelly/status/2125618176075386966" },
         { title: "AI companies cannot be allowed to police themselves", publisher: "X / @SenMarkKelly", date: "2026-11-19", url: "https://x.com/SenMarkKelly/status/2123558199408082967" },
-        { title: "Real rules, real oversight, and real consequences", publisher: "X / @SenMarkKelly", date: "2026-11-17", url: "https://x.com/SenMarkKelly/status/2122820936244371625" }
+        { title: "Real rules, real oversight, and real consequences", publisher: "X / @SenMarkKelly", date: "2026-11-17", url: "https://x.com/SenMarkKelly/status/2122820936244371625" },
+        { title: "Independent AI Examiner Act · halt directives, pp. 30–34", publisher: "Mark Kelly", date: "2026-12-16", url: "https://www.kelly.senate.gov/wp-content/uploads/2026/12/Independent-AI-Examiner-Act.pdf#page=30" },
+        { title: "Kelly introduces three AI oversight proposals", publisher: "Mark Kelly", date: "2026-12-16", url: "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/" }
       ],
-      tags: ["pre-release", "evaluation", "oversight"]
+      tags: ["s6004", "frontier-ai", "evaluation", "oversight", "national-security"]
     },
 
     {
@@ -2520,29 +3332,32 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26",
       id: "tim-scott", name: "Tim Scott", short: "Tim Scott", kind: "politician", featured: false,
       role: "US Senator, South Carolina; chair, Senate Banking",
-      stance: -46, trend: "closed", trendNote: "Hauled Huang in and told Nvidia to preserve every export-control record.",
+      stance: -46, trend: "closed", trendNote: "Endorses the export package that followed the Nvidia hearing.",
       confidence: "moderate", image: "assets/img/congress/S001184.jpg", mono: "TS",
-      summary: "Scott chairs the Banking Committee that put Jensen Huang under oath on 3 December 2026. He demanded that Nvidia preserve all records and correspondence on export-control compliance, said China should not have America's most advanced AI chips, and said profit will never come before patriotism and that following the law is not optional. This is the chip fight aimed at Nvidia and Huang. He has not published a domestic weights ban.",
+      summary: "As chair of Senate Banking, Scott called Nvidia to testify and demanded records about chip exports. When Congress passed new controls, he defended restricting adversaries’ access to advanced US technology. That affects who can train and run large models overseas.",
       actions: [
+        { date: "2026-12-21", title: "Welcomes House passage of new chip controls", detail: "Scott said S. 6088 would help keep advanced technology away from US adversaries. The package tightens licensing rules and requires checks on the end users of advanced chips.", src: [4, 5] },
         { date: "2026-12-05", title: "Orders Nvidia to preserve its export-control records", detail: "Scott says China should not have America's most advanced AI chips, and that his oversight includes a demand that Nvidia preserve all records and correspondence on export-control compliance.", src: [0, 1] },
         { date: "2026-12-03", title: "Opens the Huang hearing", detail: "He says Nvidia sits at the heart of the AI ecosystem, that success does not immunize the company, and that profit will never come before patriotism.", src: [2] },
         { date: "2026-11-13", title: "Calls Huang and Lutnick to testify", detail: "He asks Nvidia's CEO and the Commerce Secretary to testify on the protection of sensitive U.S. technology.", src: [3] }
       ],
       reasons: [
-        "The oversight is aimed at Nvidia and Huang, the open camp's organiser, over who got the chips.",
-        "Denying China the leading chips is the export half of keeping capable models in approved hands."
+        "He used his committee to investigate the flow of advanced chips.",
+        "He publicly endorsed the export controls after both chambers passed the bill."
       ],
-      caution: "One hearing-week campaign. The 3 December post is cut off after 'It is.' The score uses the sentences that are complete. He has not filed a domestic release ban.",
+      caution: "Scott spoke in favour of the package. The Senate passed it by consent, so there is no individual Senate vote to attribute to him.",
       sources: [
         { title: "China should not have America's most advanced AI chips", publisher: "X / @SenatorTimScott", date: "2026-12-05", url: "https://x.com/SenatorTimScott/status/2129275101862334599" },
         { title: "Nvidia must preserve export-control records", publisher: "X / @SenatorTimScott", date: "2026-12-05", url: "https://x.com/SenatorTimScott/status/2129244969869185183" },
         { title: "Profit will never come before patriotism", publisher: "X / @SenatorTimScott", date: "2026-12-03", url: "https://x.com/SenatorTimScott/status/2128507273605427696" },
-        { title: "Huang and Lutnick should testify", publisher: "X / @SenatorTimScott", date: "2026-11-13", url: "https://x.com/SenatorTimScott/status/2121031195165172192" }
+        { title: "Huang and Lutnick should testify", publisher: "X / @SenatorTimScott", date: "2026-11-13", url: "https://x.com/SenatorTimScott/status/2121031195165172192" },
+        { title: "Scott welcomes House passage of the export controls", publisher: "Senate Banking Committee", date: "2026-12-21", url: "https://www.banking.senate.gov/newsroom/majority/chairman-scott-applauds-passage-of-crucial-export-controls-to-safeguard-americas-ai-advantage/" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" }
       ],
-      tags: ["huang", "export-controls", "nvidia"]
+      tags: ["s6088", "export-controls", "nvidia", "senate-banking"]
     },
 
     {
@@ -2727,54 +3542,59 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-60},
       id: "michael-bennet", name: "Michael Bennet", short: "Michael Bennet", kind: "politician", featured: false,
       role: "US Senator, Colorado",
-      stance: -60, trend: "closed", trendNote: "Wants a federal agency that can pause a model before the public gets it.",
+      stance: -68, trend: "closed", trendNote: "Asks OpenAI to back a regulator with the power to delay releases.",
       confidence: "strong", image: "assets/img/congress/B001267.jpg", mono: "MB",
-      summary: "Through the fall of 2026 Bennet's page is a campaign for an independent federal agency over AI. He says the agency should assess powerful new models for serious risks before they reach the public, and that companies should face a power to pause unsafe technology plus penalties of up to 15 percent of global revenue. That is a government veto on a release. He does not say the agency takes the weights. He also wants Congress to see intelligence on export risks, which is the chip fight, not the domestic gate.",
+      summary: "Bennet and Peter Welch want a federal commission to review frontier models before the public gets them. They have now asked OpenAI’s leadership to help advance that proposal. The commission could also delay the distribution of models that pose a catastrophic risk.",
       actions: [
+        { date: "2026-12-16", title: "Asks OpenAI leaders to support the AI Regulator Act", detail: "Bennet and Welch wrote to Sam Altman and Greg Brockman asking for support and a meeting. Their proposal would allow a commission to delay public distribution for up to six months or until developers put reasonable safeguards in place.", src: [3, 4] },
         { date: "2026-11-13", title: "Says America needs a federal agency to regulate AI", detail: "He says the country needs a dedicated agency to regulate AI, and that the administration should stop ignoring intelligence about the risks of exporting cutting-edge U.S. technology.", src: [2] },
         { date: "2026-09-29", title: "Wants a regulator to assess models before the public sees them", detail: "He says these decisions should not be left to Big Tech, and that an impartial regulator should assess powerful new models for serious risks before they reach the public.", src: [1] },
         { date: "2026-09-23", title: "Asks for the power to pause a model", detail: "He says AI companies need real consequences, including the power to pause unsafe technology and penalties of up to 15 percent of global revenue.", src: [0] }
       ],
       reasons: [
-        "A federal agency that must clear a model before the public sees it is a release licence.",
-        "The pause power is a government hold on shipping, short of a training ban and short of taking the weights."
+        "He proposes requiring developers to obtain certification before releasing a frontier model.",
+        "He and Welch asked OpenAI to support a commission with an explicit power to pause distribution."
       ],
-      caution: "The posts name the agency and the pause power. They do not name the bill. The export-intelligence lines are the China chip fight, not a domestic weights ban. One September sentence is cut off after 'keep pace.'",
+      caution: "The proposed delay targets models with catastrophic risks and inadequate safeguards. Altman’s subsequent call for an agency is a separate proposal.",
       sources: [
         { title: "Power to pause unsafe technology", publisher: "X / @SenatorBennet", date: "2026-09-23", url: "https://x.com/SenatorBennet/status/2102771376025420263" },
         { title: "Assess models before they reach the public", publisher: "X / @SenatorBennet", date: "2026-09-29", url: "https://x.com/SenatorBennet/status/2104738158688796755" },
-        { title: "A dedicated federal agency to regulate AI", publisher: "X / @SenatorBennet", date: "2026-11-13", url: "https://x.com/SenatorBennet/status/2121306827467948304" }
+        { title: "A dedicated federal agency to regulate AI", publisher: "X / @SenatorBennet", date: "2026-11-13", url: "https://x.com/SenatorBennet/status/2121306827467948304" },
+        { title: "Signed letter to Sam Altman and Greg Brockman", publisher: "Welch and Bennet", date: "2026-12-16", url: "https://www.welch.senate.gov/wp-content/uploads/2026/12/20261216-Welch-Bennet-Letter-to-OpenAI.pdf" },
+        { title: "Welch and Bennet release AI Regulator Act proposal", publisher: "Sen. Peter Welch", date: "2026-09-23", url: "https://www.welch.senate.gov/welch-bennet-release-proposal-to-establish-new-federal-agency-to-prevent-catastrophic-ai-risk-regulate-big-tech/" }
       ],
-      tags: ["pre-release", "gatekeeping", "regulation"]
+      tags: ["ai-regulator-act", "pre-certification", "release-controls", "openai"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26",
       id: "lori-trahan", name: "Lori Trahan", short: "Lori Trahan", kind: "politician", featured: false,
       role: "US Representative, Massachusetts",
-      stance: -58, trend: "closed", trendNote: "Wrote the FRONTIER Act to put independent auditors inside frontier labs.",
+      stance: -58, trend: "closed", trendNote: "Backs independent reviews before deployment and a rule for liability when developers change open weights.",
       confidence: "strong", image: "assets/img/congress/T000482.jpg", mono: "LT",
-      summary: "Trahan introduced the FRONTIER Act with Jay Obernolte on 23 July 2026. H.R. 9925 makes a licensed reviewer assess a frontier developer's risk framework before deployment. On her own page she sells it further: independent auditors inside the labs, and a hand on the switch. She calls voluntary evaluation something a lab can drop when it gets inconvenient. Obernolte sits higher because he also sponsored a public-compute bill. Trahan's record is the auditor gate.",
+      summary: "Trahan joined Jay Obernolte on a bill to require licensed reviews of frontier developers’ risk frameworks. In December she introduced the House version of the CLAIM Act. It addresses when someone who changes open weights would take on liability for that work.",
       actions: [
+        { date: "2026-12-09", title: "Introduces H.R. 11312 on liability for changes to an open model", detail: "Under the CLAIM Act, developers could be liable even if they took care, subject to conditions on the harm and on what users and intermediaries did. If someone changes open weights enough to substantially change a capability or behaviour, that person would be responsible as the developer for injuries arising from that change.", src: [4] },
         { date: "2026-09-12", title: "Says the bill puts auditors in the labs", detail: "She says a voluntary commitment can be dropped, and that the FRONTIER Act makes safety and transparency the law and puts independent auditors in place to hold frontier labs to it.", src: [1] },
         { date: "2026-09-04", title: "Wants auditors embedded so they can see a catastrophe", detail: "She says frontier companies can pick when they disclose an incident, and that the FRONTIER Act would require immediate disclosures and embed independent auditors at the labs.", src: [2] },
         { date: "2026-07-23", title: "Introduces the FRONTIER Act with Obernolte", detail: "She and Obernolte file H.R. 9925. A frontier developer above 10^26 operations must have its risk framework assessed by a licensed verification organisation before deployment.", src: [0, 3] }
       ],
       reasons: [
-        "She is an original cosponsor of the bill that requires a licensed review before a frontier model is deployed.",
-        "Her posts put the auditors inside the labs, which is a check on release, not a public weights handover."
+        "She is an original cosponsor of a bill requiring a licensed review before a frontier model is deployed.",
+        "The CLAIM Act would increase developers’ exposure to lawsuits while limiting the original publisher’s responsibility for substantial changes made by others."
       ],
-      caution: "The 4 September post is cut off after 'and the government.' The 30 July post mentions a hand on the switch and stops at 'if something goes.' The score uses the sentences that are complete, plus the bill text. She also joined a September letter with Yassamin Ansari on frontier risk. That letter's text is not in the post.",
+      caution: "Both bills are proposals. The CLAIM Act covers certain foreseeable injuries to non-users, with limits on when a claim can be brought.",
       sources: [
         { title: "H.R. 9925, the FRONTIER Act", publisher: "Congress.gov", date: "2026-07-23", url: "https://www.congress.gov/bill/119th-congress/house-bill/9925/text" },
         { title: "Independent auditors to hold frontier labs to it", publisher: "X / @RepLoriTrahan", date: "2026-09-12", url: "https://x.com/RepLoriTrahan/status/2098867135195873332" },
         { title: "Embed independent auditors at the labs", publisher: "X / @RepLoriTrahan", date: "2026-09-04", url: "https://x.com/RepLoriTrahan/status/2095863578859373055" },
-        { title: "Introducing the FRONTIER Act with Jay Obernolte", publisher: "X / @RepLoriTrahan", date: "2026-07-23", url: "https://x.com/RepLoriTrahan/status/2080352515636261171" }
+        { title: "Introducing the FRONTIER Act with Jay Obernolte", publisher: "X / @RepLoriTrahan", date: "2026-07-23", url: "https://x.com/RepLoriTrahan/status/2080352515636261171" },
+        { title: "H.R. 11312 · CLAIM Act · sections 2 and 3", publisher: "GovInfo", date: "2026-12-09", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr11312ih/pdf/BILLS-119hr11312ih.pdf" }
       ],
-      tags: ["pre-release", "gatekeeping", "frontier"]
+      tags: ["pre-release", "frontier", "hr11312", "claim-act", "open-weights", "liability"]
     },
 
     {
@@ -3042,29 +3862,37 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":12},
       id: "bill-huizenga", name: "Bill Huizenga", short: "Bill Huizenga", kind: "politician", featured: false,
       role: "US Representative, Michigan",
-      stance: 12, trend: "closed", trendNote: "Says Sanders is wrong to slow the race. His newer posts go after Nvidia's chips.",
-      confidence: "moderate", image: "assets/img/congress/H001058.jpg", mono: "BH",
-      summary: "In August Huizenga said America, not China, must set the rules, that John Fetterman is right, and that Bernie Sanders is incredibly wrong. That rejects the pause. He is also the sponsor of the Deterring American AI Model Theft Act, which punishes foreign copying of a closed model against the provider's terms, and in November he said Nvidia and the Commerce Department have turned a blind eye to advanced chips reaching adversaries and told Congress to pass his Chip Security Act. The pause rejection is why he is on the open side of zero. The theft bill and the Nvidia posts are why he is barely there.",
+      stance: -10, trend: "closed", trendNote: "Pushes for controls on chip locations and extraction of private models.",
+      confidence: "strong", image: "assets/img/congress/H001058.jpg", mono: "BH",
+      summary: "Huizenga opposes a broad slowdown in American AI development. He wants tight control over where advanced chips go and how foreign competitors can learn from closed US systems. He helped bring those measures to a recorded House vote.",
       actions: [
+        { date: "2026-12-21", title: "Requests the recorded vote on S. 6088 and votes yes", detail: "Huizenga described provisions for locating exported chips and identifying entities that extract features of private US models. He then demanded a recorded vote on the package.", src: [4, 5, 6] },
+        { date: "2026-12-21", title: "Introduces another measure on copying closed US models", detail: "The House referred H.R. 11580 to Foreign Affairs. Its stated aim is to stop foreign adversaries extracting key technical features from American-owned closed models.", src: [7, 8] },
         { date: "2026-11-25", title: "Says Nvidia turned a blind eye to chip smuggling", detail: "He says the Commerce Department and Nvidia have turned a blind eye to advanced AI chips being smuggled to adversaries, and that both should explain that inaction to Congress.", src: [2] },
         { date: "2026-08-10", title: "Says Sanders is wrong and Fetterman is right", detail: "He says America, not China, must set the rules of the road on AI, that Fetterman is right, and that Bernie Sanders is incredibly wrong.", src: [0] },
         { date: "2026-07-22", title: "Says the model-theft bill has to pass", detail: "He calls the Deterring American AI Model Theft Act a must-pass bill to stop model-extraction attacks. The bill punishes foreign copying of a closed model in violation of the provider's terms.", src: [1, 3] }
       ],
       reasons: [
-        "Calling Sanders incredibly wrong is a rejection of the training pause.",
-        "The model-theft bill defends the closed model's control of its weights, and the November posts go after Nvidia's chip flow."
+        "His public opposition to slowing American development weighs in favour of wider access to new systems.",
+        "He described two measures he helped write, covering chip tracking and unauthorised copying of proprietary models.",
+        "He requested a recorded vote on the final package and voted for it."
       ],
-      caution: "The August post is cut off after 'prioritizes American.' The Chip Security Act post is an export bill aimed at China and at Nvidia's compliance. It is not a domestic weights release. The theft bill does not stop a lab from publishing open weights. It punishes copying a closed one.",
+      caution: "The title of H.R. 11580 establishes its aim. The account of the final export package comes from his floor remarks and the enrolled text of S. 6088.",
       sources: [
         { title: "Fetterman is right and Sanders is wrong", publisher: "X / @RepHuizenga", date: "2026-08-10", url: "https://x.com/RepHuizenga/status/2086907251223069058" },
         { title: "The model-theft bill has to pass", publisher: "X / @RepHuizenga", date: "2026-07-22", url: "https://x.com/RepHuizenga/status/2079940772904743335" },
         { title: "Nvidia turned a blind eye", publisher: "X / @RepHuizenga", date: "2026-11-25", url: "https://x.com/RepHuizenga/status/2125408718204309608" },
-        { title: "H.R. 8283, Deterring American AI Model Theft Act of 2026", publisher: "Congress.gov", date: "2026-04-15", url: "https://www.congress.gov/bill/119th-congress/house-bill/8283" }
+        { title: "H.R. 8283, Deterring American AI Model Theft Act of 2026", publisher: "Congress.gov", date: "2026-04-15", url: "https://www.congress.gov/bill/119th-congress/house-bill/8283" },
+        { title: "House roll call 382 · S. 6088", publisher: "Clerk of the House", date: "2026-12-21", url: "https://clerk.house.gov/Votes/2026382" },
+        { title: "House debate on S. 6088 · remarks and motion to pass", publisher: "Congressional Record", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-21/html/CREC-2026-12-21-pt1-PgH8119.htm" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" },
+        { title: "H.R. 11580 · new public bills, H8165", publisher: "Congressional Record", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/CREC-2026-12-21/pdf/CREC-2026-12-21.pdf#page=99" },
+        { title: "H.R. 11580 · title, sponsor and referral", publisher: "Congress.gov", date: "2026-12-21", url: "https://www.congress.gov/bill/119th-congress/house-bill/11580" }
       ],
-      tags: ["race", "export-controls", "huang"]
+      tags: ["hr11580", "s6088", "model-theft", "export-controls", "nvidia"]
     },
 
     {
@@ -3162,26 +3990,37 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-14},
       id: "axios", name: "Axios", short: "Axios", kind: "media",
-      role: "Took OpenAI money to open four local newsrooms",
-      stance: -14, trend: "steady", trendNote: "A disclosed OpenAI grant, not a Huang story and not Anthropic money.",
+      role: "News outlet covering frontier access and the companies that control it",
+      stance: -4, trend: "steady", trendNote: "Examines who gets early access to new models and what Anthropic actually delayed.",
       confidence: "moderate", image: null, mono: "AX",
-      summary: "On 15 January 2025 OpenAI announced a content deal with Axios and funding to open Axios Local newsrooms in Pittsburgh, Kansas City, Boulder and Huntsville. Digiday described it as the first time OpenAI funded a newsroom as part of a publisher deal. That is OpenAI money inside a news organisation. It is not a story attacking Huang, and it is not Anthropic. No public Anthropic newsroom grant turned up. A journalism funder, Richard Tofel, wrote in October 2026 that OpenAI had become the leading corporate supporter of American newsrooms and that Anthropic had not joined that spending.",
+      summary: "Axios has a disclosed financial relationship with OpenAI through local newsrooms. Its reporting this month put the access decisions of both OpenAI and Anthropic under scrutiny. It covered the objections of independent researchers as well as concerns that internal AI work may be advancing too quickly.",
       actions: [
-        { date: "2025-01-15", title: "OpenAI funds four Axios local newsrooms", detail: "OpenAI's own announcement says the partnership includes funding for Axios Local newsrooms in four cities, and that Axios content can be summarised in ChatGPT with links back. Axios's chief executive called it an investment that lets the local expansion continue.", src: [0, 1] }
+        { date: "2026-12-22", title: "Investigates the scope of Anthropic’s slowdown", detail: "Axios reported doubts among people familiar with the lab about the effect of delaying a training run while other work continued. Anthropic’s own report describes a separate two-week restriction on using a particular internal model.", src: [3, 4, 5] },
+        { date: "2026-12-21", title: "Reports on negotiations over access to unreleased models", detail: "Axios reported that OpenAI and Anthropic discussed early access with prospective partners. OpenAI described Voyager as a way to bring outsiders into work that would otherwise stay internal.", src: [6, 7] },
+        { date: "2026-12-20", title: "Covers objections to Claude’s research restrictions", detail: "Axios reported criticism from Nvidia, Musk and Delangue and identified the Huang interview clip as a recording from March.", src: [8, 9] },
+        { date: "2025-01-15", title: "OpenAI funds four Axios local newsrooms", detail: "OpenAI's own announcement says the partnership includes funding for Axios Local newsrooms in four cities, and that Axios content can be summarised in ChatGPT with links back. Axios's chief executive called it an investment that lets the local expansion continue.", src: [0, 1, 2] }
       ],
       reasons: [
-        "A closed lab is paying to expand a newsroom. Readers should be able to see that.",
-        "The grant is for local news, and it was disclosed by both sides. It is not evidence that Axios's AI copy is assigned by OpenAI."
+        "Its reporting lets readers compare the limited access offered to some outside groups with what the labs keep for themselves.",
+        "It also questioned whether Anthropic’s voluntary delay did enough to slow development.",
+        "The OpenAI funding is worth disclosing. Reporting about a proposed deal or a source’s criticism does not by itself establish the newsroom’s preferred policy."
       ],
-      caution: "The score is the funding relationship. It is not a review of Axios's Huang coverage, which is not graded here.",
+      caution: "The proposed deals were reported discussions. The labs’ public announcements describe the access they actually offered. The newsroom grant gives no evidence of editorial control.",
       sources: [
         { title: "Partnering with Axios expands OpenAI's work with the news industry", publisher: "OpenAI", date: "2025-01-15", url: "https://openai.com/index/partnering-with-axios-expands-openai-work-with-the-news-industry/" },
         { title: "A 2025 timeline of AI deals between publishers and tech companies", publisher: "Digiday", date: "2025-01-15", url: "https://digiday.com/media/a-timeline-of-the-major-deals-between-publishers-and-ai-tech-companies-in-2025/" },
-        { title: "How to think about all that funding from OpenAI", publisher: "Richard J. Tofel", date: "2026-10-14", url: "https://dicktofel.substack.com/p/how-to-think-about-all-that-funding" }
+        { title: "How to think about all that funding from OpenAI", publisher: "Richard J. Tofel", date: "2026-10-14", url: "https://dicktofel.substack.com/p/how-to-think-about-all-that-funding" },
+        { title: "What work continued during Anthropic’s slowdown", publisher: "Axios", date: "2026-12-22", url: "https://www.axios.com/2026/12/22/anthropic-ai-pause-safety-research" },
+        { title: "Report on the first internal waiting period", publisher: "Anthropic", date: "2026-12-21", url: "https://www.anthropic.com/news/piloting-a-speed-limit" },
+        { title: "We Must Pace the Frontier, Part 2", publisher: "Dario Amodei", date: "2026-11-30", url: "https://darioamodei.com/post/we-must-pace-the-frontier-part-2" },
+        { title: "Proposed early-access deals at OpenAI and Anthropic", publisher: "Axios", date: "2026-12-21", url: "https://www.axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models" },
+        { title: "Introducing OpenAI Voyager · availability", publisher: "OpenAI", date: "2026-12-21", url: "https://openai.com/index/voyager/" },
+        { title: "Nvidia, Musk and Delangue respond to Claude research controls", publisher: "Axios", date: "2026-12-20", url: "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai" },
+        { title: "Expanding our safeguards on AI research", publisher: "Sam McCandlish · Anthropic", date: "2026-12-18", url: "https://www.anthropic.com/news/expanding-safeguards-ai-research" }
       ],
-      tags: ["funding", "openai"]
+      tags: ["media", "voyager", "anthropic", "openai", "claude", "open-weights"]
     },
 
     {

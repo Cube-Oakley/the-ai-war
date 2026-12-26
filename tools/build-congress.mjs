@@ -76,15 +76,27 @@ const ctx = createContext({ window: {} });
 runInContext(await readFile(path.join(root, 'assets/js/data.js'), 'utf8'), ctx);
 const curated = ctx.window.AI_WAR.entities.filter((e) => e.kind === 'politician');
 const curatedByKey = new Map(curated.map((e) => [key(e.name), e]));
-const aliases = new Map([['bernard sanders', 'bernie sanders']]);
-
-const memberByKey = new Map(roster.members.map((m) => [key(m.name), m]));
+// Some cards use a familiar name rather than the roster's first and last name.
+// Resolve these once so both pages use the same member and campaign records.
+const aliases = new Map([
+  ['S000033', 'bernie-sanders'], ['S000148', 'chuck-schumer'],
+  ['B001292', 'don-beyer'], ['C001088', 'chris-coons'],
+  ['D000530', 'chris-deluzio'], ['G000586', 'chuy-garcia'],
+  ['M000312', 'jim-mcgovern'], ['M001226', 'rob-menendez'], ['R000579', 'pat-ryan'],
+]);
+const curatedById = new Map(curated.map(e => [e.id, e]));
 const used = new Set();
 const members = [];
 for (const m of roster.members) {
-  const c = curatedByKey.get(key(m.name)) || curatedByKey.get(aliases.get(key(m.name)));
-  if (c) used.add(key(c.name));
+  const c = curatedById.get(aliases.get(m.bioguide)) || curatedByKey.get(key(m.name));
   const ev = evidence.members[m.bioguide];
+  if (c) {
+    if (used.has(c.id)) throw new Error(`Multiple seats linked to ${c.id}. Check the Bioguide aliases.`);
+    if (ev?.status === 'scored' && (ev.score !== c.stance || ev.lastChecked !== c.updated)) {
+      throw new Error(`${c.id} and ${m.bioguide} have different scores or review dates.`);
+    }
+    used.add(c.id);
+  }
   const f = anthropicEmployees.get(m.bioguide) || { employees: 0, people: 0, contributions: 0 };
   const pac = anthropicPac.get(m.bioguide) || { pac: 0, contributions: 0 };
   const oa = openaiFunding.get(m.bioguide) || { employees: 0, people: 0, contributions: 0 };
@@ -116,7 +128,9 @@ for (const m of roster.members) {
   try { await access(path.join(root, `assets/img/congress/${m.bioguide}.jpg`)); hasPhoto = true; } catch {}
   members.push({
     ...m,
+    profileId: c?.id ?? null,
     knownAs: c && c.name !== m.name ? c.name : null,
+    previous: c?.previous,
     photo: hasPhoto ? `assets/img/congress/${m.bioguide}.jpg` : null,
     score: ev ? ev.score : c ? c.stance : null,
     status: ev ? ev.status : c ? 'scored' : 'unresearched',
@@ -125,7 +139,7 @@ for (const m of roster.members) {
     summary: ev?.summary ?? c?.summary ?? null,
     caution: ev?.caution ?? c?.caution ?? null,
     reasons: ev?.reasons ?? c?.reasons ?? [],
-    lastChecked: ev?.lastChecked ?? null,
+    lastChecked: ev?.lastChecked ?? c?.updated ?? null,
     actions: ev?.actions ?? c?.actions ?? [],
     sources: ev?.sources ?? c?.sources ?? [],
     tags: ev?.tags ?? c?.tags ?? [],
@@ -136,10 +150,10 @@ for (const m of roster.members) {
       aiPacAmount: ap.amount, aiPacContributions: ap.contributions, aiPacPacs: ap.pacs,
       aiPacOutsideAmount: ap.outsideAmount, aiPacOutside: ap.outside,
     },
-    record: { sponsored, cosponsored: cosponsored.length, votes, lean },
+    record: { sponsored, cosponsored: cosponsored.length, cosponsorships: cosponsored, votes, lean },
   });
 }
-const featured = curated.filter((e) => !used.has(key(e.name))).map((e) => ({
+const featured = curated.filter((e) => !used.has(e.id)).map((e) => ({
   id: e.id, name: e.name, role: e.role, kind: e.kind,
   score: e.stance, status: 'scored', confidence: e.confidence, trend: e.trend,
   summary: e.summary, caution: e.caution, actions: e.actions, sources: e.sources, tags: e.tags,
@@ -159,12 +173,13 @@ const counts = {
   openaiEmployeesTotal: members.reduce((n, m) => n + m.funding.openaiEmployees, 0),
   withAiPacMoney: members.filter((m) => m.funding.aiPacAmount > 0).length,
   aiPacTotal: members.reduce((n, m) => n + m.funding.aiPacAmount, 0),
-  noRecord: members.filter((m) => m.score === null).length,
+  ungraded: members.filter((m) => m.score === null).length,
   withAiBillSponsored: members.filter((m) => m.record.sponsored.length > 0).length,
   withAiBillCosponsored: members.filter((m) => m.record.cosponsored > 0).length,
   withBillLean: members.filter((m) => m.record.lean).length,
-  withBillLeanClosed: members.filter((m) => m.record.lean && m.record.lean.score < 0).length,
-  withBillLeanOpen: members.filter((m) => m.record.lean && m.record.lean.score > 0).length,
+  withBillLeanClosed: members.filter((m) => m.record.lean?.score <= -25).length,
+  withBillLeanMixed: members.filter((m) => Math.abs(m.record.lean?.score) < 25).length,
+  withBillLeanOpen: members.filter((m) => m.record.lean?.score >= 25).length,
 };
 
 const data = {
