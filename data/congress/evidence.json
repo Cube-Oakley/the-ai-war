@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "note": "Per-member evidence for the Congress deep dive. Add an entry only when there is a dated public action; absence means ungraded, not undecided.",
   "members": {
     "W000817": {
@@ -163,9 +163,17 @@
       "status": "scored",
       "confidence": "strong",
       "trend": "closed",
-      "summary": "Sanders is the furthest-left major elected voice on AI: with Rep. Greg Casar he introduced the Ban Artificial Superintelligence Act in September 2026, which would permanently ban superintelligent systems and pause advanced AI development until a new federal regulator has written safety rules. It carries a 20-year prison penalty and a corporate death penalty, and would push for international agreements to stop superintelligence anywhere. This is the pure slowdown camp.",
+      "summary": "Sanders is the furthest-left major elected voice on AI: with Rep. Greg Casar he introduced the Ban Artificial Superintelligence Act in September 2026, which would permanently ban superintelligent systems and pause advanced AI development until a new federal regulator has written safety rules. It carries a 20-year prison penalty and a corporate death penalty, and would push for international agreements to stop superintelligence anywhere. On 27 December he again said Congress should pause advanced AI and ban superintelligence. This is the pure slowdown camp.",
       "caution": "The bill is a marker in a debate, not likely to become law in 2026; the score measures his position, not enactment.",
       "actions": [
+        {
+          "date": "2026-12-27",
+          "title": "Says Congress should pause advanced AI and ban superintelligence",
+          "detail": "On ABC’s This Week, Sanders called AI a national emergency and said lawmakers should move as aggressively as they can to pause advanced AI development and ban superintelligence. He said the leading experts acknowledge they are building a technology they cannot control.",
+          "src": [
+            4
+          ]
+        },
         {
           "date": "2026-09-23",
           "title": "Introduces the Ban Artificial Superintelligence Act",
@@ -216,6 +224,12 @@
           "publisher": "explainx.ai",
           "date": "2026-09-04",
           "url": "https://www.explainx.ai/blog/bernie-sanders-ban-artificial-superintelligence-act-2026"
+        },
+        {
+          "title": "Sanders says Congress should pause advanced AI and ban superintelligence",
+          "publisher": "ABC News",
+          "date": "2026-12-27",
+          "url": "https://abcnews.com/Politics/godfather-ai-warns-world-risks-bleak-future-ai/story?id=139072111"
         }
       ],
       "tags": [
@@ -226,7 +240,7 @@
       "dimensions": {
         "access": -90
       },
-      "lastChecked": "2026-12-07"
+      "lastChecked": "2026-12-29"
     },
     "A000381": {
       "score": -80,
@@ -2144,13 +2158,23 @@
       "lastChecked": "2026-12-07"
     },
     "J000294": {
-      "score": -50,
+      "score": -64,
       "status": "scored",
-      "confidence": "moderate",
+      "confidence": "strong",
       "trend": "closed",
-      "summary": "On 23 November 2026 Jeffries called Nvidia's decision to reinstate Jensen Huang egregious. The linked statement is not quoted because it is not in the post.",
-      "caution": "The card is the post. The attached statement was not in the post text.",
+      "summary": "On 16 December 2026 Jeffries released an AI Bill of Rights that calls for a mandatory, time-bound review before frontier models are deployed. Government officials would review certain capabilities, and developers must be able to pause or shut down models that pose unacceptable risks. In November he had also called Nvidia’s decision to reinstate Jensen Huang egregious.",
+      "caution": "The Bill of Rights names no agency and no review deadline. It is a party framework. Enforceable rules would need separate legislation.",
       "actions": [
+        {
+          "date": "2026-12-16",
+          "title": "Releases an AI Bill of Rights that calls for review before frontier models ship",
+          "detail": "Jeffries published the commission framework and said it would inform legislation starting 3 January. The safety section requires a mandatory review before frontier deployment, government review of certain capabilities, and the ability to pause or shut down models.",
+          "src": [
+            1,
+            2,
+            3
+          ]
+        },
         {
           "date": "2026-11-23",
           "title": "Calls Huang's reinstatement egregious",
@@ -2166,18 +2190,39 @@
           "publisher": "X / @RepJeffries",
           "date": "2026-11-23",
           "url": "https://x.com/RepJeffries/status/2124938809129439731"
+        },
+        {
+          "title": "AI Bill of Rights: A Framework for the Future",
+          "publisher": "House Democratic Leader",
+          "date": "2026-12-16",
+          "url": "https://democraticleader.house.gov/sites/evo-subsites/democraticleader.house.gov/files/evo-media-document/ai-bill-of-rights-a-framework-for-the-future.pdf"
+        },
+        {
+          "title": "Jeffries unveils Democrats’ AI bill of rights framework",
+          "publisher": "Roll Call",
+          "date": "2026-12-16",
+          "url": "https://rollcall.com/2026/12/16/jeffries-unveils-democrats-ai-bill-of-rights-framework"
+        },
+        {
+          "title": "Jeffries lays out Democrats’ regulatory goals in an AI bill of rights",
+          "publisher": "CNBC",
+          "date": "2026-12-16",
+          "url": "https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html"
         }
       ],
       "reasons": [
-        "Opposing Huang's return is a move against the open camp's organizer."
+        "A required review before a frontier model is deployed is a gate on release.",
+        "The framework puts government officials, not only company-chosen auditors, on the most sensitive capabilities."
       ],
       "tags": [
+        "pre-release",
+        "ai-bill-of-rights",
         "huang"
       ],
       "dimensions": {
-        "access": -50
+        "access": -64
       },
-      "lastChecked": "2026-12-07"
+      "lastChecked": "2026-12-29"
     },
     "M001157": {
       "score": -52,
@@ -2709,7 +2754,7 @@
       "status": "scored",
       "confidence": "strong",
       "trend": "closed",
-      "summary": "Gottheimer wants to identify people downloading certain models from foreign entities of concern. His TRACE Act explicitly includes modified versions of those weights. He also wants mandatory reviews before the most capable models reach the public.",
+      "summary": "Gottheimer wants to identify people downloading certain models from foreign entities of concern. His TRACE Act explicitly includes modified versions of those weights. He also wants mandatory reviews before the most capable models reach the public. On 16 December he co-chaired the commission that released the House Democrats’ AI Bill of Rights.",
       "caution": "For foundation models, TRACE requires a link to a foreign entity of concern and a size threshold, a specific designation or a declared high-risk use. The proposed rule would affect only platforms based in the US or serving US users.",
       "actions": [
         {
@@ -2719,6 +2764,15 @@
           "src": [
             4,
             5
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "title": "Helps release an AI Bill of Rights that calls for review before deployment",
+          "detail": "Gottheimer is a co-chair of the House Democratic Commission on AI. The framework Jeffries released calls for a mandatory, time-bound review before frontier models are deployed, and for government officials to review certain capabilities.",
+          "src": [
+            7,
+            8
           ]
         },
         {
@@ -2797,6 +2851,18 @@
           "publisher": "GovInfo",
           "date": "2026-12-09",
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/pdf/BILLS-119hr11301ih.pdf"
+        },
+        {
+          "title": "AI Bill of Rights: A Framework for the Future",
+          "publisher": "House Democratic Leader",
+          "date": "2026-12-16",
+          "url": "https://democraticleader.house.gov/sites/evo-subsites/democraticleader.house.gov/files/evo-media-document/ai-bill-of-rights-a-framework-for-the-future.pdf"
+        },
+        {
+          "title": "House Democratic commission releases the AI Bill of Rights",
+          "publisher": "Office of Rep. Josh Gottheimer",
+          "date": "2026-12-16",
+          "url": "https://gottheimer.house.gov/media/press-releases/icymi-speaker-designate-jeffries-house-democratic-commission-on-ai-and-the-innovation-economy-release-ai-bill-of-rights"
         }
       ],
       "reasons": [
@@ -2809,12 +2875,13 @@
         "hr11301",
         "id-checks",
         "s6088",
-        "pre-deployment-review"
+        "pre-deployment-review",
+        "ai-bill-of-rights"
       ],
       "dimensions": {
         "access": -70
       },
-      "lastChecked": "2026-12-26"
+      "lastChecked": "2026-12-29"
     },
     "K000377": {
       "score": -60,
@@ -3476,13 +3543,23 @@
       "lastChecked": "2026-12-26"
     },
     "T000482": {
-      "score": -58,
+      "score": -66,
       "status": "scored",
       "confidence": "strong",
       "trend": "closed",
-      "summary": "Trahan joined Jay Obernolte on a bill to require licensed reviews of frontier developers’ risk frameworks. In December she introduced the House version of the CLAIM Act. It addresses when someone who changes open weights would take on liability for that work.",
-      "caution": "Both bills are proposals. The CLAIM Act covers certain foreseeable injuries to non-users, with limits on when a claim can be brought.",
+      "summary": "Trahan joined Jay Obernolte on a bill to require licensed reviews of frontier developers’ risk frameworks. On 16 December she released a FRONTIER Act 2.0 discussion draft that would put inspectors inside the largest labs and let Commerce suspend development, deployment or internal use of a model that presents an imminent risk. She also introduced the House version of the CLAIM Act.",
+      "caution": "FRONTIER 2.0 is a discussion draft, not a numbered bill. Trahan’s office says it does not add obligations for developers who merely release weights. The CLAIM Act covers certain foreseeable injuries to non-users, with limits on when a claim can be brought.",
       "actions": [
+        {
+          "date": "2026-12-16",
+          "title": "Releases a FRONTIER draft with power to suspend a model",
+          "detail": "Trahan published discussion-draft text and a section-by-section summary. Very large developers must give licensed inspectors access to weights, internal models and staff. On a written finding of imminent risk, the Commerce Secretary may suspend or restrict development, deployment or internal use.",
+          "src": [
+            5,
+            6,
+            7
+          ]
+        },
         {
           "date": "2026-12-09",
           "title": "Introduces H.R. 11312 on liability for changes to an open model",
@@ -3547,10 +3624,29 @@
           "publisher": "GovInfo",
           "date": "2026-12-09",
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11312ih/pdf/BILLS-119hr11312ih.pdf"
+        },
+        {
+          "title": "Trahan releases the FRONTIER 2.0 discussion draft",
+          "publisher": "Office of Rep. Lori Trahan",
+          "date": "2026-12-16",
+          "url": "https://trahan.house.gov/news/documentsingle.aspx?DocumentID=3886"
+        },
+        {
+          "title": "FRONTIER Act 2.0 · section-by-section summary",
+          "publisher": "Office of Rep. Lori Trahan",
+          "date": "2026-12-16",
+          "url": "https://trahan.house.gov/uploadedfiles/frontier_act_2.0_section-by-section_12.16.2026.pdf"
+        },
+        {
+          "title": "Trahan unveils a new draft of the AI safety bill",
+          "publisher": "Politico",
+          "date": "2026-12-16",
+          "url": "https://www.politico.com/live-updates/2026/12/16/congress/trahan-unveils-new-draft-of-ai-safety-bill-01214864"
         }
       ],
       "reasons": [
-        "She is an original cosponsor of a bill requiring a licensed review before a frontier model is deployed.",
+        "The December draft lets Commerce stop development, deployment or internal use of a frontier model that presents an imminent risk.",
+        "Inspectors would see model weights and internal systems, which is a check on what a lab can keep private.",
         "The CLAIM Act would increase developers’ exposure to lawsuits while limiting the original publisher’s responsibility for substantial changes made by others."
       ],
       "tags": [
@@ -3559,12 +3655,13 @@
         "hr11312",
         "claim-act",
         "open-weights",
-        "liability"
+        "liability",
+        "shutdown"
       ],
       "dimensions": {
-        "access": -58
+        "access": -66
       },
-      "lastChecked": "2026-12-26"
+      "lastChecked": "2026-12-29"
     },
     "H000273": {
       "score": -56,

@@ -27,7 +27,7 @@ Each circle is an entry. Click it for:
 
 The chart is weighted towards **current behaviour** (roughly the last 12 months), not old reputation. A 2025 open-weight side release does not cancel a 2026 gated frontier.
 
-Open [What changed](index.html#latest) for the 18–26 December 2026 roundup. Each headline has a dated source and links to the people or organisations involved. Opening a profile gives you a shareable URL such as `index.html#tom-cotton`. The [politician chart](index.html?view=politicians) includes every scored official. Search and filters on the homepage also include officials omitted from its initial view.
+Open [What changed](index.html#latest) for the 16–29 December 2026 roundup. Each headline has a dated source and links to the people or organisations involved. Opening a profile gives you a shareable URL such as `index.html#tom-cotton`. The [politician chart](index.html?view=politicians) includes every scored official. Search and filters on the homepage also include officials omitted from its initial view.
 
 ## Contents
 
@@ -76,7 +76,7 @@ tools/validate-data.mjs     checks ids, scores, review dates, source references 
   stance: -65,                // -100 … +100
   trend: "closed",            // open | closed | steady
   confidence: "strong",       // strong | moderate | thin
-  updated: "2026-12-26",      // the day this score and writeup were last judged
+  updated: "2026-12-29",      // the day this score and writeup were last judged
   image: "assets/img/openai.jpg",  // or null → monogram
   summary: "…",
   actions: [
@@ -103,7 +103,7 @@ For sitting members of Congress, keep the profile and the Bioguide record in `da
 
 ## The Congress deep dive
 
-As of 26 December 2026, [the explorer](politicians.html) covers 538 sitting members of the 119th Congress, including six non-voting delegates. The 71 reviewed members have personal scores. The other 467 are marked **ungraded**. A member can have a bill record without a personal score.
+As of 29 December 2026, [the explorer](politicians.html) covers 538 sitting members of the 119th Congress, including six non-voting delegates. The 71 reviewed members have personal scores. The other 467 are marked **ungraded**. A member can have a bill record without a personal score.
 
 The explorer tracks 352 measures, four House floor votes and the Energy and Commerce markup of H.R. 10152. Search by title or number, or link straight to [a bill’s member records](politicians.html?bill=HR11301#members). The 145 reviewed measures support a separate bill average for 171 members. Only measures with a nonzero score count. Sponsorship carries weight 1, active cosponsorship 0.45 and a recorded yea or nay 0.6. A member needs a total weight of at least 1 to show an average.
 
@@ -134,4 +134,4 @@ Portraits and logos are local copies of Wikimedia Commons / Wikipedia thumbnails
 
 ## Caveats
 
-Scores are editorial judgments from the cited record, not measurements. Reasonable people will disagree by 10–20 points. “Open weights” is not the same as “open source”. A few sources are paywalled or may change; each carries the date it was checked. The newest card is dated **17 December 2026**. Cards that were not reopened still carry the day they were last judged.
+Scores are editorial judgments from the cited record, not measurements. Reasonable people will disagree by 10–20 points. “Open weights” is not the same as “open source”. A few sources are paywalled or may change; each carries the date it was checked. The newest card is dated **29 December 2026**. Cards that were not reopened still carry the day they were last judged.
