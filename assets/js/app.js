@@ -10,7 +10,7 @@
 
   const politicianView = new URLSearchParams(location.search).get('view') === 'politicians';
   const entries = DATA.entities.filter(e => !politicianView || e.kind === 'politician');
-  const byId = new Map(entries.map(e => [e.id, e]));
+  const { esc, fmtDate, norm, signed, campColor, initials, headlines } = window.AI_WAR_UI;
   const memberCount = window.CONGRESS?.members.length;
 
   const LANES = [
@@ -25,14 +25,8 @@
     company: 'Company', person: 'Person', politician: 'Politician', org: 'Organization', media: 'Media',
   };
 
-  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-  const esc = (value) => String(value ?? '')
-    .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 
   const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 });
   const fmtMoney = n => n ? dollars.format(n) : '—';
@@ -60,15 +54,6 @@
       </div>`;
   };
 
-  const fmtDate = (iso) => {
-    const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(iso || '');
-    if (!m) return esc(iso);
-    const [, y, mo, d] = m;
-    if (!mo) return y;
-    const month = MONTHS[Number(mo) - 1] || mo;
-    return d ? `${month} ${Number(d)}, ${y}` : `${month} ${y}`;
-  };
-
   const campOf = (s) => s <= -25 ? 'closed' : s >= 25 ? 'open' : 'mixed';
 
   const stanceLabel = (s) => {
@@ -79,37 +64,26 @@
     return 'Deep open';
   };
 
-  const campColor = (s) => {
-    let hue;
-    if (s <= 0) {
-      const t = (s + 100) / 100;          // 0 → 352, 1 → 40
-      hue = -8 + 48 * t;                 // red to amber across the 360° boundary
-    } else {
-      const t = s / 100;                  // 0 → 40, 1 → 152
-      hue = 40 + (152 - 40) * t;
-    }
-    return `hsl(${hue.toFixed(1)} 82% 62%)`;
-  };
-
   const trendGlyph = (t) => t === 'open' ? '↗' : t === 'closed' ? '↘' : '→';
-  const signed = n => n > 0 ? '+' + n : String(n);
-
   const uniqueSources = new Set();
   entries.forEach(e => e.sources.forEach(s => uniqueSources.add(s.url)));
 
-  const initials = (entity) => entity.mono || entity.name.split(/\s+/).slice(0, 2).map(w => w[0]).join('');
-
   function renderNews() {
-    const news = $('#latest');
-    const items = (DATA.highlights || []).map(({ date, title, ids }) => {
-      const lead = DATA.entities.find(e => e.id === ids[0]);
-      const action = lead?.actions.find(a => a.date === date);
-      return {
-        date, title, profiles: ids.map(id => byId.get(id)).filter(Boolean),
-        source: action && lead.sources[action.src[0]],
-      };
-    }).filter(item => item.profiles.length).sort((a, b) => b.date.localeCompare(a.date));
-    if (!items.length) return;
+    const stories = headlines(DATA, politicianView ? 'politician' : null);
+    // Stop after the twelfth story, including any others on that day.
+    if (!stories.length) return;
+    const cutoff = stories[Math.min(12, stories.length) - 1].date;
+    const items = stories.filter(item => item.date >= cutoff);
+    if (politicianView) {
+      $('#archive-link').href = 'changes.html?kind=politician';
+      $('#scores-link').href = 'changes.html?view=scores&kind=politician';
+    }
+    if (stories.length > items.length) {
+      const more = $('#older-link');
+      more.href = $('#archive-link').href;
+      more.textContent = `Browse all ${stories.length} headlines since ${fmtDate(stories.at(-1).date.slice(0, 7))} →`;
+      more.hidden = false;
+    }
     const start = items.at(-1).date;
     const end = items[0].date;
     const range = start === end ? fmtDate(end)
@@ -130,11 +104,11 @@
           </div>
         </div>
       </li>`).join('');
-    news.addEventListener('click', event => {
+    $('#news-list').addEventListener('click', event => {
       const button = event.target.closest('button[data-id]');
       if (button) openPanel(button.dataset.id);
     });
-    news.hidden = false;
+    $('#news-box').hidden = false;
   }
 
   /* ---------- render chart ---------- */
@@ -278,10 +252,6 @@
   const emptyState = $('#empty-state');
   const hitsEl = $('#search-hits');
   let shownEntities = [];
-
-  const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/\b(h\.?r|s)\.?\s*(\d+)\b/g, (_, prefix, number) => prefix.replace('.', '') + number);
 
   function queryHits(entity, q) {
     if (!q) return { name: true, text: true };
@@ -463,9 +433,9 @@
       const links = (a.src || []).map((idx) => {
         const src = entity.sources[idx];
         if (!src) return '';
-        return `<a class="src-link" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">
+        return `<a class="src-link" href="${esc(src.url)}" title="${esc(src.title)}" aria-label="${esc(src.publisher)} · ${esc(src.title)}" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14 21 3M21 3h-7M21 3v7M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
-          ${esc(src.publisher)}</a>`;
+          ${esc(src.label || src.publisher)}</a>`;
       }).join('');
       return `<li class="action">
         <span class="action-date">${fmtDate(a.date)}</span>
@@ -503,6 +473,8 @@
         ${newest ? `<span class="p-fact">Latest action <b>${fmtDate(newest)}</b></span>` : ''}
         <span class="p-fact">Position <b>${fmtDate(entity.updated || DATA.updated)}</b></span>
         ${entity.previous ? `<span class="p-fact">Previous score <b>${signed(entity.previous.stance)}</b> on ${fmtDate(entity.previous.updated)}</span>` : ''}
+        ${DATA.scoreChanges.some(change => change.id === entity.id)
+          ? `<a class="p-fact p-history" href="changes.html?view=scores&amp;profile=${encodeURIComponent(entity.id)}">Score history →</a>` : ''}
         <span class="p-fact">Sources <b>${entity.sources.length}</b></span>
       </div>
 

@@ -62,11 +62,17 @@
       fund or vote on — weighted towards the last twelve months, not old press releases.
     </p>
 
-    <details class="news" id="latest" hidden>
-      <summary>What changed <span id="news-dates"></span></summary>
-      <p class="news-key">Select a name to see the evidence. Current scores run from −100 (closed) to +100 (open), with −24 to +24 in the middle.</p>
-      <ol id="news-list"></ol>
-    </details>
+    <div class="news" id="news-box" hidden>
+      <details id="latest">
+        <summary>What changed <span id="news-dates"></span></summary>
+        <p class="news-key">Select a name to see the evidence. Current scores run from −100 (closed) to +100 (open).
+          <a id="scores-link" href="changes.html?view=scores">See score changes →</a>
+        </p>
+        <ol id="news-list"></ol>
+        <a id="older-link" href="changes.html" hidden></a>
+      </details>
+      <a class="news-archive" id="archive-link" href="changes.html">Full history →</a>
+    </div>
 
     <div class="camp-head">
       <div class="camp camp-closed">
@@ -149,6 +155,7 @@
     </div>
     <div class="footer-actions">
       <a class="ghost-btn" href="why.html">Why it matters</a>
+      <a class="ghost-btn" href="changes.html">What changed</a>
       <a class="ghost-btn" href="contribute.html">Contribute</a>
       <button class="ghost-btn" id="method-btn-2" type="button">Methodology &amp; scoring</button>
       <button class="ghost-btn" id="credits-btn" type="button">Image credits</button>
@@ -177,8 +184,8 @@
     <h3>How this site was made</h3>
     <p>
       The original research and drafts used <strong>DeepSeek V4.1 Flash</strong>, run locally, and
-      <strong>Grok 4.7</strong>. <strong>Codex</strong> researched and drafted the 26 December 2026 update.
-      <strong>Grok 4.7</strong> researched and drafted the 29 December 2026 update.
+      <strong>Grok 4.7</strong>. <strong>Codex</strong> researched and drafted the updates on 26 and 31 December 2026.
+      <strong>Grok 4.7</strong> researched and drafted the 29 December update.
       The scores are editorial judgments under the rubric below. Each card links to the evidence so you can
       check the reasoning yourself.
     </p>
@@ -242,8 +249,9 @@
     <h3>Dates</h3>
     <p>
       The latest review date belongs to the most recently reviewed profile. Each card also shows its own review
-      date and the dates of individual actions. Where a score changed in the December update, the card shows
-      the earlier assessment. A change may reflect new evidence about a long-held view or a new position.
+      date and the dates of individual actions. The <a href="changes.html">archive</a> lists news by event date
+      and <a href="changes.html?view=scores">score changes</a> by review date. A change may reflect new evidence
+      about a long-held view or a new position.
     </p>
 
     <h3>Money</h3>
@@ -273,8 +281,13 @@
   <div class="sheet-body">
     <p>Images are stored locally and displayed in round frames. Congressional portraits come from
       <a href="https://www.congress.gov/members">Congress.gov</a> and Wikipedia. Other photos and logos come from
-      Wikimedia Commons and Wikipedia. Logos remain trademarks of their owners. Initials stand in for missing photos.</p>
+      Wikimedia Commons, Wikipedia and the publishers’ own Hugging Face profiles. Logos remain trademarks of their owners.
+      Initials stand in for missing photos.</p>
     <ul class="credits-list">
+      <li id="credit-river-ai"><a href="https://huggingface.co/riverai-org">River AI logo</a> · River AI · company profile</li>
+      <li id="credit-thinking-machines"><a href="https://huggingface.co/thinkingmachines">Thinking Machines Lab logo</a> · Thinking Machines Lab · company profile</li>
+      <li id="credit-perplexity"><a href="https://huggingface.co/perplexity-ai">Perplexity logo</a> · Perplexity · company profile</li>
+      <li id="credit-telegram"><a href="https://commons.wikimedia.org/wiki/File:Telegram_logo.svg">Telegram logo</a> · Telegram · public domain</li>
       <li id="credit-clement-delangue"><a href="https://commons.wikimedia.org/wiki/File:Cl%C3%A9ment_Delangue_on_SiliconANGLE_theCUBE.jpg">Clément Delangue</a> · <a href="https://www.youtube.com/watch?v=PlqClqlsf-U">SiliconANGLE theCUBE</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
       <li id="credit-aidan-gomez"><a href="https://commons.wikimedia.org/wiki/File:Aidan_Gomez_at_%22ALL_IN%22_2025_06.jpg">Aidan Gomez</a> · Gabriel Hutchinson · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
       <li id="credit-jeff-dean"><a href="https://commons.wikimedia.org/wiki/File:Jeff_Dean_in_2025_x.jpg">Jeff Dean</a> · Christopher P. Michel (Cmichel67) · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
@@ -288,6 +301,7 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/congress-data.js"></script>
+<script src="assets/js/shared.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@
    stance: -100 (closed / concentrated) … +100 (open / distributed)
    actions are newest-first; `src` indexes into the entity's sources.
    The optional previous field records the last review before a score change.
+   Log every move in scoreChanges. Keep earlier entries and source indices.
    Each entry's `updated` is the day that score and writeup were last judged.
    The dataset `updated` is the newest of those dates. Do not refresh a card
    you did not reopen. Action dates are when the thing happened.
@@ -12,18 +13,25 @@
    turns up in front-page search. Use featured for household names only.
    ============================================================ */
 window.AI_WAR = {
-  updated: "2026-12-29",
+  updated: "2026-12-31",
+  // Keep older headlines for changes.html. Use src to distinguish same-day actions.
   highlights: [
+    { date: "2026-12-31", title: "US lab River AI releases the weights of River-1-Base, a 2.66-trillion-parameter model", ids: ["river-ai", "igor-babuschkin"] },
+    { date: "2026-12-31", title: "SpaceX opens a limited Grok 5 beta and pledges support for machine learning research", ids: ["xai", "elon-musk"], src: 6 },
+    { date: "2026-12-31", title: "CBS explains how the chip bill would limit exports and remote access to computing power", ids: ["cbs", "donald-trump", "nvidia"] },
+    { date: "2026-12-30", title: "Ant Group releases LLaDA3.0-Air-Preview for text and images under the MIT licence", ids: ["ant-group"] },
+    { date: "2026-12-29", title: "Telegram switches its offline speech models and software to Apache 2.0", ids: ["telegram"] },
+    { date: "2026-12-29", title: "Axios examines how Anthropic tested for resold Claude accounts on users’ computers", ids: ["axios", "anthropic"] },
     { date: "2026-12-29", title: "OpenBMB publishes MiniCPM-o 5.5 weights under Apache 2.0", ids: ["openbmb"] },
     { date: "2026-12-29", title: "Musk says the Grok 4.8 beta stays with SpaceX, Tesla and trusted partners", ids: ["elon-musk", "xai"] },
     { date: "2026-12-28", title: "Sand AI posts MAGI-2 weights, with commercial use held behind a separate licence", ids: ["sand-ai"] },
-    { date: "2026-12-28", title: "Ant Group publishes LLaDA3.0-Live weights for a local speech model", ids: ["ant-group"] },
-    { date: "2026-12-28", title: "Ant Group publishes Duo 1.2 weights under a licence that excludes the United States", ids: ["ant-group"] },
+    { date: "2026-12-28", title: "Ant Group publishes LLaDA3.0-Live weights for a local speech model", ids: ["ant-group"], src: 5 },
+    { date: "2026-12-28", title: "Ant Group publishes Duo 1.2 weights under a licence that excludes the United States", ids: ["ant-group"], src: 3 },
     { date: "2026-12-28", title: "Moonshot opens the Kimi K3.2 Flash API while the weights stay unpublished", ids: ["moonshot"] },
     { date: "2026-12-27", title: "Trump says he will not sign the chip export bill and will let it become law", ids: ["donald-trump"] },
     { date: "2026-12-27", title: "Google limits Gemini’s help with breaking widely used cryptography", ids: ["google-deepmind"] },
     { date: "2026-12-27", title: "Sanders says Congress should pause advanced AI and ban superintelligence", ids: ["bernie-sanders"] },
-    { date: "2026-12-27", title: "Hinton says AI should face a check like the one drugs face before sale", ids: ["geoffrey-hinton"] },
+    { date: "2026-12-27", title: "Hinton calls for pre-release testing and a ban on open weights for newer, more powerful models", ids: ["geoffrey-hinton"] },
     { date: "2026-12-26", title: "Magnitude improves local model support for AMD computers", ids: ["magnitude"] },
     { date: "2026-12-25", title: "Ant Group shows how to run Ling-3.3-flash under an MIT licence", ids: ["ant-group"] },
     { date: "2026-12-24", title: "Tencent releases full and compressed Hy4.1 flash weights", ids: ["tencent"] },
@@ -38,7 +46,7 @@ window.AI_WAR = {
     { date: "2026-12-22", title: "Kimi K3.2 Flash reaches the apps with downloads promised later", ids: ["moonshot"] },
     { date: "2026-12-22", title: "Axios examines which work continued during Anthropic’s slowdown", ids: ["axios", "anthropic", "dario-amodei"] },
     { date: "2026-12-22", title: "Scott Kupor backs open weights as a check on concentrated power", ids: ["scott-kupor"] },
-    { date: "2026-12-21", title: "Claude Opus 5.6 sends some research requests to an older model", ids: ["anthropic", "sam-mccandlish", "dario-amodei"] },
+    { date: "2026-12-21", title: "Claude Opus 5.6 sends some research requests to an older model", ids: ["anthropic", "sam-mccandlish", "dario-amodei"], src: 8 },
     { date: "2026-12-21", title: "OpenAI offers selected partners access to GPT-Ada through Voyager", ids: ["openai", "sam-altman"] },
     { date: "2026-12-21", title: "Reflection invites applications for Beam 2.0 Base weights", ids: ["reflection"] },
     { date: "2026-12-21", title: "House passes chip export bill targeting unauthorised copying of private models", ids: ["brian-mast", "gregory-meeks", "bill-huizenga", "tom-cotton", "jim-banks", "andy-kim"] },
@@ -46,37 +54,141 @@ window.AI_WAR = {
     { date: "2026-12-21", title: "Delangue challenges Warren’s call for scrutiny of the Nvidia deal", ids: ["clement-delangue", "elizabeth-warren", "hugging-face", "nvidia"] },
     { date: "2026-12-21", title: "Mistral offers its new Voxtral audio previews through hosted services", ids: ["mistral"] },
     { date: "2026-12-20", title: "Four senators seek antitrust review of Nvidia’s planned Hugging Face purchase", ids: ["maria-cantwell", "elizabeth-warren", "chuck-schumer", "adam-schiff", "nvidia", "hugging-face"] },
-    { date: "2026-12-20", title: "Nvidia and Musk join the debate over limits on AI research", ids: ["nvidia", "elon-musk", "jensen-huang", "clement-delangue"] },
+    { date: "2026-12-20", title: "Nvidia and Musk join the debate over limits on AI research", ids: ["nvidia", "elon-musk", "jensen-huang", "clement-delangue"], src: 5 },
     { date: "2026-12-19", title: "Researchers say they cancelled Claude after Anthropic announced limits", ids: ["chenyan-xiong", "nathan-lambert"] },
     { date: "2026-12-18", title: "Meta releases Muse Glimmer 1.5 for single-GPU computers", ids: ["meta", "mark-zuckerberg"] },
     { date: "2026-12-18", title: "Andrew Ng explains why he joined the petition against TRACE download checks", ids: ["andrew-ng", "open-intelligence-foundation", "jeff-dean", "yann-lecun", "clement-delangue"] },
+    { date: "2026-12-17", title: "Stuart Russell calls for AI developers to provide safety evidence to get a licence", ids: ["stuart-russell"] },
     { date: "2026-12-16", title: "Jeffries releases an AI Bill of Rights that calls for review before frontier models ship", ids: ["hakeem-jeffries", "josh-gottheimer"] },
     { date: "2026-12-16", title: "Trahan releases a stronger FRONTIER draft with power to suspend a model", ids: ["lori-trahan"] },
+    { date: "2026-12-16", title: "Perplexity publishes Hydra 1 Flash and the software that lets copies of the model work together", ids: ["perplexity"] },
+    { date: "2026-12-15", title: "Nvidia releases Nemotron 3.5 Decision for routing tasks between models and tools", ids: ["nvidia"] },
+    { date: "2026-12-15", title: "Ai2 limits its Olmo preview to approved researchers", ids: ["allen-ai"] },
+    { date: "2026-12-14", title: "DeepSeek releases updated V4.1 Flash weights under the MIT licence", ids: ["deepseek"] },
+    { date: "2026-12-14", title: "Banks and Kim exclude open weights from the powers in their frontier oversight bill", ids: ["jim-banks", "andy-kim"] },
+    { date: "2026-12-11", title: "Thinking Machines publishes the base model behind Inkling 2 Mini", ids: ["thinking-machines"] },
+    { date: "2026-12-11", title: "Newsom orders California to prepare an emergency AI shutoff and study limits on self-improvement", ids: ["gavin-newsom"] },
+    { date: "2026-12-10", title: "Cotton introduces a bill to help US organisations adopt American open models", ids: ["tom-cotton"] },
+    { date: "2026-12-10", title: "Huang proposes that Nvidia retain ownership of Vera Rubin systems at regional cloud providers", ids: ["jensen-huang", "nvidia", "techcrunch"] },
+    { date: "2026-12-09", title: "The TRACE Act would require identity checks for downloads of covered AI models", ids: ["josh-gottheimer", "john-moolenaar"] },
+    { date: "2026-12-09", title: "Trahan introduces H.R. 11312 on liability for modifications to open models", ids: ["lori-trahan"] },
+    { date: "2026-12-08", title: "Microsoft seeks power for the government to delay dangerous frontier releases", ids: ["microsoft"] },
+    { date: "2026-12-07", title: "Cohere releases two speech recognition models for local use", ids: ["cohere", "aidan-gomez"] },
+    { date: "2026-12-07", title: "California lawmakers introduce the ASSURE Act", ids: ["rebecca-bauer-kahan", "josh-becker", "robert-rivas", "steve-padilla"] },
+    { date: "2026-12-07", title: "CBS links Nvidia’s 2020 Mellanox agreement to later Chinese access to computing power", ids: ["cbs", "techcrunch", "new-republic", "nvidia", "jensen-huang"] },
+    { date: "2026-12-04", title: "Alibaba publishes Qwen4-35B-A3B under Apache 2.0", ids: ["alibaba"] },
+    { date: "2026-12-01", title: "Amazon releases Ergo, a 1.1-trillion-parameter model developers can host themselves", ids: ["amazon"] },
+    { date: "2026-12-01", title: "Google releases CellGemma under Apache 2.0", ids: ["google-deepmind", "sundar-pichai"] },
+    { date: "2026-11-30", title: "Ai2 releases five Olmicro models with training data, code and intermediate weights", ids: ["allen-ai"] },
+    { date: "2026-11-30", title: "Amodei calls for government power to stop frontier training and releases", ids: ["dario-amodei", "anthropic"] },
+    { date: "2026-11-23", title: "Nvidia reinstates Jensen Huang after Trump intervenes", ids: ["jensen-huang", "donald-trump", "nvidia"] },
+    { date: "2026-11-20", title: "Thinking Machines releases Inkling 2 Mini for local use", ids: ["thinking-machines"] },
+    { date: "2026-11-16", title: "Alibaba launches Qwen4-Max through its hosted service", ids: ["alibaba"] },
+    { date: "2026-11-12", title: "Thinking Machines publishes Inkling 2 Small weights a week after launching on Tinker", ids: ["thinking-machines"] },
+    { date: "2026-10-29", title: "Mistral releases the weights of Large 4 after three weeks of hosted access", ids: ["mistral"] },
+    { date: "2026-10-24", title: "Moonshot announces Kimi K3.1 Pro with a later date for downloads", ids: ["moonshot"] },
+    { date: "2026-10-16", title: "Reflection publishes Beam 1.0 under Apache 2.0", ids: ["reflection"] },
+    { date: "2026-10-15", title: "Meta releases Muse Spark Open and Apple demonstrates how to run it on Macs", ids: ["meta", "mark-zuckerberg", "apple"] },
+    { date: "2026-10-06", title: "Mistral opens a Large 4 API preview and promises weights by the end of October", ids: ["mistral"] },
+    { date: "2026-09-24", title: "Casar introduces a House bill to ban artificial superintelligence", ids: ["greg-casar", "bernie-sanders"] },
+    { date: "2026-09-23", title: "Bengio urges the UN Security Council to back licensing for frontier AI", ids: ["yoshua-bengio"] },
+    { date: "2026-09-18", title: "Hinton and Russell call for independent evaluators inside AI labs", ids: ["geoffrey-hinton", "stuart-russell"] },
+    { date: "2026-09-03", title: "Nvidia agrees to buy Hugging Face and promises to preserve hardware choice", ids: ["jensen-huang", "nvidia", "hugging-face", "clement-delangue"] },
+    { date: "2026-08-11", title: "Babuschkin explains how River plans to publish weights and sell training services", ids: ["river-ai", "igor-babuschkin", "nvidia", "ycombinator"] },
+    { date: "2026-08-04", title: "The US voluntary frontier review framework leaves open models outside its scope", ids: ["donald-trump"] },
+    { date: "2026-07-27", title: "Moonshot publishes Kimi K3 weights", ids: ["moonshot"] },
+    { date: "2026-07-27", title: "Anthropic opposes a blanket ban on open weights and backs mandatory testing", ids: ["anthropic", "dario-amodei"] },
+    { date: "2026-07-24", title: "Nvidia and Microsoft launch an industry letter defending open weights", ids: ["nvidia-open-letter", "nvidia", "jensen-huang", "microsoft", "mozilla"] },
+    { date: "2026-06-30", title: "Commerce lifts the restriction on access to Claude Fable 5", ids: ["donald-trump", "howard-lutnick", "anthropic"] },
+    { date: "2026-06-12", title: "US export restrictions prompt Anthropic to take Fable 5 and Mythos 5 offline", ids: ["donald-trump", "howard-lutnick", "anthropic"] },
+    { date: "2026-06-10", title: "Igor Babuschkin introduces River AI and its model training service", ids: ["igor-babuschkin", "river-ai"] },
+    { date: "2026-05-20", title: "Cohere releases Command A+ weights under Apache 2.0", ids: ["cohere"] },
+    { date: "2026-04-24", title: "DeepSeek launches V4-Pro and V4-Flash", ids: ["deepseek"] },
+    { date: "2025-11-20", title: "Ai2 publishes Olmo 3 with training data, code and intermediate weights", ids: ["allen-ai"] },
+    { date: "2025-09-29", title: "Newsom signs California’s frontier AI transparency law", ids: ["gavin-newsom", "scott-wiener"] },
+    { date: "2025-08-23", title: "Musk announces Grok 2.5 weights and estimates six months until Grok 3", ids: ["elon-musk", "xai"] },
+    { date: "2025-08-05", title: "OpenAI releases both gpt-oss models for download", ids: ["openai", "sam-altman"] },
+    { date: "2025-03-12", title: "Google launches Gemma 3 with downloadable weights", ids: ["google-deepmind"] },
+    { date: "2025-01-15", title: "OpenAI announces funding for four Axios local newsrooms", ids: ["axios", "openai"] },
+    { date: "2024-07-23", title: "Zuckerberg makes the case for open AI in a public letter", ids: ["mark-zuckerberg", "meta"] },
+    { date: "2024-03-17", title: "xAI releases Grok-1 weights under Apache 2.0", ids: ["xai", "elon-musk"] },
+    { date: "2023-12-06", title: "Apple publishes MLX for researchers running models on Macs", ids: ["apple"] },
+    { date: "2023-05-01", title: "Hinton leaves Google to speak publicly about AI risk", ids: ["geoffrey-hinton"] },
+    { date: "2023-03-22", title: "The Future of Life Institute calls for a six-month pause on training systems more powerful than GPT-4", ids: ["fli", "elon-musk", "yoshua-bengio"] },
   ],
+
+  // Dated score changes, kept when later reviews replace a card’s previous field.
+  // The December 17–29 entries are reconstructed from the published revisions.
+  scoreChanges: [
+    { date: "2026-12-31", id: "geoffrey-hinton", from: -62, to: -86, src: 4, note: "ABC’s full transcript added a crucial detail. Hinton also called for a ban on open weights for newer, more powerful models." },
+    { date: "2026-12-31", id: "stuart-russell", from: -50, to: -76, src: 3, note: "The earlier score covered independent inspections. Russell also wants to block releases that fail mandatory safety tests." },
+    { date: "2026-12-31", id: "ant-group", from: 82, to: 85, src: 8, note: "The MIT licence on LLaDA3.0-Air-Preview gives developers a second large model they can run and modify independently." },
+    { date: "2026-12-31", id: "xai", from: 22, to: 16, src: 6, note: "SpaceX gets credit for backing AI research with Grok 5. Its terms restrict competing uses, beta access is selective and the public weights still stop at Grok 2." },
+    { date: "2026-12-31", id: "elon-musk", from: 26, to: 22, src: 12, note: "Musk explicitly backed using Grok 5 to develop other AI systems. His estimate for publishing Grok 3 weights has passed, and Grok 5 remains in limited beta." },
+    { date: "2026-12-31", id: "nvidia", from: 92, to: 89, src: 16, note: "Nvidia plans to retain ownership of Vera Rubin systems at regional cloud providers. Its own weights and the two Mistral previews remain downloadable." },
+    { date: "2026-12-31", id: "jensen-huang", from: 94, to: 90, src: 9, note: "Huang proposed inspections and end-user disclosure for regional cloud providers. He continues to defend access to downloadable models." },
+    { date: "2026-12-31", id: "cbs", from: -52, to: -22, src: 0, note: "The earlier review confused the date of the agreement with the dates of chip purchases. CBS acknowledged that the original sale dates were unknown." },
+    { date: "2026-12-31", id: "techcrunch", from: -36, to: -12, src: 3, note: "The earlier review relied on one headline. Wider coverage includes the case against broad restrictions on public weights and Huang’s explanation of his hardware plan." },
+    { date: "2026-12-29", id: "google-deepmind", from: 54, to: 50, src: 6, note: "Google put new limits on some Gemini research requests while keeping Gemma downloadable." },
+    { date: "2026-12-29", id: "xai", from: 26, to: 22, src: 5, note: "Musk described the Grok 4.8 test as limited to SpaceX, Tesla and trusted partners." },
+    { date: "2026-12-29", id: "elon-musk", from: 30, to: 26, src: 6, note: "His latest Grok update described a private test, with no timetable for a wider release." },
+    { date: "2026-12-29", id: "geoffrey-hinton", from: -54, to: -62, src: 3, note: "The first review of the ABC interview covered his call for FDA-style testing before release." },
+    { date: "2026-12-29", id: "hakeem-jeffries", from: -50, to: -64, src: 1, note: "The AI Bill of Rights he released calls for mandatory review before deploying frontier models." },
+    { date: "2026-12-29", id: "lori-trahan", from: -58, to: -66, src: 6, note: "Her revised FRONTIER proposal gives Commerce power to suspend work on a model, including internal use." },
+    { date: "2026-12-26", id: "alibaba", from: 86, to: 80, src: 3, note: "Alibaba offered Qwen4-Max as a hosted model and published the smaller Qwen4 weights." },
+    { date: "2026-12-26", id: "allen-ai", from: 94, to: 90, src: 2, note: "Ai2 limited its next Olmo preview to approved researchers and restricted publication of results." },
+    { date: "2026-12-26", id: "openai", from: -58, to: -65, src: 7, note: "Voyager gives selected partners access to GPT-Ada on projects OpenAI approves." },
+    { date: "2026-12-26", id: "anthropic", from: -84, to: -90, src: 8, note: "Claude Opus 5.6 directs some pretraining research requests to an older model." },
+    { date: "2026-12-26", id: "sam-altman", from: -55, to: -66, src: 3, note: "He proposed a federal agency to inspect labs and set limits on advanced AI." },
+    { date: "2026-12-26", id: "dario-amodei", from: -86, to: -90, src: 4, note: "He called for government power to stop risky frontier training and releases." },
+    { date: "2026-12-26", id: "donald-trump", from: 46, to: 34, src: 7, note: "He said he would sign the bill restricting chip exports and unauthorised copying of private models." },
+    { date: "2026-12-26", id: "elizabeth-warren", from: -74, to: -76, src: 10, note: "She called for blocking development and release when safety standards are unmet." },
+    { date: "2026-12-26", id: "jim-banks", from: -60, to: 6, src: 5, note: "Section 10 of his frontier oversight bill expressly excludes open weights from its new powers." },
+    { date: "2026-12-26", id: "tom-cotton", from: -64, to: 14, src: 5, note: "His Open-Source AI Leadership Act would help US developers distribute downloadable models." },
+    { date: "2026-12-26", id: "pete-ricketts", from: -50, to: -46, src: 2, note: "The review distinguished controls on chipmaking equipment from a direct ban on model downloads." },
+    { date: "2026-12-26", id: "john-kennedy", from: -58, to: -42, src: 4, note: "His emergency control proposal puts the shutdown decision in the hands of a human operator." },
+    { date: "2026-12-26", id: "andy-kim", from: -60, to: -18, src: 5, note: "His bill with Banks protects open weights from its new powers while he backs chip controls." },
+    { date: "2026-12-26", id: "john-moolenaar", from: -68, to: -70, src: 8, note: "He defended tighter export restrictions in the House after backing TRACE download checks." },
+    { date: "2026-12-26", id: "david-mccormick", from: -34, to: -38, src: 2, note: "He cosponsored the Senate package restricting foreign access to advanced chips." },
+    { date: "2026-12-26", id: "adam-schiff", from: -56, to: -68, src: 4, note: "His MONITOR proposal would require approval before sharing certain frontier weights." },
+    { date: "2026-12-26", id: "chuck-schumer", from: -58, to: -18, src: 2, note: "He questioned whether Nvidia’s purchase of Hugging Face could limit choices for independent developers." },
+    { date: "2026-12-26", id: "mark-kelly", from: -56, to: -60, src: 3, note: "His proposal gives federal examiners power to pause specific work at frontier labs." },
+    { date: "2026-12-26", id: "michael-bennet", from: -60, to: -68, src: 3, note: "He asked OpenAI to support a regulator with the power to delay releases." },
+    { date: "2026-12-26", id: "bill-huizenga", from: 12, to: -10, src: 5, note: "He helped move restrictions on chip exports and copying private models through the House." },
+    { date: "2026-12-26", id: "axios", from: -14, to: -4, src: 6, note: "The newsroom examined who could get early access to models before their public release." },
+    { date: "2026-12-17", id: "josh-gottheimer", from: -58, to: -70, src: 6, note: "His TRACE Act would make covered platforms collect identifying details before a download." },
+    { date: "2026-12-17", id: "john-moolenaar", from: -60, to: -68, src: 9, note: "He cosponsored the TRACE Act’s identity checks on downloads of covered models." },
+    { date: "2026-12-17", id: "gavin-newsom", from: -42, to: -62, src: 2, note: "His order told California agencies to prepare for an emergency shutoff and study limits on AI self-improvement." },
+  ],
+
   entities: [
 
     /* ---------------- COMPANIES ---------------- */
 
     {
-      updated: "2026-12-26",
+      updated: "2026-12-31", previous: {"updated":"2026-12-26","stance":92},
       id: "nvidia", name: "Nvidia", short: "Nvidia", kind: "company",
       role: "Chipmaker and developer of open models",
-      stance: 92, trend: "open", trendNote: "Helped train Mistral 5 and publicly defended open research.",
+      stance: 89, trend: "open", trendNote: "Released three models with partners or on its own while tightening control of some cloud hardware.",
       confidence: "strong", image: "assets/img/nvidia.jpg", mono: "NV",
-      summary: "Nvidia helps developers get hold of models they can run on their own hardware. It co-trained the latest Mistral releases and organised the industry letter for open weights. Buying Hugging Face would also give the chipmaker a say in how millions of developers discover those models.",
+      summary: "Nvidia released Nemotron 3.5 Decision and helped train two downloadable Mistral models in December. It also backed River AI. On the hardware side, Nvidia plans to keep ownership of the Vera Rubin systems it supplies to regional cloud providers and require them to identify their users.",
       actions: [
         { date: "2026-12-20", title: "Defends open research as Claude restrictions draw criticism", detail: "Nvidia’s AI account questioned limits on AI research and shared an excerpt of Jensen Huang’s March interview about open models. The post did not name Anthropic.", src: [5, 6, 7] },
         { date: "2026-12-20", title: "Senators question its proposed purchase of Hugging Face", detail: "Four senators asked the Justice Department to look at how control of model discovery and deployment could favour Nvidia’s chips. Huang’s announcement explicitly promised hardware choice.", src: [8, 9] },
         { date: "2026-12-17", title: "Co-trains the models behind both Mistral 5 previews", detail: "Mistral credits Nvidia as a partner in training both base models. Developers can download the resulting Nano and Flash previews under Mistral’s licence.", src: [10, 11] },
+        { date: "2026-12-15", title: "Releases Nemotron 3.5 Decision 8B", detail: "Developers can download a model that chooses between tools, routes requests and classifies text. Nvidia provided local serving instructions and put the weights under the OpenMDW 1.1 licence.", src: [12, 13] },
+        { date: "2026-12-10", title: "Plans to retain ownership of some cloud systems", detail: "Jensen Huang told Congress that regional cloud providers would get Vera Rubin systems under terms that let Nvidia inspect them and require providers to disclose end users. The stated purpose is to prevent resale or diversion.", src: [16, 17] },
         { date: "2026-12-01", title: "Announces Nemotron 4 with the first release due in 2027", detail: "Nvidia said Super would be the first of the new family, followed by Ultra and Lightning. It also announced work on models for fields including finance, medicine and driving.", src: [0, 1] },
+        { date: "2026-11-30", title: "Announces a location check for specialist cloud providers outside the US", detail: "Nvidia said it would require non-US providers that specialise in GPU rentals to use Fleet Intelligence. The tool lets customers verify hardware identity and location for export audits.", src: [18] },
         { date: "2026-09-03", title: "Agrees to buy Hugging Face for $12.93B", detail: "If the companies complete the deal, the chipmaker will own a major distribution channel for other labs’ weights. Huang says developers will still be able to use competing hardware.", src: [2] },
+        { date: "2026-08-11", title: "Backs River AI alongside AMD Ventures", detail: "River named Nvidia as a strategic investor in its seed and Series A announcement. The lab later released River-1-Base for public download.", src: [14, 15] },
         { date: "2026-07-24", title: "Launches the 'Open Weights and American AI Leadership' letter", detail: "Jensen Huang's first-ever X post is a coalition letter telling Washington not to restrict open-weight models before risks are demonstrated. It grows from 25 to 133 signatories in three days.", src: [3] },
         { date: "2026-07-17", title: "Huang defends Chinese open models", detail: "Says American firms should 'absolutely' be free to run Chinese models: 'These Chinese models are excellent. Open-source models that are excellent should be used.'", src: [4] }
       ],
       reasons: [
-        "Its joint work with Mistral produced two new downloads in December.",
+        "Its own December release and joint work with Mistral produced three model downloads.",
         "Nvidia organised the open-weights letter and backed researchers who want to use AI to build other models.",
-        "Its hardware business benefits when more companies can host models themselves."
+        "The cloud plan would give Nvidia more say over the hardware some developers need to run large models. It would leave public weight downloads available."
       ],
       caution: "Huang says developers will still be able to choose other hardware on Hugging Face. Four senators worry about what control of the hub would let Nvidia do. Their letter asks for an investigation and makes no finding of wrongdoing.",
       sources: [
@@ -91,9 +203,16 @@ window.AI_WAR = {
         { title: "Signed letter to the Justice Department on Nvidia and Hugging Face", publisher: "US Senate", date: "2026-12-20", url: "https://www.commerce.senate.gov/wp-content/uploads/2026/12/2026.12.20-Letter-to-DOJ-re-NVIDIAs-Acquisition-of-Hugging-Face.pdf" },
         { title: "Hugging Face acquisition agreement and hardware choice", publisher: "Jensen Huang · Nvidia", date: "2026-09-03", url: "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/" },
         { title: "Mistral 5 Nano and Flash preview releases", publisher: "Mistral AI", date: "2026-12-17", url: "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/" },
-        { title: "Mistral 5 Ecosystem Open-Weight License · clauses 2 and 3", publisher: "Mistral on Hugging Face", date: "2026-12-17", url: "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" }
+        { title: "Mistral 5 Ecosystem Open-Weight License · clauses 2 and 3", publisher: "Mistral on Hugging Face", date: "2026-12-17", url: "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" },
+        { title: "Nemotron 3.5 Decision 8B · distribution and licence", publisher: "Nvidia on Hugging Face", date: "2026-12-15", url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16" },
+        { title: "Model routing and classification with Nemotron 3.5 Decision", publisher: "Nvidia Developer Forums", date: "2026-12-15", url: "https://forums.developer.nvidia.com/t/build-faster-model-routing-and-classification-with-nvidia-nemotron-3-5-decision-8b/392449" },
+        { title: "River AI · seed and Series A participants", publisher: "River AI", date: "2026-08-11", url: "https://river.ai/series-seed-series-a-funding" },
+        { title: "River-1-Base · downloadable weights", publisher: "River AI on Hugging Face", date: "2026-12-31", url: "https://huggingface.co/riverai-org/River-1-Base" },
+        { title: "Statement to the House Intelligence Committee · regional cloud terms, page 2", publisher: "Jensen Huang", date: "2026-12-10", url: "https://www.courthousenews.com/wp-content/uploads/2026/12/jensen-huang-house-intel-cmte-opening-statement.pdf" },
+        { title: "Huang outlines his plan to prevent chip diversion", publisher: "TechCrunch", date: "2026-12-10", url: "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/" },
+        { title: "Export controls and Fleet Intelligence for non-US cloud providers", publisher: "Nvidia", date: "2026-11-30", url: "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs" }
       ],
-      tags: ["open-weights", "nemotron", "policy", "hardware"]
+      tags: ["open-weights", "nemotron", "policy", "hardware", "vera-rubin", "cloud"]
     },
 
     {
@@ -189,16 +308,17 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-26",
+      updated: "2026-12-31",
       id: "mistral", name: "Mistral AI", short: "Mistral", kind: "company",
       role: "European lab behind Mistral and Voxtral",
       stance: 80, trend: "open", trendNote: "Downloadable Mistral 5 previews come with new commercial limits.",
       confidence: "strong", image: "assets/img/mistral.png", mono: "M",
-      summary: "Mistral gives developers a choice of running its newest text and image models themselves or using its API. The Mistral 5 Nano and Flash previews continue the large-model releases it made in October. The licence reserves significant commercial uses, and the December audio preview came through Mistral’s own services.",
+      summary: "Mistral gave developers access to Large 4 through its API on 6 October and published the weights on 29 October. The December Mistral 5 Nano and Flash previews came with downloads and limits on commercial use. The company offered its latest audio previews through its own services.",
       actions: [
         { date: "2026-12-21", title: "Offers four Voxtral 3.1 audio previews through its services", detail: "Mistral directed users to its API and AI Studio to try transcription and speech synthesis. The release notes offer no weight download for these previews.", src: [2] },
         { date: "2026-12-17", title: "Publishes the Mistral 5 Nano and Flash previews", detail: "Nvidia and Mistral trained the base models together. Mistral finished training them and posted both sets of weights, 95B and 422B parameters, under its own licence.", src: [3, 4] },
-        { date: "2026-10-06", title: "Releases Mistral Large 4 as open weights", detail: "A 1.05-trillion-parameter model released with downloadable weights, keeping Mistral's flagship line open.", src: [0] },
+        { date: "2026-10-29", title: "Releases Mistral Large 4 weights", detail: "Mistral released an updated version of its trillion-parameter model. Developers could now run it on their own servers under the Mistral Ecosystem Open-Weight licence.", src: [5, 6] },
+        { date: "2026-10-06", title: "Offers Large 4 through an API preview", detail: "Mistral invited developers to try the hosted model while outside teams tested it. It promised downloads by the end of the month.", src: [0] },
         { date: "2026-07-24", title: "Founding signatory of the open-weights letter", detail: "Signs at launch alongside Nvidia, Meta, Microsoft, Mozilla, Hugging Face and Y Combinator.", src: [1] }
       ],
       reasons: [
@@ -208,11 +328,13 @@ window.AI_WAR = {
       ],
       caution: "For Mistral 5, either offering models as a service or exceeding $1 billion in group revenue over any 12 months triggers a separate licence. The terms exempt limited internal testing and use through official products.",
       sources: [
-        { title: "Mistral Large 4 — specs and release", publisher: "AI Release Tracker", date: "2026-10-06", url: "https://aireleasetracker.com/model/mistral/mistral-large-4" },
+        { title: "Introducing Mistral Large 4 · API preview", publisher: "Mistral AI", date: "2026-10-06", url: "https://mistral.ai/news/mistral-large-4/" },
         { title: "Open-weights letter coverage", publisher: "The Register", date: "2026-07-24", url: "https://www.theregister.com/ai-and-ml/2026/07/24/tech-leaders-issue-letter-to-train-uncle-sam-about-value-of-open-weight-ai/5278533" },
         { title: "Voxtral 3.1 preview and access options", publisher: "Mistral AI", date: "2026-12-21", url: "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family" },
         { title: "Mistral 5 Nano and Flash preview releases", publisher: "Mistral AI", date: "2026-12-17", url: "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/" },
-        { title: "Mistral 5 Ecosystem Open-Weight License · clauses 2 and 3", publisher: "Mistral on Hugging Face", date: "2026-12-17", url: "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" }
+        { title: "Mistral 5 Ecosystem Open-Weight License · clauses 2 and 3", publisher: "Mistral on Hugging Face", date: "2026-12-17", url: "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" },
+        { title: "Mistral Large 4 · weight release", publisher: "Mistral AI", date: "2026-10-29", url: "https://mistral.ai/news/mistral-large-4-oss/" },
+        { title: "Mistral Large 4 · model card and downloads", publisher: "Mistral on Hugging Face", date: "2026-10-29", url: "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B" }
       ],
       tags: ["open-weights", "europe", "nemotron", "voxtral", "mistral-5"]
     },
@@ -340,24 +462,24 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-29",
+      updated: "2026-12-31", previous: {"updated":"2026-12-29","stance":82},
       id: "ant-group", name: "Ant Group / inclusionAI", short: "Ant · Ling", kind: "company",
-      role: "The team behind the Ling family of models",
-      stance: 82, trend: "open", trendNote: "Publishes a 560B model with an MIT licence. A later video model carries a territorial limit.",
+      role: "The team behind Ling, LLaDA and Duo",
+      stance: 85, trend: "open", trendNote: "Another MIT-licensed release adds text and image processing to the models people can run themselves.",
       confidence: "strong", image: null, mono: "Ant",
-      summary: "Ant Group’s inclusionAI team gives developers the files to run Ling-3.3-flash on their own servers. Its paid service is one way to use the model. Teams that have the hardware can also take the weights, adapt them and operate independently. On 28 December it also posted LLaDA3.0-Live, a downloadable speech model, and Duo 1.2. Duo’s licence does not cover the United States.",
+      summary: "Ant Group’s inclusionAI team now offers two large models under the MIT licence, Ling-3.3-flash and LLaDA3.0-Air-Preview. Developers can download them, modify them and run them independently. The same team’s Duo video model has a different licence that excludes several markets, including the US.",
       actions: [
+        { date: "2026-12-30", title: "Posts LLaDA3.0-Air-Preview weights under MIT terms", detail: "The model reads images and text. Ant published the weight files and a guide to running the 233 GiB download on four GPUs. The model card explicitly applies the MIT licence to the weights.", src: [8, 9, 10, 11] },
         { date: "2026-12-28", title: "Publishes LLaDA3.0-Live weights for local speech use", detail: "inclusionAI posted the LLaDA3.0-Live checkpoint, with separate Thinker and Talker weights. The model is a full-duplex speech system for Chinese and English. Hugging Face lists the repository under Apache 2.0. The model card says the inference code uses that licence and points to the Apache file shipped with the Thinker.", src: [5, 6, 7] },
         { date: "2026-12-28", title: "Publishes Duo 1.2 weights under a licence that excludes the US", detail: "inclusionAI posted the Duo 1.2 causal-base weights, plus distilled and quantized packages. The model card says the weights were initialized from MiniMax H3 and carry that licence. The licence grants rights only outside the European Union, the United Kingdom, South Korea and the United States. People in those places are invited to ask MiniMax for a separate licence.", src: [3, 4] },
         { date: "2026-12-25", title: "Publishes a guide to running Ling-3.3-flash under MIT terms", detail: "The team posted the model files on 24 December and updated its serving guide the next day. The model handles text, images and video. Developers can run it outside Ant’s hosted service.", src: [0, 1, 2] }
       ],
       reasons: [
-        "The Ling repository lists an MIT licence and includes model files and serving instructions.",
-        "Ant sells hosted access while letting other operators use the same model without paying it for every request.",
-        "LLaDA3.0-Live is downloadable, so a developer can run the speech model without an Ant Group service.",
-        "Duo 1.2 is also downloadable. Its licence withholds permission from users in the United States."
+        "Air and Ling both give developers commercial reuse rights and a way to operate outside Ant’s service.",
+        "The separate LLaDA3.0-Live release also lets people run a speech model locally.",
+        "Duo’s geographical limits keep the entire catalogue from earning the same credit."
       ],
-      caution: "A 560-billion-parameter model takes substantial hardware. The Ling licence gives many people permission to run it, while the cost limits who can actually do so. Duo’s territorial limit is a separate licence and does not change the Ling terms. LLaDA3.0-Live is a speech model, not a replacement for Ling.",
+      caution: "Duo uses the MiniMax H3 licence. Its standard grant excludes the EU, UK, South Korea and US. That restriction does not carry over to Air or Ling.",
       sources: [
         { title: "Ling-3.3-flash · MIT licence and local deployment guide", publisher: "inclusionAI", date: "2026-12-25", url: "https://huggingface.co/inclusionAI/Ling-3.3-flash" },
         { title: "Ling-3.3-flash · checkpoint files", publisher: "Hugging Face", date: "2026-12-24", url: "https://huggingface.co/inclusionAI/Ling-3.3-flash/tree/main" },
@@ -366,9 +488,13 @@ window.AI_WAR = {
         { title: "MiniMax H3 Community License · excluded territories", publisher: "inclusionAI on Hugging Face", date: "2026-08-02", url: "https://huggingface.co/inclusionAI/Duo-1.2-causal-base/blob/main/LICENSE" },
         { title: "LLaDA3.0-Live · weights and model card", publisher: "inclusionAI on Hugging Face", date: "2026-12-28", url: "https://huggingface.co/inclusionAI/LLaDA3.0-Live" },
         { title: "LLaDA3.0-Live · Apache 2.0 licence file with the Thinker", publisher: "inclusionAI on Hugging Face", date: "2026-12-28", url: "https://huggingface.co/inclusionAI/LLaDA3.0-Live/blob/main/thinker/LICENSE-APACHE-2.0" },
-        { title: "LLaDA3.0-Live source and download guide", publisher: "inclusionAI on GitHub", date: "2026-12-28", url: "https://github.com/inclusionAI/LLaDA3.0-Live" }
+        { title: "LLaDA3.0-Live source and download guide", publisher: "inclusionAI on GitHub", date: "2026-12-28", url: "https://github.com/inclusionAI/LLaDA3.0-Live" },
+        { title: "LLaDA3.0-Air-Preview · weight licence and local setup", publisher: "inclusionAI on Hugging Face", date: "2026-12-30", url: "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview" },
+        { title: "Air · checkpoint files", label: "Weight files", publisher: "Hugging Face", date: "2026-12-30", url: "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/tree/main" },
+        { title: "Air · date of first upload", label: "Upload history", publisher: "Hugging Face", date: "2026-12-30", url: "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/commits/main" },
+        { title: "Ant Group releases its LLaDA3.0-Air vision and language model", publisher: "Pandaily", date: "2026-12-31", url: "https://pandaily.com/ant-group-inclusionai-llada3-air-preview-vision-language-model-open-source" }
       ],
-      tags: ["open-weights", "china", "inclusionai", "ling-3.3", "mit", "llada"]
+      tags: ["open-weights", "china", "inclusionai", "ling-3.3", "mit", "llada", "llada3.0-air-preview", "duo"]
     },
 
     {
@@ -507,34 +633,49 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-29", previous: {"updated":"2026-12-05","stance":26},
-      id: "xai", name: "xAI / SpaceXAI", short: "xAI", kind: "company",
-      role: "Grok; formerly open, now mostly closed",
-      stance: 22, trend: "closed", trendNote: "The newest Grok beta is limited to SpaceX, Tesla and trusted partners.",
-      confidence: "moderate", image: "assets/img/xai.png", mono: "xAI",
-      summary: "xAI has the rhetoric of an open lab and the shipping record of a closed one. It published Grok-1 weights (Apache 2.0, 2024) and Grok 2.5 (a more restrictive licence, 2025), then kept Grok 4.x closed. On 29 December Musk said the Grok 4.8 beta was only for SpaceX, Tesla and trusted partners. The company did not sign the July 2026 open-weights letter.",
+      updated: "2026-12-31", previous: {"updated":"2026-12-29","stance":22},
+      id: "xai", name: "xAI / SpaceX Super Intelligence", short: "xAI", kind: "company",
+      role: "Developer of Grok, now part of SpaceX",
+      stance: 16, trend: "closed", trendNote: "SpaceX pledges support for AI research in the Grok 5 beta. The public weight releases still stop at Grok 2.",
+      confidence: "strong", image: "assets/img/xai.png", mono: "xAI",
+      summary: "SpaceX says Grok 5 will answer legitimate machine learning questions. That matters to researchers who want help building models of their own. SpaceX still decides who gets into the beta, restricts competing uses and keeps the weights private. The most recent Grok that anyone can download is Grok 2, which Musk announced as Grok 2.5.",
       actions: [
+        { date: "2026-12-31", title: "Commits to supporting machine learning research with Grok 5", detail: "SpaceX says Grok 5 is designed to help with legitimate machine learning work. Musk said the team had taken care to preserve that capability. Grok 5 with Grok Build ranked first on FrontierRSI v1.2, a test of AI research tasks. That result leaves open which requests the public service will accept.", src: [6, 12, 13, 14] },
+        { date: "2026-12-31", title: "Opens applications for a limited Grok 5 beta", detail: "People can apply to test Grok 5. The developer documentation limits beta API access to selected enterprise teams. SpaceX announced no general release date or weight download. The public xAI catalogue still lists Grok-1 and Grok-2.", src: [11, 7, 9, 10] },
         { date: "2026-12-29", title: "Keeps the Grok 4.8 beta inside SpaceX, Tesla and trusted partners", detail: "Musk answered a post that expected a public release by saying the model was just beta testing within SpaceX, Tesla and trusted partners. He named no public date and published no weights.", src: [4, 5] },
+        { date: "2026-10-27", title: "Sets conditions on training other models with Grok outputs", detail: "Section 3.2 of the standard enterprise terms requires express permission in the customer’s order form to train AI systems on Grok outputs. The agreement treats beta offerings separately, so individual beta terms may differ.", src: [16] },
+        { date: "2026-08-14", title: "Restricts the use of Grok to build competing products", detail: "The published use policy covers consumers, developers and businesses. It restricts using the service or its outputs to develop products or services that compete with SpaceX Super Intelligence, including indirect competition.", src: [15] },
         { date: "2026-07-24", title: "Absent from the open-weights letter", detail: "xAI is not among the 25 founding signatories or the later additions, unlike Nvidia, Meta, Microsoft, OpenAI, Google and Amazon.", src: [0] },
         { date: "2026-07", title: "Open-sources its Grok Build coding agent", detail: "A tool release, not model weights; the Grok frontier models remain closed.", src: [1] },
-        { date: "2025-08-23", title: "Releases Grok 2.5 weights", detail: "The 2024-era checkpoint is published under the Grok 2 Community Licence — open weights, but not a permissive open-source release.", src: [2] },
+        { date: "2025-08-23", title: "Releases Grok 2.5 weights", detail: "The checkpoint is available under the Grok 2 Community Licence. At the time, Musk estimated that Grok 3 weights would follow in about six months.", src: [2, 8] },
         { date: "2024-03-17", title: "Releases Grok-1 weights under Apache 2.0", detail: "A genuine permissive release that established xAI's open reputation.", src: [3] }
       ],
       reasons: [
-        "Has released real weights before, including a permissive Apache 2.0 release.",
-        "The current flagship is closed, and the newest beta is limited to a short list of companies and partners.",
-        "Musk's open-source rhetoric outruns the product line's actual openness."
+        "Help designing experiments or debugging training code can make it easier for independent teams to build their own models. SpaceX gets credit for explicitly supporting that work.",
+        "The use policy still limits competing projects. Access to a capable assistant gives a researcher less control than a copy they can run independently.",
+        "Grok-1 and Grok-2 remain available. Musk’s estimated date for Grok 3 weights has passed, and the newest model still depends on SpaceX for access."
       ],
-      caution: "Company renamed/restructured twice in 2026 (SpaceXAI, then SpaceXSI branding); model line naming is unsettled. A private beta can still become a public product. The 29 December post gave no such date.",
+      caution: "Grok 5 is in limited beta. The score gives partial credit for the research commitment. General availability, actual behaviour at scale and any future weight release remain open questions.",
       sources: [
         { title: "OpenAI signs open-weights letter; Anthropic and xAI hold out", publisher: "AI Stock Wire", date: "2026-07-25", url: "https://aistockwire.com/blog/openai-signs-open-weights-letter-anthropic-holdout-july-2026" },
         { title: "xAI and Grok history, 2023–2026", publisher: "Taskade", date: "2026-10-10", url: "https://www.taskade.com/blog/xai-grok-history" },
         { title: "Grok 2.5 open weights", publisher: "AI Release Tracker", date: "2025-08-23", url: "https://aireleasetracker.com/model/xai/grok-2.5" },
         { title: "Why Elon Musk's 'open-sourcing' Grok matters — and why it doesn't", publisher: "TechCrunch", date: "2024-03-18", url: "https://techcrunch.com/2024/03/18/why-elon-musks-ai-company-open-sourcing-grok-matters-and-why-it-doesnt/" },
         { title: "Just beta testing within SpaceX, Tesla and trusted partners", publisher: "Elon Musk on X", date: "2026-12-29", url: "https://x.com/elonmusk/status/2137710054447194571" },
-        { title: "Musk says Grok 4.8 testing stays inside Tesla and SpaceX", publisher: "Benzinga", date: "2026-12-29", url: "https://www.benzinga.com/trading-ideas/long-ideas/26/12/64481580/elon-musk-grok-4-8-testing" }
+        { title: "Musk says Grok 4.8 testing stays inside Tesla and SpaceX", publisher: "Benzinga", date: "2026-12-29", url: "https://www.benzinga.com/trading-ideas/long-ideas/26/12/64481580/elon-musk-grok-4-8-testing" },
+        { title: "Introducing Grok 5 · support for machine learning and beta access", publisher: "SpaceX Super Intelligence", date: "2026-12-31", url: "https://spacexsi.com/news/grok-5" },
+        { title: "Public Grok weight repositories · checked 31 December", publisher: "xAI on Hugging Face", date: "2026-12-31", url: "https://huggingface.co/xai-org" },
+        { title: "Musk announces Grok 2.5 weights and sets a target for Grok 3", publisher: "TechCrunch", date: "2025-08-24", url: "https://techcrunch.com/2025/08/24/elon-musk-says-xai-has-open-sourced-grok-2-5/" },
+        { title: "Musk describes the limited Grok 5 test", publisher: "Tesla North", date: "2026-12-30", url: "https://teslanorth.com/2026/12/30/grok-5-beta-select-users-musk/" },
+        { title: "Grok 5 and River-1-Base · who can run each model", publisher: "Simon Willison", date: "2026-12-31", url: "https://simonwillison.net/2026/Dec/31/grok-5-river-1/" },
+        { title: "Grok 5 Beta · eligibility for API access", publisher: "SpaceXSI Docs", date: "2026-12-31", url: "https://docs.grok.com/developers/grok-5-beta" },
+        { title: "Musk on Grok 5’s support for AI research", publisher: "Elon Musk on X", date: "2026-12-31", url: "https://x.com/elonmusk/status/2138751939575746665" },
+        { title: "Grok 5 beta access and Musk’s statement on research", publisher: "TestingCatalog", date: "2026-12-31", url: "https://www.testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users/" },
+        { title: "FrontierRSI v1.2 · AI research leaderboard on 31 December", publisher: "Abundant AI", date: "2026-12-31", url: "https://www.frontier-rsi.org/" },
+        { title: "Acceptable Use Policy · restrictions on competing uses", publisher: "SpaceX Super Intelligence", date: "2026-08-14", url: "https://spacexsi.com/legal/acceptable-use-policy" },
+        { title: "Enterprise terms · sections 1.4 and 3.2 on betas and training with outputs", publisher: "SpaceX Super Intelligence", date: "2026-10-27", url: "https://spacexsi.com/legal/terms-of-service-enterprise" }
       ],
-      tags: ["mixed", "grok", "open-weights", "grok-4.8"]
+      tags: ["mixed", "grok", "open-weights", "grok-4.8", "grok-5", "spacexsi", "spacexai", "ai-research", "machine-learning", "ai/ml"]
     },
 
     {
@@ -601,13 +742,14 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-26", previous: {"updated":"2026-12-08","stance":-84},
+      updated: "2026-12-31", previous: {"updated":"2026-12-08","stance":-84},
       id: "anthropic", name: "Anthropic", short: "Anthropic", kind: "company",
       role: "Claude developer and advocate for mandatory testing",
       stance: -90, trend: "closed", trendNote: "Opus 5.6 routes some AI researchers to an older model.",
       confidence: "strong", image: "assets/img/anthropic.jpg", mono: "A",
       summary: "Anthropic keeps Claude’s weights private and now limits how customers can use its newest Opus model to build other language models. Its internal research models have different rules. The company also wants the government to be able to stop risky training runs and releases, including its own.",
       actions: [
+        { date: "2026-12-28", title: "Discloses and removes a test for resold Claude accounts", detail: "Anthropic said it tested ways to identify accounts resold to banned users or people in unsupported regions. The test ran from 15 to 27 December on fewer than 10% of personal desktop accounts. The company said it did not read chats or typed text and was deleting the data.", src: [11, 12] },
         { date: "2026-12-21", title: "Routes pretraining research away from Claude Opus 5.6", detail: "In the Claude apps, a request flagged as work on pretraining a language model switches to Opus 5.5 with a notice. API developers can opt into that fallback. Anthropic also trained both new 5.6 models to limit their help with this research.", src: [8, 9] },
         { date: "2026-12-21", title: "Reports a two-week delay on some of its own research", detail: "Anthropic says it held back a new internal model for 14 days from work aimed at building a more capable successor. Staff could use it for safety work after review and continue other research with earlier models.", src: [10] },
         { date: "2026-12-18", title: "Explains why customers and staff get different research tools", detail: "Co-founder Sam McCandlish said the pretraining limits would cover language models of every size. Anthropic excludes its internal research models from these particular limits. It also backs legal waiting periods for frontier developers.", src: [9] },
@@ -623,7 +765,7 @@ window.AI_WAR = {
         "Anthropic asks for legal power to stop risky releases and a waiting period for all frontier labs.",
         "The company tried a shorter delay on some of its own work. That matters, though its internal models still have capabilities it withholds from users."
       ],
-      caution: "Anthropic opposes a blanket ban on open weights. It says its restrictions aim to give safety research time to catch up and can flag legitimate work by mistake. The new filter covers one part of language model research.",
+      caution: "The desktop test concerned account access and ended in December. The score rests on private weights, the research limits and Anthropic’s push for release controls. The company opposes a blanket ban on open weights.",
       sources: [
         { title: "Our position on open-weights models", publisher: "Anthropic / Dario Amodei", date: "2026-07-27", url: "https://www.anthropic.com/news/position-open-weights-models" },
         { title: "OpenAI signs open-weights letter; Anthropic hasn't", publisher: "AI Stock Wire", date: "2026-07-25", url: "https://aistockwire.com/blog/openai-signs-open-weights-letter-anthropic-holdout-july-2026" },
@@ -635,7 +777,9 @@ window.AI_WAR = {
         { title: "Usage Policy: Do Not Develop Cryptographic Attacks", publisher: "Anthropic", date: "2026-12-08", url: "https://www.anthropic.com/legal/aup" },
         { title: "Claude Opus 5.6 and Sonnet 5.6 · limits on pretraining research", publisher: "Anthropic", date: "2026-12-21", url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" },
         { title: "Expanding our safeguards on AI research", publisher: "Sam McCandlish · Anthropic", date: "2026-12-18", url: "https://www.anthropic.com/news/expanding-safeguards-ai-research" },
-        { title: "Report on the first internal waiting period", publisher: "Anthropic", date: "2026-12-21", url: "https://www.anthropic.com/news/piloting-a-speed-limit" }
+        { title: "Report on the first internal waiting period", publisher: "Anthropic", date: "2026-12-21", url: "https://www.anthropic.com/news/piloting-a-speed-limit" },
+        { title: "Removing a fraud prevention test from Claude", publisher: "Anthropic", date: "2026-12-28", url: "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" },
+        { title: "Axios reviews the Claude Desktop account test and Anthropic’s response", publisher: "Axios", date: "2026-12-29", url: "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool" }
       ],
       tags: ["claude", "opus-5.6", "pretraining", "safety", "release-controls", "export-controls"]
     },
@@ -689,17 +833,156 @@ window.AI_WAR = {
       tags: ["open-weights", "video", "non-commercial", "magi-2"]
     },
 
+    {
+      updated: "2026-12-31",
+      id: "river-ai", name: "River AI", short: "River AI", kind: "company",
+      role: "US lab behind River-1-Base and a service for training open models",
+      stance: 86, trend: "open", trendNote: "Published the full base model and lets customers take trained weights elsewhere.",
+      confidence: "strong", image: "assets/img/river-ai.webp", mono: "RA",
+      summary: "River AI put all 2.66 trillion parameters of River-1-Base up for download. A team with enough hardware can train its own version, run it outside River’s cloud and sell a product built on it. River also lets paying customers export the weights they train on its servers.",
+      actions: [
+        { date: "2026-12-31", title: "Releases River-1-Base and revises the licence twice on launch day", detail: "River published 254 weight files and code for running the model. It uses 52.8 billion parameters per token. The final revision that day allows commercial reuse and redistribution. Under section 10, a model created, trained or improved with the covered work must include “River” in its name when released externally.", src: [0, 1, 2, 3, 4, 8] },
+        { date: "2026-08-11", title: "Explains how it will sell training while giving away weights", detail: "Co-founder Igor Babuschkin said River planned to publish the models it pretrains and charge for tools to customise them. River named Nvidia, AMD Ventures and Y Combinator among its backers.", src: [5, 6, 7] }
+      ],
+      reasons: [
+        "Anyone can obtain the base weights and adapt them without an invitation or a River account.",
+        "Teams that use River’s training service can take their finished model to another provider.",
+        "The custom licence has naming, notice and acceptable-use conditions. The public download and commercial rights carry the most weight here."
+      ],
+      caution: "This is a base model for text completion and further training. It needs additional work to behave like a chat assistant. The full download is 5.32 TB, well beyond a typical laptop.",
+      sources: [
+        { title: "Introducing River-1-Base · release and weight export options", publisher: "River AI", date: "2026-12-31", url: "https://river.ai/river-1-base" },
+        { title: "River-1-Base · model card and storage requirements", label: "Model card", publisher: "River AI on Hugging Face", date: "2026-12-31", url: "https://huggingface.co/riverai-org/River-1-Base" },
+        { title: "River-1-Base · downloadable weights and code", label: "Weight files", publisher: "Hugging Face", date: "2026-12-31", url: "https://huggingface.co/riverai-org/River-1-Base/tree/main" },
+        { title: "River Open Model License Agreement · sections 2, 4, 10 and 11", label: "Licence", publisher: "River AI on Hugging Face", date: "2026-12-31", url: "https://huggingface.co/riverai-org/River-1-Base/blob/89ec1a28776df17cd27a4289a83b4ff00e93e298/LICENSE" },
+        { title: "River-1-Base · launch-day licence revisions through 89ec1a2", label: "Revision history", publisher: "Hugging Face", date: "2026-12-31", url: "https://huggingface.co/riverai-org/River-1-Base/commits/main" },
+        { title: "Interview with Igor Babuschkin on ownership and training", publisher: "General Catalyst", date: "2026-08-11", url: "https://www.generalcatalyst.com/stories/own-your-ai-experience" },
+        { title: "River AI’s funding and model customisation tools", publisher: "Reuters via Investing.com", date: "2026-08-11", url: "https://www.investing.com/news/stock-market-news/xai-cofounders-startup-river-ai-raises-11-billion-to-expand-custom-ai-tools-4851820" },
+        { title: "Seed and Series A investors and training service", publisher: "River AI", date: "2026-08-11", url: "https://river.ai/series-seed-series-a-funding" },
+        { title: "Grok 5 and River-1-Base · who can run each model", publisher: "Simon Willison", date: "2026-12-31", url: "https://simonwillison.net/2026/Dec/31/grok-5-river-1/" }
+      ],
+      tags: ["open-weights", "river-1-base", "river 1", "2.66t", "united states", "self-hosting"]
+    },
+
+    {
+      updated: "2026-12-31",
+      id: "thinking-machines", name: "Thinking Machines Lab", short: "Thinking Machines", kind: "company",
+      role: "US developer of the Inkling model family and Tinker training service",
+      stance: 88, trend: "open", trendNote: "Published both the trained assistant and the underlying base model for Inkling 2 Mini.",
+      confidence: "strong", image: "assets/img/thinking-machines.webp", mono: "TM",
+      summary: "Thinking Machines lets people download several generations of Inkling. For Inkling 2 Mini, the lab went a step further. It released the model from before it was trained to follow instructions, giving other researchers a starting point for building a different assistant.",
+      actions: [
+        { date: "2026-12-11", title: "Publishes Inkling 2 Mini Base under Apache 2.0", detail: "The lab put the pretrained weights on Hugging Face. Researchers can study the model before instruction tuning, compare it with the finished assistant and try their own training methods.", src: [0, 1] },
+        { date: "2026-11-20", title: "Releases Inkling 2 Mini for download", detail: "The text and image model ships under Apache 2.0. Developers can run it on their own hardware or use Tinker. Fermion Research later compressed it for smaller computers.", src: [2, 3] },
+        { date: "2026-11-12", title: "Follows a week of hosted access with the Inkling 2 Small weights", detail: "The 5 November launch began on Tinker while the lab arranged outside testing. On 12 November it added a public download under Apache 2.0.", src: [4, 5] },
+        { date: "2026-07-31", title: "Sets out its approach to staged releases", detail: "The lab argued that public weights let people inspect and change a model’s behaviour. It also reserved the option to limit access based on safety evaluations.", src: [6] }
+      ],
+      reasons: [
+        "The lab followed through on a dated promise to move from hosted access to public weights.",
+        "Publishing both versions of Mini gives outsiders more control over how the model learns to respond.",
+        "The lab still decides which future models pass its release tests."
+      ],
+      sources: [
+        { title: "Inkling 2 Mini Base · research release", publisher: "Thinking Machines Lab", date: "2026-12-11", url: "https://thinkingmachines.ai/news/inkling-2-mini-base/" },
+        { title: "Inkling 2 Mini Base · weights and Apache 2.0 terms", publisher: "Hugging Face", date: "2026-12-11", url: "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base" },
+        { title: "Inkling 2 Mini · model card and local setup", publisher: "Thinking Machines Lab", date: "2026-11-20", url: "https://thinkingmachines.ai/model-card/inkling-2-mini/" },
+        { title: "How Fermion adapted Inkling 2 Mini to fit smaller machines", publisher: "Tom’s Hardware", date: "2026-12-26", url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops" },
+        { title: "Introducing Inkling 2 Small · 12 November update", publisher: "Thinking Machines Lab", date: "2026-11-12", url: "https://thinkingmachines.ai/news/inkling-2-small/" },
+        { title: "Inkling 2 Small · model weights and licence", publisher: "Hugging Face", date: "2026-11-12", url: "https://huggingface.co/thinkingmachines/Inkling-2-Small" },
+        { title: "A Safe Path to Open Weights", publisher: "Thinking Machines Lab", date: "2026-07-31", url: "https://thinkingmachines.ai/blog/a-safe-path-to-open-weights/" }
+      ],
+      tags: ["open-weights", "inkling", "tinker", "apache-2.0", "united states"]
+    },
+
+    {
+      updated: "2026-12-31",
+      id: "perplexity", name: "Perplexity", short: "Perplexity", kind: "company",
+      role: "AI search provider and developer of Hydra 1 Flash",
+      stance: 68, trend: "open", trendNote: "Published both its research model and the software that coordinates agents.",
+      confidence: "moderate", image: "assets/img/perplexity.webp", mono: "P",
+      summary: "Perplexity released Hydra 1 Flash so developers can run a research model on their own servers. It also published the software that lets several copies split up a question, share findings and check one another’s work. The company’s web search remains a separate service.",
+      actions: [
+        { date: "2026-12-16", title: "Publishes Hydra 1 Flash and its research tools", detail: "Perplexity adapted GLM-5.3-Flash into a 321-billion-parameter model. The weights carry an MIT licence. The software for running a team of agents uses Apache 2.0 and can connect to a local model server.", src: [0, 1, 2, 3] }
+      ],
+      reasons: [
+        "Others can operate the model and modify how the agents work together.",
+        "The default setup uses an API key for Perplexity search. Downloading Hydra does not give a developer a copy of its search index."
+      ],
+      caution: "This placement rests on the Hydra release. Perplexity also sells hosted search and model access.",
+      sources: [
+        { title: "Hydra 1 Flash · licence and self-hosting instructions", publisher: "Perplexity on Hugging Face", date: "2026-12-16", url: "https://huggingface.co/perplexity-ai/hydra-1-flash/blob/main/README.md" },
+        { title: "Hydra 1 Flash · release history", publisher: "Hugging Face", date: "2026-12-16", url: "https://huggingface.co/perplexity-ai/hydra-1-flash/commits/main" },
+        { title: "Hydra · code, licence and API requirements", publisher: "Perplexity on GitHub", date: "2026-12-31", url: "https://github.com/perplexityai/hydra" },
+        { title: "How Perplexity trained Hydra for group research", publisher: "Perplexity", date: "2026-12-16", url: "https://www.perplexity.ai/en-GB/hub/blog/hydra-multi-agent-rl-for-research" }
+      ],
+      tags: ["open-weights", "hydra", "search", "glm", "agents", "mit"]
+    },
+
+    {
+      updated: "2026-12-31",
+      id: "telegram", name: "Telegram", short: "Telegram", kind: "company",
+      role: "Messaging service behind TinyASR speech recognition",
+      stance: 72, trend: "open", trendNote: "Switched TinyASR to terms that also allow distribution in proprietary apps.",
+      confidence: "moderate", image: "assets/img/telegram.png", mono: "TG",
+      summary: "Telegram made speech recognition small enough to run on a phone without sending audio to a server. It published the language packs and then changed the licence so developers can also ship them inside closed-source apps.",
+      actions: [
+        { date: "2026-12-29", title: "Moves TinyASR from GPL to Apache 2.0", detail: "Telegram changed the licence on the speech models and the code that runs them. Developers can now distribute the Apache versions in proprietary software while meeting the licence’s notice requirements.", src: [0, 1, 2, 3] },
+        { date: "2026-12-17", title: "Releases TinyASR for offline transcription", detail: "A developer can download just the language packs an app needs. Each takes about 30 to 38 MiB, small enough to ship with a mobile or browser app.", src: [4, 0] }
+      ],
+      reasons: [
+        "The public files and small downloads let people transcribe speech without relying on Telegram’s servers.",
+        "The original licence already permitted commercial use. The change broadens how developers can distribute their apps."
+      ],
+      caution: "The score covers a specialised speech model. It makes no claim about access to Telegram’s messaging infrastructure.",
+      sources: [
+        { title: "TinyASR · publication and licence history", publisher: "Hugging Face", date: "2026-12-29", url: "https://huggingface.co/TelegramMessenger/TinyASR/commits/main" },
+        { title: "TinyASR · Apache 2.0 terms for the models", publisher: "Telegram on Hugging Face", date: "2026-12-29", url: "https://huggingface.co/TelegramMessenger/TinyASR/raw/main/LICENSE" },
+        { title: "TinyASR library · licence change", publisher: "Dmytro Karaush on GitHub", date: "2026-12-29", url: "https://github.com/dkaraush/tinyasr/commit/ded454fb883c967cbb970a866170ada4b7f85fc9" },
+        { title: "Telegram eases TinyASR licensing for closed-source apps", publisher: "The Defiant", date: "2026-12-29", url: "https://thedefiant.io/frontier/ai/telegram-eases-tinyasr-licensing-for-closed-source-apps" },
+        { title: "TinyASR · language packs and usage", publisher: "Telegram on Hugging Face", date: "2026-12-17", url: "https://huggingface.co/TelegramMessenger/TinyASR" }
+      ],
+      tags: ["open-weights", "tinyasr", "speech", "offline", "apache-2.0"]
+    },
+
     /* ---------------- PEOPLE ---------------- */
 
     {
-      updated: "2026-12-26",
+      updated: "2026-12-31",
+      id: "igor-babuschkin", name: "Igor Babuschkin", short: "Babuschkin", kind: "person",
+      role: "River AI co-founder and CEO, formerly a co-founder of xAI",
+      stance: 84, trend: "open", trendNote: "His lab followed through on his public commitment to publish pretrained weights.",
+      confidence: "strong", image: null, mono: "IB",
+      summary: "Babuschkin argues that people whose work helped train a model should be able to get a copy. In August he said River would make money helping customers adapt models. In December his team released River-1-Base for anyone to download.",
+      actions: [
+        { date: "2026-12-31", title: "His team puts River-1-Base on Hugging Face", detail: "River published the base model and described how customers can export their trained weights or keep the work on their own servers.", src: [0, 1] },
+        { date: "2026-08-11", title: "Makes a public commitment to share pretrained weights", detail: "In an interview with investor General Catalyst, Babuschkin argued that pretraining draws on public work and that the resulting weights should be available to everyone.", src: [2, 3] },
+        { date: "2026-06-10", title: "Introduces River AI", detail: "Babuschkin introduced an API for adapting models and set out his goal of letting people own and control the systems they use.", src: [4] }
+      ],
+      reasons: [
+        "He made a specific commitment to publish weights, and his team delivered a model people can run independently.",
+        "The business he described earns money from customisation even if the customer takes the model elsewhere."
+      ],
+      caution: "The release is a team effort. The score reflects his public position and what River has shipped under his leadership.",
+      sources: [
+        { title: "River-1-Base launch and export options", publisher: "River AI", date: "2026-12-31", url: "https://river.ai/river-1-base" },
+        { title: "River-1-Base · published files", publisher: "Hugging Face", date: "2026-12-31", url: "https://huggingface.co/riverai-org/River-1-Base/tree/main" },
+        { title: "Own Your AI Experience · interview with Igor Babuschkin", publisher: "General Catalyst", date: "2026-08-11", url: "https://www.generalcatalyst.com/stories/own-your-ai-experience" },
+        { title: "The xAI co-founder’s new company and training service", publisher: "Reuters via Investing.com", date: "2026-08-11", url: "https://www.investing.com/news/stock-market-news/xai-cofounders-startup-river-ai-raises-11-billion-to-expand-custom-ai-tools-4851820" },
+        { title: "Introducing River AI", publisher: "Igor Babuschkin · River AI", date: "2026-06-10", url: "https://river.ai/introducing-river-ai.html" }
+      ],
+      tags: ["open-weights", "river-ai", "river-1-base", "united states"]
+    },
+
+    {
+      updated: "2026-12-31", previous: {"updated":"2026-12-26","stance":94},
       id: "jensen-huang", name: "Jensen Huang", short: "Jensen Huang", kind: "person",
       role: "CEO, Nvidia",
-      stance: 94, trend: "open", trendNote: "Promised that Hugging Face users could keep choosing rival hardware.",
+      stance: 90, trend: "open", trendNote: "Defends open models while proposing tighter controls on regional cloud providers.",
       confidence: "strong", image: "assets/img/jensen-huang.jpg", mono: "JH",
-      summary: "Huang has argued that American developers should be able to run Chinese models and led a public campaign to protect open weights. His company also wants to own Hugging Face. He says users would retain their choice of models, clouds and chips.",
+      summary: "Huang led a public campaign to protect open weights and defended the right of US developers to run Chinese models. In December he also outlined a plan for Nvidia to keep ownership of some systems that cloud providers use to run those models.",
       actions: [
         { date: "2026-12-20", title: "Nvidia shares his March interview on open AI", detail: "During the debate over Claude’s research restrictions, Nvidia posted an older clip of Huang arguing for open models. Its timing reflects the company’s decision to share it.", src: [5, 6] },
+        { date: "2026-12-10", title: "Proposes end-user disclosure for regional cloud providers", detail: "Huang told the House Intelligence Committee that Nvidia planned to supply Vera Rubin to regional providers only if Nvidia retained the systems, could inspect them and knew who used them. He said this would help stop diversion of advanced chips.", src: [9, 10] },
         { date: "2026-11-23", title: "Reinstated as CEO after Trump intervenes", detail: "Nvidia's board reverses his resignation after Trump says he 'convinced' the board; Huang says he is 'honored to return'. The episode ties the open camp's leading CEO directly to presidential power.", src: [0, 1] },
         { date: "2026-09-03", title: "Promises hardware choice if Nvidia buys Hugging Face", detail: "In the acquisition announcement Huang said developers could keep choosing their cloud, framework and chips. Four senators later asked the Justice Department to examine whether the deal could undermine that choice.", src: [7, 8] },
         { date: "2026-07-27", title: "'Attackers have frontier AI. Defenders need a frontier AI ecosystem'", detail: "Frames open weights as a security argument, not just a business one, on the Hugging Face incident and the Open Secure AI Alliance.", src: [2] },
@@ -709,7 +992,8 @@ window.AI_WAR = {
       reasons: [
         "He used his first post on X to promote a coalition defending access to weights.",
         "He defended the right to run foreign models during a debate over restricting them.",
-        "He made a specific commitment to keep Hugging Face usable with competing hardware."
+        "He made a specific commitment to keep Hugging Face usable with competing hardware.",
+        "His plan would reduce cloud providers’ control of their equipment. It applies to a particular class of customers and hardware."
       ],
       caution: "Nvidia’s December post resurfaced a March interview. The September promise about the acquisition concerns future conduct, and senators have asked for an independent review.",
       sources: [
@@ -721,9 +1005,11 @@ window.AI_WAR = {
         { title: "Nvidia, Musk and Delangue respond to Claude research controls", publisher: "Axios", date: "2026-12-20", url: "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai" },
         { title: "Nvidia’s post about freedom to do research", publisher: "Nvidia AI on X", date: "2026-12-20", url: "https://x.com/NVIDIAAI/status/2134458337437864235" },
         { title: "Hugging Face acquisition agreement and hardware choice", publisher: "Jensen Huang · Nvidia", date: "2026-09-03", url: "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/" },
-        { title: "Signed letter to the Justice Department on Nvidia and Hugging Face", publisher: "US Senate", date: "2026-12-20", url: "https://www.commerce.senate.gov/wp-content/uploads/2026/12/2026.12.20-Letter-to-DOJ-re-NVIDIAs-Acquisition-of-Hugging-Face.pdf" }
+        { title: "Signed letter to the Justice Department on Nvidia and Hugging Face", publisher: "US Senate", date: "2026-12-20", url: "https://www.commerce.senate.gov/wp-content/uploads/2026/12/2026.12.20-Letter-to-DOJ-re-NVIDIAs-Acquisition-of-Hugging-Face.pdf" },
+        { title: "Statement to the House Intelligence Committee · regional cloud terms, page 2", publisher: "Jensen Huang", date: "2026-12-10", url: "https://www.courthousenews.com/wp-content/uploads/2026/12/jensen-huang-house-intel-cmte-opening-statement.pdf" },
+        { title: "Huang outlines his plan to prevent chip diversion", publisher: "TechCrunch", date: "2026-12-10", url: "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/" }
       ],
-      tags: ["open-weights", "nvidia", "policy", "trump"]
+      tags: ["open-weights", "nvidia", "policy", "trump", "vera-rubin", "cloud"]
     },
 
     {
@@ -858,24 +1144,26 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-29", previous: {"updated":"2026-12-26","stance":30},
+      updated: "2026-12-31", previous: {"updated":"2026-12-29","stance":26},
       id: "elon-musk", name: "Elon Musk", short: "Elon Musk", kind: "person",
-      role: "CEO, SpaceXAI (xAI); owner of X",
-      stance: 26, trend: "closed", trendNote: "Says the Grok 4.8 beta is only for SpaceX, Tesla and trusted partners.",
+      role: "SpaceX CEO and co-founder of xAI",
+      stance: 22, trend: "closed", trendNote: "Says Grok 5 retains its ability to help other AI developers. Access remains selective.",
       confidence: "moderate", image: "assets/img/elon-musk.jpg", mono: "EM",
-      summary: "Musk agreed with Nvidia’s defence of open research in the debate over Claude. He also released Grok-1 under Apache 2.0. The models people use in today’s Grok service are a different matter. On 29 December he said the newest beta was staying with SpaceX, Tesla and trusted partners.",
+      summary: "Musk says his team deliberately preserved Grok 5’s ability to help other AI developers. That follows his public defence of independent research. His company controls who gets into the beta, and the Grok 3 weights he expected to publish in early 2026 are still missing from xAI’s public catalogue.",
       actions: [
+        { date: "2026-12-31", title: "Says Grok 5 is “not nerfed” for AI research", detail: "Musk said the team retained Grok 5’s ability to help other AI developers. He pointed to the FrontierRSI research benchmark. SpaceX’s announcement also singles out legitimate machine learning work.", src: [12, 13, 7] },
+        { date: "2026-12-31", title: "Announces a limited Grok 5 beta", detail: "Musk invited feedback from selected testers. SpaceX opened applications and limited API access to selected enterprise teams. The announcement included no weights.", src: [9, 8, 14] },
         { date: "2026-12-29", title: "Says the Grok 4.8 beta is limited to SpaceX, Tesla and trusted partners", detail: "Replying to a post that priced a public release, Musk wrote that the model was just beta testing within SpaceX, Tesla and trusted partners. He gave no public date and no weight download.", src: [5, 6] },
         { date: "2026-12-20", title: "Agrees with Nvidia’s defence of open research", detail: "After Anthropic announced limits on using Claude for language model research, Musk endorsed an Nvidia post questioning such restrictions. Nvidia had shared an old interview clip of Jensen Huang.", src: [2, 3, 4] },
         { date: "2026-07-24", title: "xAI stays off the open-weights letter", detail: "While Nvidia, Meta, Microsoft, OpenAI, Google and Amazon sign, xAI is absent.", src: [0] },
+        { date: "2025-08-23", title: "Puts a six-month estimate on a Grok 3 release", detail: "When announcing Grok 2.5 weights, Musk said Grok 3 should follow in roughly six months. By 31 December 2026, xAI’s public Hugging Face account still listed only the first two generations.", src: [10, 11] },
         { date: "2024-03-17", title: "Open-sources Grok-1", detail: "Releases the weights under Apache 2.0, positioning xAI against 'ClosedAI' — the moment that built his open-source reputation.", src: [1] }
       ],
       reasons: [
-        "Musk’s company published Grok-1 weights, giving others a model they could adapt and run.",
-        "He has supported researchers’ freedom to use AI to develop AI.",
-        "The newest Grok model is being tested by a closed circle, and the recent release record still carries more weight than a short reply."
+        "His earlier releases put usable weights in other people’s hands. His new statement makes a specific commitment about the help researchers can expect from Grok 5.",
+        "SpaceX’s published use policy still restricts work on competing products. The Grok 3 estimate has passed, and the latest model is only available through a service."
       ],
-      caution: "The 29 December post describes a beta, not a permanent refusal to ship. It named no date when other people could use the model.",
+      caution: "Musk gave an estimate for Grok 3 and no date for Grok 5 weights. The announcement leaves open whether Grok 5 and the earlier Grok 4.8 beta were the same model.",
       sources: [
         { title: "OpenAI signs letter; Anthropic and xAI hold out", publisher: "AI Stock Wire", date: "2026-07-25", url: "https://aistockwire.com/blog/openai-signs-open-weights-letter-anthropic-holdout-july-2026" },
         { title: "Why Elon Musk's 'open-sourcing' Grok matters — and why it doesn't", publisher: "TechCrunch", date: "2024-03-18", url: "https://techcrunch.com/2024/03/18/why-elon-musks-ai-company-open-sourcing-grok-matters-and-why-it-doesnt/" },
@@ -883,9 +1171,18 @@ window.AI_WAR = {
         { title: "Nvidia, Musk and Delangue respond to Claude research controls", publisher: "Axios", date: "2026-12-20", url: "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai" },
         { title: "Nvidia shares Huang’s March comments on open research", publisher: "The Next Web", date: "2026-12-20", url: "https://thenextweb.com/news/nvidia-anthropic-research-block-musk-no-claude-licence" },
         { title: "Just beta testing within SpaceX, Tesla and trusted partners", publisher: "Elon Musk on X", date: "2026-12-29", url: "https://x.com/elonmusk/status/2137710054447194571" },
-        { title: "Musk says Grok 4.8 testing stays inside Tesla and SpaceX", publisher: "Benzinga", date: "2026-12-29", url: "https://www.benzinga.com/trading-ideas/long-ideas/26/12/64481580/elon-musk-grok-4-8-testing" }
+        { title: "Musk says Grok 4.8 testing stays inside Tesla and SpaceX", publisher: "Benzinga", date: "2026-12-29", url: "https://www.benzinga.com/trading-ideas/long-ideas/26/12/64481580/elon-musk-grok-4-8-testing" },
+        { title: "Introducing Grok 5 · support for machine learning and beta access", publisher: "SpaceX Super Intelligence", date: "2026-12-31", url: "https://spacexsi.com/news/grok-5" },
+        { title: "Musk describes the limited Grok 5 test", publisher: "Tesla North", date: "2026-12-30", url: "https://teslanorth.com/2026/12/30/grok-5-beta-select-users-musk/" },
+        { title: "Grok 5 beta announcement", publisher: "Elon Musk on X", date: "2026-12-31", url: "https://x.com/elonmusk/status/2138440381725319215" },
+        { title: "Musk announces Grok 2.5 weights and sets a target for Grok 3", publisher: "TechCrunch", date: "2025-08-24", url: "https://techcrunch.com/2025/08/24/elon-musk-says-xai-has-open-sourced-grok-2-5/" },
+        { title: "Public Grok weight repositories · checked 31 December", publisher: "xAI on Hugging Face", date: "2026-12-31", url: "https://huggingface.co/xai-org" },
+        { title: "Musk on Grok 5’s support for AI research", publisher: "Elon Musk on X", date: "2026-12-31", url: "https://x.com/elonmusk/status/2138751939575746665" },
+        { title: "Grok 5 beta access and Musk’s statement on research", publisher: "TestingCatalog", date: "2026-12-31", url: "https://www.testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users/" },
+        { title: "Grok 5 Beta · eligibility for API access", publisher: "SpaceXSI Docs", date: "2026-12-31", url: "https://docs.grok.com/developers/grok-5-beta" },
+        { title: "Acceptable Use Policy · restrictions on competing uses", publisher: "SpaceX Super Intelligence", date: "2026-08-14", url: "https://spacexsi.com/legal/acceptable-use-policy" }
       ],
-      tags: ["mixed", "grok", "open-weights", "grok-4.8"]
+      tags: ["mixed", "grok", "open-weights", "grok-4.8", "grok-5", "spacexsi", "spacexai", "ai-research", "machine-learning", "ai/ml"]
     },
 
     {
@@ -1193,54 +1490,60 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-29", previous: {"updated":"2026-12-07","stance":-54},
+      updated: "2026-12-31", previous: {"updated":"2026-12-29","stance":-62},
       id: "geoffrey-hinton", name: "Geoffrey Hinton", short: "Geoffrey Hinton", kind: "person",
-      role: "Turing laureate; 'godfather of AI'",
-      stance: -62, trend: "closed", trendNote: "Wants AI held to a check like the one a drug faces before it can be sold.",
+      role: "Computer scientist and Turing Award recipient",
+      stance: -86, trend: "closed", trendNote: "Calls for a ban on publishing the weights of newer, more powerful models.",
       confidence: "strong", image: "assets/img/geoffrey-hinton.jpg", mono: "GH",
-      summary: "Hinton left Google in 2023 to warn publicly about AI risk. In September 2026 he signed the AI Evaluator Forum letter asking frontier labs to embed independent evaluators, including on systems the lab has not released. On 27 December he said AI should face a test like the one the FDA applies to drugs: a company should have to show the system does more good than harm before it goes on the market. Those are checks on release. He has no statute and no training ban, so he sits short of the pause camp.",
+      summary: "Hinton wants regulators to require testing before large companies release AI. On ABC he went further, calling for a ban on publishing the weights of newer, more powerful models. He argues that once the weights are available, someone can adapt a model for harm without paying the cost of training it from scratch.",
       actions: [
-        { date: "2026-12-27", title: "Says AI should face an FDA-style check before release", detail: "On ABC’s This Week, Hinton said a drug cannot simply be put on the market, and that AI should at least face the same requirement that the company convince a regulator it does more good than harm. He said the big companies have resisted that.", src: [3] },
+        { date: "2026-12-27", title: "Calls for a ban on open weights for newer, more powerful models", detail: "Asked what he would do first, Hinton proposed an FDA-style test before release and a ban on open weights. He then specified newer, more powerful models and distinguished sharing trained weights from publishing source code.", src: [4, 3] },
         { date: "2026-09-18", title: "Signs the call for embedded independent evaluators", detail: "With Stuart Russell and more than 100 others, asks frontier companies to give outside evaluators access comparable to senior employees, and to let them publish. The letter says this complements public transparency. It does not ask the government to license or ban releases.", src: [0, 1] },
         { date: "2023-05-01", title: "Leaves Google to warn about AI risk", detail: "The most decorated living neural-network pioneer becomes a public voice for taking AI risk seriously, which later gets cited by people who want development slowed.", src: [2] }
       ],
       reasons: [
-        "Since 2023 his public role has been warning that capability is getting ahead of control.",
-        "The 2026 letter he signed puts outside inspectors inside frontier labs, with access to systems that have not been released.",
-        "An FDA-style check would put a regulator between a finished model and the people who might use it."
+        "The proposed ban would prevent people from getting their own copies even if a lab wanted to release them.",
+        "Independent evaluation leaves room for a public release. His December proposal would close that route for the models it covers."
       ],
-      caution: "An earlier pass on 7 Dec 2026 moved this from -62 to -40 by treating the letter as neutral inspection. The letter still does not create a government licence. The score treats the inspectors as a check on release.",
+      caution: "ABC published the full transcript on 30 December. The previous assessment covered the testing proposal and missed the call for a ban in the same interview. Hinton gave no precise capability threshold.",
       sources: [
         { title: "Minimum Conditions for Embedding Evaluators", publisher: "AI Evaluator Forum", date: "2026-09-18", url: "https://aievaluatorforum.org/initiatives/embedded-evaluation-letter" },
         { title: "Anthropic and OpenAI need independent safety evaluators, experts say", publisher: "CNBC", date: "2026-09-18", url: "https://www.cnbc.com/2026/09/18/ai-safety-evaluators-anthropic-openai-models-security.html" },
         { title: "Geoffrey Hinton quits Google and warns over dangers of machine learning", publisher: "The Guardian", date: "2023-05-02", url: "https://www.theguardian.com/technology/2023/may/02/geoffrey-hinton-godfather-of-ai-quits-google-warns-dangers-of-machine-learning" },
-        { title: "Hinton says AI should face an FDA-style check before release", publisher: "ABC News", date: "2026-12-27", url: "https://abcnews.com/Politics/godfather-ai-warns-world-risks-bleak-future-ai/story?id=139072111" }
+        { title: "Hinton says AI should face an FDA-style check before release", label: "ABC report", publisher: "ABC News", date: "2026-12-27", url: "https://abcnews.com/Politics/godfather-ai-warns-world-risks-bleak-future-ai/story?id=139072111" },
+        { title: "This Week · full 27 December interview, including the question on regulation", label: "ABC transcript", publisher: "ABC News", date: "2026-12-30", url: "https://abcnews.com/Politics/week-transcript-12-27-26-geoffrey-hinton-sen/story?id=139074509" }
       ],
-      tags: ["ai-safety", "evaluation", "regulation"]
+      tags: ["ai-safety", "evaluation", "regulation", "open-weights", "release-ban"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-31", previous: {"updated":"2026-12-07","stance":-50},
       id: "stuart-russell", name: "Stuart Russell", short: "Stuart Russell", kind: "person",
-      role: "UC Berkeley AI professor; author of 'Human Compatible'",
-      stance: -50, trend: "closed", trendNote: "Signed the letter that puts outside inspectors inside frontier labs.",
-      confidence: "moderate", image: "assets/img/stuart-russell.jpg", mono: "SR",
-      summary: "Russell has spent years arguing that AI systems should be built to defer to humans. In September 2026 he signed the same letter as Hinton: independent evaluators inside frontier labs, with access like a senior employee and the power to publish, including on unreleased systems. Publishing an evaluation leaves the weights in the lab. The inspectors are a check on what the lab ships. He has no statute of his own, so he sits just short of Hinton.",
+      role: "UC Berkeley AI professor and author of Human Compatible",
+      stance: -76, trend: "closed", trendNote: "Wants developers to pass safety tests before they can release a model.",
+      confidence: "strong", image: "assets/img/stuart-russell.jpg", mono: "SR",
+      summary: "Russell wants governments to require safety evidence before allowing a developer to operate. At the Hindustan Times Leadership Summit he spelled out what that means for a model that fails a mandatory test. The developer would have to withhold it. He also encouraged India to train its own models to reduce reliance on foreign providers.",
       actions: [
+        { date: "2026-12-17", title: "Calls for licences tied to safety evidence", detail: "On the Suffering and Social Change podcast, Russell argued that governments should make a licence conditional on developers showing that their systems are safe. He described the proposal about 23 minutes into the interview.", src: [4, 5] },
+        { date: "2026-11-14", title: "Says a failed safety test should stop a release", detail: "At the Hindustan Times Leadership Summit, Russell backed mandatory testing with the power to block release. He also urged India to build models in its own languages so that local users would have an alternative if a foreign service cut them off.", src: [3, 6] },
         { date: "2026-09-18", title: "Co-signs the embedded-evaluator letter", detail: "Joins Hinton and more than 100 others in setting minimum conditions for independent evaluators: independence, publication, and access comparable to senior employees. The letter does not propose a government licence for training or release.", src: [0, 1] }
       ],
       reasons: [
-        "His research centres on provable human control over AI systems.",
-        "The letter he signed in 2026 puts independent inspectors inside frontier labs, on systems the public does not have.",
-        "That access is a check on release. The letter stops at access for the inspectors."
+        "The September letter would give outside evaluators access to lab systems and let them publish their findings.",
+        "His later proposals would give regulators power to prevent a release, even if the developer wanted to share the weights.",
+        "The proposals leave room for developers to distribute a model once it passes the tests."
       ],
-      caution: "An earlier pass treated this letter as neutral inspection and scored him -36. The letter still does not create a government licence. The score treats the inspectors as a check on release.",
+      caution: "The earlier assessment covered the September letter alone. The November and December statements describe a stricter policy. Neither calls for a blanket ban on all open weights.",
       sources: [
         { title: "Minimum Conditions for Embedding Evaluators", publisher: "AI Evaluator Forum", date: "2026-09-18", url: "https://aievaluatorforum.org/initiatives/embedded-evaluation-letter" },
         { title: "Geoffrey Hinton, AI watchdogs press OpenAI and Anthropic on safety plan", publisher: "Business Insider", date: "2026-09-18", url: "https://www.businessinsider.com/geoffrey-hinton-ai-watchdogs-openai-anthropic-safety-2026-9" },
-        { title: "Stuart J. Russell — biography and positions", publisher: "Wikipedia", date: "2026", url: "https://en.wikipedia.org/wiki/Stuart_J._Russell" }
+        { title: "Stuart J. Russell — biography and positions", publisher: "Wikipedia", date: "2026", url: "https://en.wikipedia.org/wiki/Stuart_J._Russell" },
+        { title: "Russell on mandatory release tests and Indian models · summit recap", label: "Summit recap", publisher: "Hindustan Times", date: "2026-12-14", url: "https://www.hindustantimes.com/india-news/at-htls-stuart-russell-says-ai-that-learns-from-humans-is-picking-up-our-survival-instinct-101794641912873.html/" },
+        { title: "Stuart Russell on licensing · interview transcript excerpts at 23:32", publisher: "Stance Point", date: "2026-12-17", url: "https://getstancepoint.com/recordings/prove-its-safe-before-you-build-it-stuart-russell-on-self-improving-bf625b825677" },
+        { title: "Stuart Russell on evidence of safety · recording at 23:32", publisher: "Suffering and Social Change", date: "2026-12-17", url: "https://www.youtube.com/watch?v=ArKlAwW0POY&t=1412s" },
+        { title: "Leadership Summit · 14 November programme", label: "Programme", publisher: "Hindustan Times", date: "2026-11-14", url: "https://www.hindustantimes.com/india-news/htls-hindustan-times-leadership-summit-2026-live-updates-geopolitics-economics-showbiz-jaishankar-akhilesh-noel-tata-101794621889757-page-3.html" }
       ],
-      tags: ["ai-safety", "evaluation", "control"]
+      tags: ["ai-safety", "evaluation", "control", "licensing"]
     },
 
     {
@@ -1296,14 +1599,14 @@ window.AI_WAR = {
     /* ---------------- POLITICIANS ---------------- */
 
     {
-      updated: "2026-12-29", previous: {"updated":"2026-12-07","stance":46},
+      updated: "2026-12-31", previous: {"updated":"2026-12-07","stance":46},
       id: "donald-trump", name: "Donald Trump", short: "Donald Trump", kind: "politician", featured: true,
       role: "President of the United States",
       stance: 34, trend: "closed", trendNote: "Will let new limits on advanced US chips become law without his signature.",
       confidence: "strong", image: "assets/img/donald-trump.jpg", mono: "DT",
       summary: "Trump’s administration left open models outside its voluntary frontier review programme. It also showed that it can cut off a hosted model, then restore it. On 27 December he said he would not sign the chip export bill and would let it become law without his signature. That keeps the tighter controls on who abroad can get the hardware to build and run advanced models.",
       actions: [
-        { date: "2026-12-27", title: "Says he will not sign the chip export bill and will let it become law", detail: "Trump wrote that he would not sign the Export Controls Modernization Act because it was unnecessary and damaging to relations with China. He also said he would allow the legislation to move forward. NBC reported that the bill was sent to him on 21 December, so it becomes law if he neither signs nor vetoes it by 1 January. AP reported that the new controls will become law on 1 January.", src: [12, 13, 14] },
+        { date: "2026-12-27", title: "Says he will not sign the chip export bill and will let it become law", detail: "Trump wrote that he would not sign the Export Controls Modernization Act because it was unnecessary and damaging to relations with China. He also said he would allow the legislation to move forward. NBC reported that the bill was sent to him on 21 December, so it becomes law if he neither signs nor vetoes it by 1 January. AP reported that the new controls will become law on 1 January.", src: [12, 13, 14, 15] },
         { date: "2026-12-24", title: "Says he will sign the Export Controls Modernization Act", detail: "Trump said he would sign S. 6088 after it cleared Congress. The bill tightens access to advanced US chips for countries including China and targets some unauthorised copying of private American models.", src: [7, 8, 9, 10, 11] },
         { date: "2026-11-23", title: "Intervenes to reinstate Jensen Huang", detail: "After Huang resigns, Trump says he 'convinced' Nvidia's board to bring him back: 'The country needs Jensen's leadership.' The open camp's leading CEO returns with presidential backing.", src: [0] },
         { date: "2026-09-29", title: "Hosts AI executives, including Huang and Brockman, at the White House", detail: "A public show of alignment between the administration and the AI industry.", src: [1] },
@@ -1317,7 +1620,7 @@ window.AI_WAR = {
         "The temporary cutoff of two Anthropic models showed the reach of federal controls over hosted access.",
         "He is letting tighter chip controls become law. They would limit access to some computing power overseas while leaving public weight releases legal."
       ],
-      caution: "On 27 December Trump said he would not sign the bill and would let it become law. As of 29 December the measure had not yet taken effect. This entry records that position and does not treat the law as already in force.",
+      caution: "As of 31 December the bill was expected to become law on 1 January without Trump’s signature. His score reflects his stated position on the bill.",
       sources: [
         { title: "Jensen Huang reinstated as Nvidia CEO after Trump intervenes", publisher: "The Guardian", date: "2026-11-23", url: "https://www.theguardian.com/technology/2026/nov/23/jensen-huang-reinstated-as-nvidia-chief-executive" },
         { title: "Trump and Huang at the White House AI meeting (photo/caption)", publisher: "AP", date: "2026-09-29", url: "https://apnews.com/article/trump-huang-nvidia-china-spies-affairs-e5ab261b27bf80d1562a345923bf6a59" },
@@ -1333,7 +1636,8 @@ window.AI_WAR = {
         { title: "House roll call 382 · S. 6088", publisher: "Clerk of the House", date: "2026-12-21", url: "https://clerk.house.gov/Votes/2026382" },
         { title: "Trump will not sign the export control bill but will allow it to become law", publisher: "NBC News", date: "2026-12-27", url: "https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142" },
         { title: "Trump says he won’t sign the chips export control bill but it will become law", publisher: "AP", date: "2026-12-27", url: "https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d" },
-        { title: "Trump says he won’t sign the chip export bill but will let it become law", publisher: "ABC News", date: "2026-12-27", url: "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507" }
+        { title: "Trump says he won’t sign the chip export bill but will let it become law", publisher: "ABC News", date: "2026-12-27", url: "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507" },
+        { title: "What the chip export bill would do · updated 31 December", publisher: "CBS News", date: "2026-12-31", url: "https://www.cbsnews.com/news/trump-chip-law-export-controls-modernization-act/" }
       ],
       tags: ["white-house", "open-weights", "export-controls", "s6088", "nvidia", "anthropic"]
     },
@@ -2549,23 +2853,25 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-05",
+      updated: "2026-12-31",
       id: "ycombinator", name: "Y Combinator", short: "Y Combinator", kind: "org",
       role: "Startup accelerator",
       stance: 66, trend: "open", trendNote: "Backs open models as the startup counter-position.",
       confidence: "moderate", image: "assets/img/ycombinator.png", mono: "YC",
-      summary: "YC signed the 2026 open-weights letter at launch and amplified it across its founder network. Its interest is structural: startups build on downloadable models to avoid paying a closed lab's margin, so open weights are the venture ecosystem's route around the incumbents.",
+      summary: "Y Combinator signed the US open-weights letter at launch and backed River AI, which later released River-1-Base. Downloadable models let startups choose who runs their software and how they pay for computing power.",
       actions: [
+        { date: "2026-08-11", title: "Participates in River AI’s financing", detail: "River named Y Combinator among its investors. The startup sells training services for models customers can own. In December it published the weights of River-1-Base.", src: [2, 3] },
         { date: "2026-07-24", title: "Signs and amplifies the open-weights letter", detail: "One of the 25 founding signatories; reposts the letter to its founder audience.", src: [0] }
       ],
       reasons: [
-        "Open weights lower the cost of building startups on top of AI.",
-        "A founding signatory of the 2026 letter.",
-        "No proprietary model to defend — but also no model of its own, so the position is indirect."
+        "YC publicly backed the open-weights letter at launch.",
+        "Its role in River is indirect. River made the release decision, and the investment carries no separate score."
       ],
       sources: [
         { title: "Open-weights letter signatory coverage", publisher: "The Register", date: "2026-07-24", url: "https://www.theregister.com/ai-and-ml/2026/07/24/tech-leaders-issue-letter-to-train-uncle-sam-about-value-of-open-weight-ai/5278533" },
-        { title: "Open Weights and American AI Leadership — signatory list", publisher: "FourWeekMBA", date: "2026-07-25", url: "https://fourweekmba.com/ai-openai-open-weights-coalition-letter-signed/" }
+        { title: "Open Weights and American AI Leadership — signatory list", publisher: "FourWeekMBA", date: "2026-07-25", url: "https://fourweekmba.com/ai-openai-open-weights-coalition-letter-signed/" },
+        { title: "River AI · seed and Series A participants", publisher: "River AI", date: "2026-08-11", url: "https://river.ai/series-seed-series-a-funding" },
+        { title: "River-1-Base · downloadable weights", publisher: "River AI on Hugging Face", date: "2026-12-31", url: "https://huggingface.co/riverai-org/River-1-Base" }
       ],
       tags: ["open-weights", "startups", "vc"]
     },
@@ -4003,69 +4309,76 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-31", previous: {"updated":"2026-12-07","stance":-52},
       id: "cbs", name: "CBS News", short: "CBS News", kind: "media",
-      role: "Reported the 2020 Nvidia–China pact as an export-control dodge",
-      stance: -52, trend: "closed", trendNote: "The 7 Dec 2026 lede treats a 2020 deal as a way around rules that started in 2022.",
+      role: "Newsroom covering Nvidia and US chip export controls",
+      stance: -22, trend: "steady", trendNote: "Examined possible chip diversion and explained which processors the new bill would cover.",
       confidence: "moderate", image: "assets/img/cbs.png", mono: "CBS",
-      summary: "On 7 December 2026 CBS News led with a claim that Nvidia's 2020 agreement with Beijing helped state-controlled companies circumvent U.S. export controls and buy thousands of chips. The advanced-computing rules that story is about were imposed on 7 October 2022. The same article later says the pact did not deliver the banned chips, dates the relevant restrictions to 'since 2022', and describes a later workaround: less powerful H800s sped up with Mellanox networking. The effect of the lede, in the week Congress was grilling Jensen Huang, is to put the open camp's main organiser under a false chronology. One story is not a whole editorial line. It is enough to place the outlet.",
+      summary: "CBS linked the conditions of Nvidia’s 2020 Mellanox acquisition to the computing power Chinese companies obtained later. Its reporting stressed the case for closer scrutiny of chip transfers. CBS also acknowledged that the filings left the date of the original sales unclear, a fact that matters in judging whether any sale broke the rules.",
       actions: [
-        { date: "2026-12-07", title: "Posts the 2020 export-control claim", detail: "The CBS News account posts the article's opening sentence: Nvidia made a \"secret agreement\" in 2020 with the Chinese government that helped state-controlled companies circumvent U.S. export controls and buy thousands of its chips. The advanced-chip rules were imposed on 7 October 2022. Further down, the same article says Shenzhen filings show the pact did not get those firms the banned chips, and that 'since 2022' the rules only allowed lower-powered servers. A community note on the post says the 2020 terms were antitrust conditions on the Mellanox deal, and that no broad U.S. export controls restricted Nvidia chip sales to China until 2022.", src: [2, 0, 1] }
+        { date: "2026-12-31", title: "Explains the reach of the chip export bill", detail: "CBS described which processors the bill would restrict, which could remain available and how it would affect remote computing. It reported that the bill was set to become law on 1 January without the president’s signature.", src: [3, 4] },
+        { date: "2026-12-07", title: "Connects the Mellanox agreement to later access to Nvidia chips", detail: "CBS reported that supply conditions dating to 2020 helped Chinese firms combine processors into large clusters. It cited installations in 2023 and 2024 and acknowledged uncertainty about when the chips were sold. Commerce announced the advanced-computing controls in October 2022.", src: [0, 1, 2] }
       ],
       reasons: [
-        "The lede dates an export-control evasion to 2020. The advanced-chip rules were announced on 7 October 2022.",
-        "The target is Nvidia and Huang, the person the open-weight camp organised behind, during the week of the congressional grilling.",
-        "The body walks the banned-chip claim back. That keeps this out of the bottom band. The lede is still what travels."
+        "The opening of the investigation emphasised evasion of export controls, putting pressure on a leading advocate for open models.",
+        "The reporting also explained limits in the evidence and which hardware could still be sold. Neither article asks for restrictions on downloading weights."
       ],
-      caution: "This is one post and the article it links, published 7 December 2026. It is not a claim about every CBS segment. The community note is on the post. It is not CBS retracting the lede.",
+      caution: "The earlier score misread the timeline. CBS dated the agreement to 2020 and described later uses of the hardware. These two stories support a limited judgment about coverage of chip access.",
       sources: [
         { title: "Inside Nvidia's \"secret agreement\" with Beijing, hidden from the U.S. until last week", publisher: "CBS News", date: "2026-12-07", url: "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/" },
         { title: "Commerce implements new export controls on advanced computing and semiconductor manufacturing items to the PRC", publisher: "Bureau of Industry and Security", date: "2022-10-07", url: "https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples" },
-        { title: "Nvidia made a \"secret agreement\" in 2020 with the Chinese government", publisher: "CBS News on X", date: "2026-12-07", url: "https://x.com/CBSNews/status/2129988082686476612" }
+        { title: "Nvidia made a \"secret agreement\" in 2020 with the Chinese government", publisher: "CBS News on X", date: "2026-12-07", url: "https://x.com/CBSNews/status/2129988082686476612" },
+        { title: "What the chip export bill would do · updated 31 December", publisher: "CBS News", date: "2026-12-31", url: "https://www.cbsnews.com/news/trump-chip-law-export-controls-modernization-act/" },
+        { title: "S. 6088 · Export Controls Modernization Act · enrolled text, sections 2 to 6", publisher: "GovInfo", date: "2026-12-21", url: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf" }
       ],
       tags: ["narrative", "huang", "export-controls"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-31",
       id: "new-republic", name: "The New Republic", short: "New Republic", kind: "media",
-      role: "Rewrote the CBS lede as treason",
-      stance: -58, trend: "closed", trendNote: "The 7 Dec post says a 2020 deal helped evade export laws, then asks if Huang committed treason.",
-      confidence: "moderate", image: null, mono: "NR",
-      summary: "On 7 December 2026 The New Republic ran the CBS lede one step further. The headline is \"Nvidia Made Secret Deal With China to Evade U.S. Export Laws.\" The opening says a 2020 agreement helped state-tied companies evade U.S. export laws and buy thousands of chips. The advanced-chip rules date from October 2022. The post then says the man Trump vouched for might have been committing treason. It cites CBS and misspells Moolenaar. This is aggregation with the charge turned up, aimed at Huang in the week of the hearings.",
+      role: "Magazine covering Nvidia, China and the congressional hearings",
+      stance: -58, trend: "closed", trendNote: "A December article attributes intent to evade export rules and speculates about treason.",
+      confidence: "thin", image: null, mono: "NR",
+      summary: "The New Republic took the CBS investigation a step further. Its headline attributed a purpose to Nvidia’s agreement with China, suggesting that the company made the deal to evade export laws. The article also raised the possibility of treason by Jensen Huang. Those are the magazine’s interpretations.",
       actions: [
-        { date: "2026-12-07", title: "Says the 2020 deal evaded export laws, and raises treason", detail: "The post opens by saying Nvidia's secret agreement helped state-tied companies evade U.S. export laws and buy thousands of chips, then says Huang might have been committing treason to help China. It attributes the details to CBS and to Moolenaar's account of Tim Teter's testimony.", src: [0, 1] }
+        { date: "2026-12-07", title: "Raises the possibility of treason in coverage of Nvidia", detail: "The magazine drew on CBS reporting about Chinese conditions for Nvidia’s Mellanox acquisition. It linked those conditions to later gains by Chinese AI labs and questioned Huang’s conduct.", src: [0, 2, 1] }
       ],
       reasons: [
-        "The headline dates an export-law evasion to a 2020 deal. Those rules were imposed in October 2022.",
-        "Treason is a harder charge than the CBS lede, and it is aimed at Huang.",
-        "The post is a rewrite of CBS, not a separate investigation. That is why it sits near CBS and not at the bottom of the chart."
+        "The headline attributes intent to the 2020 agreement. CBS described subsequent use of the hardware and acknowledged gaps in the evidence on sales.",
+        "The speculation about treason targets a prominent advocate of open weights. That framing drives the score under the media rubric."
       ],
-      caution: "One post. It is not a claim about the whole magazine.",
+      caution: "This placement rests on one article. The article offers no finding of treason or proof of Huang’s intent.",
       sources: [
         { title: "Nvidia Made Secret Deal With China to Evade U.S. Export Laws", publisher: "The New Republic", date: "2026-12-07", url: "https://newrepublic.com/post/218708/nvidia-china-secret-deal" },
-        { title: "Commerce implements new export controls on advanced computing and semiconductor manufacturing items to the PRC", publisher: "Bureau of Industry and Security", date: "2022-10-07", url: "https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples" }
+        { title: "Commerce implements new export controls on advanced computing and semiconductor manufacturing items to the PRC", publisher: "Bureau of Industry and Security", date: "2022-10-07", url: "https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples" },
+        { title: "Inside Nvidia's \"secret agreement\" with Beijing, hidden from the U.S. until last week", publisher: "CBS News", date: "2026-12-07", url: "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/" }
       ],
       tags: ["narrative", "huang", "export-controls"]
     },
 
     {
-      updated: "2026-12-07",
+      updated: "2026-12-31", previous: {"updated":"2026-12-07","stance":-36},
       id: "techcrunch", name: "TechCrunch", short: "TechCrunch", kind: "media",
-      role: "Headline says the secret deal helped Chinese labs catch up",
-      stance: -36, trend: "closed", trendNote: "The headline is the attack. The body quotes Huang's correction and locates the workaround in 2023-era H800s.",
+      role: "Technology publication covering AI releases, hardware and export controls",
+      stance: -12, trend: "steady", trendNote: "Covered the case for open weights and explained Nvidia’s proposed controls on cloud hardware.",
       confidence: "moderate", image: null, mono: "TC",
-      summary: "TechCrunch's 7 December 2026 headline says Nvidia's secret deal with Beijing helped Chinese AI labs catch up. The body is more careful than CBS. It quotes Huang saying the deal was non-public, not secret. It describes 2019–2020 Mellanox conditions, including not moving the technology to the United States, and then a later fact: DeepSeek trained V3 on H800s, which were restricted in 2023, networked with Mellanox InfiniBand. That is a real workaround story. The headline still frames the 2020 conditions as the thing that let Chinese labs catch up, in the week Huang was in front of Congress.",
+      summary: "TechCrunch linked the Mellanox deal to the computing power available to Chinese AI labs. It also reported Huang’s explanation and his proposal to stop chip diversion. Earlier coverage described why developers and model publishers opposed broad limits on open weights.",
       actions: [
-        { date: "2026-12-07", title: "Headline ties the Mellanox deal to Chinese labs catching up", detail: "Tim Fernholz's piece quotes Huang's line that the agreement was non-public, not secret, then argues the unrestricted Mellanox networking let DeepSeek compensate for H800 bandwidth limits. It credits CBS with first reporting the connection. H800s were restricted for China in 2023, not in 2020.", src: [0] }
+        { date: "2026-12-10", title: "Explains how Huang wants to prevent chip diversion", detail: "TechCrunch described how Nvidia would retain ownership of cloud equipment, verify its location and inspect systems. It included Huang’s case for the plan and its intended effect on resale.", src: [1, 2] },
+        { date: "2026-12-07", title: "Examines how Mellanox networking helped Chinese AI labs", detail: "The headline focused on a confidential deal. The article traced the connection between the acquisition, later limits on Nvidia chips and DeepSeek’s use of those chips. It included Huang’s account of the conditions.", src: [0] },
+        { date: "2026-07-24", title: "Covers the campaign against broad restrictions on open weights", detail: "TechCrunch reported why the signatories feared a US response to Chinese AI development might also constrain American developers publishing weights.", src: [3] }
       ],
       reasons: [
-        "The headline is what travels, and it aims the 2020 deal at the labs shipping open weights.",
-        "The body does not repeat CBS's claim that the pact delivered chips banned in 2020. That is why this is milder than CBS."
+        "The December headline linked a leading open-model advocate to concerns about Chinese access to computing power.",
+        "The other stories give readers both the case for open releases and the reasoning behind controls on hardware. Together they support a placement closer to the middle."
       ],
-      caution: "One story. The body is usable. The headline is the problem.",
+      caution: "The previous review relied on a single headline and drew an inaccurate comparison with CBS. Both reports described events after the 2020 deal.",
       sources: [
-        { title: "Nvidia's secret deal with Beijing regulators helped Chinese AI labs catch up", publisher: "TechCrunch", date: "2026-12-07", url: "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/" }
+        { title: "Nvidia's secret deal with Beijing regulators helped Chinese AI labs catch up", publisher: "TechCrunch", date: "2026-12-07", url: "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/" },
+        { title: "Huang outlines his plan to prevent chip diversion", publisher: "TechCrunch", date: "2026-12-10", url: "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/" },
+        { title: "Statement to the House Intelligence Committee · regional cloud terms, page 2", publisher: "Jensen Huang", date: "2026-12-10", url: "https://www.courthousenews.com/wp-content/uploads/2026/12/jensen-huang-house-intel-cmte-opening-statement.pdf" },
+        { title: "Industry opposition to broad limits on open weights", publisher: "TechCrunch", date: "2026-07-24", url: "https://techcrunch.com/2026/07/24/as-us-weighs-response-to-chinese-ai-industry-urges-against-broad-open-weight-restrictions/" }
       ],
       tags: ["narrative", "huang", "export-controls"]
     },
@@ -4097,13 +4410,14 @@ window.AI_WAR = {
     },
 
     {
-      updated: "2026-12-26", previous: {"updated":"2026-12-07","stance":-14},
+      updated: "2026-12-31", previous: {"updated":"2026-12-07","stance":-14},
       id: "axios", name: "Axios", short: "Axios", kind: "media",
       role: "News outlet covering frontier access and the companies that control it",
-      stance: -4, trend: "steady", trendNote: "Examines who gets early access to new models and what Anthropic actually delayed.",
+      stance: -4, trend: "steady", trendNote: "Scrutinised both access to unreleased models and enforcement of Claude’s account rules.",
       confidence: "moderate", image: null, mono: "AX",
-      summary: "Axios has a disclosed financial relationship with OpenAI through local newsrooms. Its reporting this month put the access decisions of both OpenAI and Anthropic under scrutiny. It covered the objections of independent researchers as well as concerns that internal AI work may be advancing too quickly.",
+      summary: "Axios covered objections to limits on independent research, questioned what Anthropic’s slowdown accomplished and examined how the company tried to detect account resale. Its reporting puts several kinds of control over AI access under scrutiny. Axios also discloses a funding relationship with OpenAI through local newsrooms.",
       actions: [
+        { date: "2026-12-29", title: "Examines the software used to detect Claude account resale", detail: "Axios reviewed the desktop code and asked what it could observe. Anthropic acknowledged the code could access more than it collected, said it had stopped the test and described which accounts were involved.", src: [10, 11] },
         { date: "2026-12-22", title: "Investigates the scope of Anthropic’s slowdown", detail: "Axios reported doubts among people familiar with the lab about the effect of delaying a training run while other work continued. Anthropic’s own report describes a separate two-week restriction on using a particular internal model.", src: [3, 4, 5] },
         { date: "2026-12-21", title: "Reports on negotiations over access to unreleased models", detail: "Axios reported that OpenAI and Anthropic discussed early access with prospective partners. OpenAI described Voyager as a way to bring outsiders into work that would otherwise stay internal.", src: [6, 7] },
         { date: "2026-12-20", title: "Covers objections to Claude’s research restrictions", detail: "Axios reported criticism from Nvidia, Musk and Delangue and identified the Huang interview clip as a recording from March.", src: [8, 9] },
@@ -4125,7 +4439,9 @@ window.AI_WAR = {
         { title: "Proposed early-access deals at OpenAI and Anthropic", publisher: "Axios", date: "2026-12-21", url: "https://www.axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models" },
         { title: "Introducing OpenAI Voyager · availability", publisher: "OpenAI", date: "2026-12-21", url: "https://openai.com/index/voyager/" },
         { title: "Nvidia, Musk and Delangue respond to Claude research controls", publisher: "Axios", date: "2026-12-20", url: "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai" },
-        { title: "Expanding our safeguards on AI research", publisher: "Sam McCandlish · Anthropic", date: "2026-12-18", url: "https://www.anthropic.com/news/expanding-safeguards-ai-research" }
+        { title: "Expanding our safeguards on AI research", publisher: "Sam McCandlish · Anthropic", date: "2026-12-18", url: "https://www.anthropic.com/news/expanding-safeguards-ai-research" },
+        { title: "Axios reviews the Claude Desktop account test and Anthropic’s response", publisher: "Axios", date: "2026-12-29", url: "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool" },
+        { title: "Removing a fraud prevention test from Claude", publisher: "Anthropic", date: "2026-12-28", url: "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" }
       ],
       tags: ["media", "voyager", "anthropic", "openai", "claude", "open-weights"]
     },
